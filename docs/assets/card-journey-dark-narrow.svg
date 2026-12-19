@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 1208" width="436" height="1208" role="img" aria-label="How a card reaches your HolyArrs, in 6 steps. 1. Your pull request: One site: its card and a saved answer. Who: You. Needs: Real results from cardtry. 2. Our check: Every card is read again, offline. Who: Bot, every pull request. Blocks it: A broken rule, or other results. 3. We read the card: Address, pacing and the saved answer. Who: Us. Blocks it: Copied cards, private data. 4. Sign and publish: All cards become one signed list. Who: Workflow with the key, on main. Blocks it: Any card that fails the check. 5. HolyArrs checks: It fetches the list once a day. Who: HolyArrs 1.4.0 or newer. Blocks it: A wrong signature or an older list. 6. The fix is live: The next search uses the new card. In a day: How the site is asked and read. Release: New sites, addresses, pacing.">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Noto Sans",Ubuntu,sans-serif}.t{font-family:Georgia,"Times New Roman",Times,serif;font-size:21px}.s{font-size:16px}.h{font-size:15px}.k{font-size:12px;font-weight:700;letter-spacing:.08em}.n{font-size:15px;font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#E5483C" stroke-width="2"/></marker></defs>
+<rect width="436" height="1208" fill="#1C1F22"/>
+<rect x="24" y="24" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="20" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="38" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="56.5" text-anchor="middle" class="n" fill="#FFFFFF">1</text>
+<text x="76" y="58" class="t" fill="#EDEDEA">Your pull request</text>
+<rect x="301.9" y="40" width="98.1" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="350.9" y="55.5" text-anchor="middle" class="k" fill="#EDEDEA">YOUR FORK</text>
+<text x="38" y="89" class="s" fill="#B8BCC1">One site: its card and a saved answer</text>
+<path d="M38 104H398" stroke="#454B51"/>
+<text x="38" y="129" class="k" fill="#8E949B">WHO</text>
+<text x="132" y="129" class="h" fill="#EDEDEA">You</text>
+<text x="38" y="156" class="k" fill="#8E949B">NEEDS</text>
+<text x="132" y="156" class="h" fill="#EDEDEA">Real results from cardtry</text>
+<path d="M218 186V216" fill="none" stroke="#E5483C" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="226" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="222" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="240" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="258.5" text-anchor="middle" class="n" fill="#FFFFFF">2</text>
+<text x="76" y="260" class="t" fill="#EDEDEA">Our check</text>
+<rect x="301.9" y="242" width="98.1" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="350.9" y="257.5" text-anchor="middle" class="k" fill="#EDEDEA">THIS REPO</text>
+<text x="38" y="291" class="s" fill="#B8BCC1">Every card is read again, offline</text>
+<path d="M38 306H398" stroke="#454B51"/>
+<text x="38" y="331" class="k" fill="#8E949B">WHO</text>
+<text x="132" y="331" class="h" fill="#EDEDEA">Bot, every pull request</text>
+<text x="38" y="358" class="k" fill="#FF9A8E">BLOCKS IT</text>
+<text x="132" y="358" class="h" fill="#EDEDEA">A broken rule, or other results</text>
+<path d="M218 388V418" fill="none" stroke="#E5483C" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="428" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="424" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="442" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="460.5" text-anchor="middle" class="n" fill="#FFFFFF">3</text>
+<text x="76" y="462" class="t" fill="#EDEDEA">We read the card</text>
+<rect x="301.9" y="444" width="98.1" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="350.9" y="459.5" text-anchor="middle" class="k" fill="#EDEDEA">THIS REPO</text>
+<text x="38" y="493" class="s" fill="#B8BCC1">Address, pacing and the saved answer</text>
+<path d="M38 508H398" stroke="#454B51"/>
+<text x="38" y="533" class="k" fill="#8E949B">WHO</text>
+<text x="132" y="533" class="h" fill="#EDEDEA">Us</text>
+<text x="38" y="560" class="k" fill="#FF9A8E">BLOCKS IT</text>
+<text x="132" y="560" class="h" fill="#EDEDEA">Copied cards, private data</text>
+<path d="M218 590V620" fill="none" stroke="#E5483C" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="630" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="626" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="644" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="662.5" text-anchor="middle" class="n" fill="#FFFFFF">4</text>
+<text x="76" y="664" class="t" fill="#EDEDEA">Sign and publish</text>
+<rect x="301.9" y="646" width="98.1" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="350.9" y="661.5" text-anchor="middle" class="k" fill="#EDEDEA">THIS REPO</text>
+<text x="38" y="695" class="s" fill="#B8BCC1">All cards become one signed list</text>
+<path d="M38 710H398" stroke="#454B51"/>
+<text x="38" y="735" class="k" fill="#8E949B">WHO</text>
+<text x="132" y="735" class="h" fill="#EDEDEA">Workflow with the key, on main</text>
+<text x="38" y="762" class="k" fill="#FF9A8E">BLOCKS IT</text>
+<text x="132" y="762" class="h" fill="#EDEDEA">Any card that fails the check</text>
+<path d="M218 792V822" fill="none" stroke="#E5483C" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="832" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="828" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="846" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="864.5" text-anchor="middle" class="n" fill="#FFFFFF">5</text>
+<text x="76" y="866" class="t" fill="#EDEDEA">HolyArrs checks</text>
+<rect x="310.8" y="848" width="89.2" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="355.4" y="863.5" text-anchor="middle" class="k" fill="#EDEDEA">HOLYARRS</text>
+<text x="38" y="897" class="s" fill="#B8BCC1">It fetches the list once a day</text>
+<path d="M38 912H398" stroke="#454B51"/>
+<text x="38" y="937" class="k" fill="#8E949B">WHO</text>
+<text x="132" y="937" class="h" fill="#EDEDEA">HolyArrs 1.4.0 or newer</text>
+<text x="38" y="964" class="k" fill="#FF9A8E">BLOCKS IT</text>
+<text x="132" y="964" class="h" fill="#EDEDEA">A wrong signature or an older list</text>
+<path d="M218 994V1024" fill="none" stroke="#E5483C" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="1034" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="1030" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="1048" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="1066.5" text-anchor="middle" class="n" fill="#FFFFFF">6</text>
+<text x="76" y="1068" class="t" fill="#EDEDEA">The fix is live</text>
+<rect x="310.8" y="1050" width="89.2" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="355.4" y="1065.5" text-anchor="middle" class="k" fill="#EDEDEA">HOLYARRS</text>
+<text x="38" y="1099" class="s" fill="#B8BCC1">The next search uses the new card</text>
+<path d="M38 1114H398" stroke="#454B51"/>
+<text x="38" y="1139" class="k" fill="#8E949B">IN A DAY</text>
+<text x="132" y="1139" class="h" fill="#EDEDEA">How the site is asked and read</text>
+<text x="38" y="1166" class="k" fill="#8E949B">RELEASE</text>
+<text x="132" y="1166" class="h" fill="#EDEDEA">New sites, addresses, pacing</text>
+</svg>
