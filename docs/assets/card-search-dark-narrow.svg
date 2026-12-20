@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 804" width="436" height="804" role="img" aria-label="How HolyArrs searches a site with a card, in 4 steps. 1. Your search: A title, or its IMDb id. Asks for: Big Buck Bunny. Keeps to: The card&#x27;s wait between calls. 2. The request: The card&#x27;s slots are filled in. Card says: /?page=rss&amp;q={text}. Is sent as: /?page=rss&amp;q=big+buck+bunny. 3. The answer: The site answers in its own shape. Shapes: JSON, RSS or a web page. Stops at: A bot check or an error page. 4. The results: The card says where each value sits. Always: Title, and a link or a hash. If given: Size, seeders, leechers, date.">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Noto Sans",Ubuntu,sans-serif}.t{font-family:Georgia,"Times New Roman",Times,serif;font-size:21px}.s{font-size:16px}.h{font-size:15px}.k{font-size:12px;font-weight:700;letter-spacing:.08em}.n{font-size:15px;font-weight:700}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#E5483C" stroke-width="2"/></marker></defs>
+<rect width="436" height="804" fill="#1C1F22"/>
+<rect x="24" y="24" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="20" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="38" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="56.5" text-anchor="middle" class="n" fill="#FFFFFF">1</text>
+<text x="76" y="58" class="t" fill="#EDEDEA">Your search</text>
+<rect x="310.8" y="40" width="89.2" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="355.4" y="55.5" text-anchor="middle" class="k" fill="#EDEDEA">HOLYARRS</text>
+<text x="38" y="89" class="s" fill="#B8BCC1">A title, or its IMDb id</text>
+<path d="M38 104H398" stroke="#454B51"/>
+<text x="38" y="129" class="k" fill="#8E949B">ASKS FOR</text>
+<text x="132" y="129" class="h" fill="#EDEDEA">Big Buck Bunny</text>
+<text x="38" y="156" class="k" fill="#8E949B">KEEPS TO</text>
+<text x="132" y="156" class="h" fill="#EDEDEA">The card&#x27;s wait between calls</text>
+<path d="M218 186V216" fill="none" stroke="#E5483C" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="226" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="222" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="240" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="258.5" text-anchor="middle" class="n" fill="#FFFFFF">2</text>
+<text x="76" y="260" class="t" fill="#EDEDEA">The request</text>
+<rect x="310.8" y="242" width="89.2" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="355.4" y="257.5" text-anchor="middle" class="k" fill="#EDEDEA">THE CARD</text>
+<text x="38" y="291" class="s" fill="#B8BCC1">The card&#x27;s slots are filled in</text>
+<path d="M38 306H398" stroke="#454B51"/>
+<text x="38" y="331" class="k" fill="#8E949B">CARD SAYS</text>
+<text x="132" y="331" class="h" fill="#EDEDEA">/?page=rss&amp;q={text}</text>
+<text x="38" y="358" class="k" fill="#8E949B">IS SENT AS</text>
+<text x="132" y="358" class="h" fill="#EDEDEA">/?page=rss&amp;q=big+buck+bunny</text>
+<path d="M218 388V418" fill="none" stroke="#E5483C" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="428" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="424" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="442" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="460.5" text-anchor="middle" class="n" fill="#FFFFFF">3</text>
+<text x="76" y="462" class="t" fill="#EDEDEA">The answer</text>
+<rect x="310.8" y="444" width="89.2" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="355.4" y="459.5" text-anchor="middle" class="k" fill="#EDEDEA">THE SITE</text>
+<text x="38" y="493" class="s" fill="#B8BCC1">The site answers in its own shape</text>
+<path d="M38 508H398" stroke="#454B51"/>
+<text x="38" y="533" class="k" fill="#8E949B">SHAPES</text>
+<text x="132" y="533" class="h" fill="#EDEDEA">JSON, RSS or a web page</text>
+<text x="38" y="560" class="k" fill="#FF9A8E">STOPS AT</text>
+<text x="132" y="560" class="h" fill="#EDEDEA">A bot check or an error page</text>
+<path d="M218 590V620" fill="none" stroke="#E5483C" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="630" width="396" height="158" fill="#E5483C"/>
+<rect x="20" y="626" width="396" height="158" fill="#25292D" stroke="#EDEDEA" stroke-width="1.5"/>
+<rect x="38" y="644" width="26" height="26" fill="#E5483C"/>
+<text x="51" y="662.5" text-anchor="middle" class="n" fill="#FFFFFF">4</text>
+<text x="76" y="664" class="t" fill="#EDEDEA">The results</text>
+<rect x="328.6" y="646" width="71.4" height="22" fill="none" stroke="#EDEDEA"/>
+<text x="364.3" y="661.5" text-anchor="middle" class="k" fill="#EDEDEA">READER</text>
+<text x="38" y="695" class="s" fill="#B8BCC1">The card says where each value sits</text>
+<path d="M38 710H398" stroke="#454B51"/>
+<text x="38" y="735" class="k" fill="#8E949B">ALWAYS</text>
+<text x="132" y="735" class="h" fill="#EDEDEA">Title, and a link or a hash</text>
+<text x="38" y="762" class="k" fill="#8E949B">IF GIVEN</text>
+<text x="132" y="762" class="h" fill="#EDEDEA">Size, seeders, leechers, date</text>
+</svg>

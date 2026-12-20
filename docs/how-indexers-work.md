@@ -1,0 +1,154 @@
+# How cards work
+
+A card is a JSON file that tells HolyArrs where a site is, how to ask it for results, and where each value sits in its answer. A card never holds code: HolyArrs has a reader built in for each shape sites answer in.
+
+This page is the reference. To write a card, start with [making indexers](making-indexers.md).
+
+- [From card to results](#from-card-to-results)
+- [The card](#the-card)
+- [Requests](#requests)
+- [Slots](#slots)
+- [The readers](#the-readers)
+- [Fields](#fields)
+- [Reader settings](#reader-settings)
+- [From this repo to HolyArrs](#from-this-repo-to-holyarrs)
+- [Versions](#versions)
+
+## From card to results
+
+1. **Check the card.** HolyArrs checks each card when it loads the list. It skips one with a problem and names it in the log.
+2. **Build the request.** The search words and the IMDb id fill the card's slots. A query pair whose slot is empty is left out, so an unused `{imdb}` never sends `imdb=`.
+3. **Send it.** HolyArrs keeps to the card's pacing and stops waiting after `timeout_ms`.
+4. **Read the answer.** The reader walks the answer, up to 8 MB, and fills each result. It builds a missing magnet from the hash and makes relative links whole.
+5. **Explain a failure.** An answer that isn't the result list, an expired sign-in (`signed_out_if`) and a bot check (`blocked_if`) each get their own message in HolyArrs.
+
+## The card
+
+| Key | Required | What it is |
+|---|---|---|
+| `$schema` | | Points your editor at the rules. Keep it |
+| `format` | yes | The card format, `1` |
+| `id` | yes | Up to 40 lowercase letters, numbers and dashes. The same as the folder |
+| `name` | yes | The site's name, up to 60 characters (about 20 in Chinese or Japanese) |
+| `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese) |
+| `languages` | yes | Languages most releases are in, such as `["en"]` |
+| `kinds` | yes | `movie`, `tv` and `music`. `book` is in the format, but HolyArrs doesn't search for books yet |
+| `private` | yes | `true` when the site needs an account |
+| `addresses` | yes | `https://` with no `/` at the end. HolyArrs 1.4.0 uses only the first |
+| `sign_in` | yes | `{"type": "none"}`, or `{"type": "cookie"}` for a site that needs the person's browser cookie (HolyArrs 1.4.1 and newer). `key` is in the format, but HolyArrs has no field for a card's key yet |
+| `pacing` | yes | `gap_ms` between two calls (500 to 600000), `per_hour` at most (1 to 3600), `timeout_ms` (2000 to 60000) |
+| `search` | yes | The search [request](#requests) |
+| `latest` | | The request for the site's newest list, read without words. Without it HolyArrs only finds releases here by searching, and its **Test** button searches for "linux" |
+| `search_text` | | What [`{text}`](#slots) holds |
+| `categories` | | The site's own category ids, for kinds the card lists: `{"movie": ["1"], "tv": ["2"]}` |
+| `reader` | yes | How to [read the answer](#the-readers) |
+| `maintainers` | yes | GitHub names of the people who look after the card |
+
+For a public site, use `gap_ms` 2000 or more and `per_hour` 100 or less, unless the site's own rules say otherwise.
+
+## Requests
+
+`search` and `latest` have the same keys:
+
+| Key | What it is |
+|---|---|
+| `path` | Required. What comes after the address, starting with `/` |
+| `method` | `GET` (when left out) or `POST` |
+| `body` | A JSON object, for `POST` only |
+| `headers` | Extra headers. HolyArrs sets `Host` and `Content-Length` itself |
+
+In a `body`, a string that is only a slot keeps its type: numbers and category ids are sent as numbers, `{categories}` as a list, everything else as text. An empty slot removes its key. `{imdb_number}` is sent as a number there and loses its leading zeros, so use `{imdb}` in a body. A body always goes out as `application/json`; a form can't be sent.
+
+## Slots
+
+| Slot | Filled with |
+|---|---|
+| `{text}` | The search words |
+| `{imdb}` / `{imdb_number}` | `tt0111161` / `0111161` |
+| `{category}` / `{categories}` | The first / all of the card's `categories` for the kind being searched |
+
+`search` needs `{text}`, `{imdb}` or `{imdb_number}`.
+
+The format also has `{tmdb}`, `{tvdb}`, `{season}`, `{episode}`, `{page}`, `{limit}`, which HolyArrs leaves empty, so don't build a card that depends on one. `{cookie}` holds the person's cookie on a `cookie` card (HolyArrs 1.4.1 and newer), and `{key}` belongs to `key` cards, which HolyArrs can't use yet. Season and episode are already part of `{text}`.
+
+`search_text` says what `{text}` holds:
+
+| `search_text` | `{text}` is |
+|---|---|
+| left out | The title with the year, or with the episode: `Show S01E05` |
+| `title` | The title alone |
+| `episode_number` | The title and the episode's number, as anime sites write it: `Show 05` |
+| `imdb` | The IMDb id, or the title when there is none |
+
+- With `imdb`, fill the `imdb` field too. HolyArrs drops every result whose id isn't the one it searched for.
+- A `search` with `{imdb}` and no `{text}` is skipped for titles that have no IMDb id.
+- For music, `{text}` is the artist and the album.
+
+## The readers
+
+| Reader | For | `items` | A field's `from` |
+|---|---|---|---|
+| `json` | JSON APIs | Path to the list. `*` goes into every entry of a list or object: `data.movies.*.torrents` | A path inside one entry: `size_bytes`, `file.name`. `^` looks one list up: `^title` |
+| `rss` | RSS and Torznab feeds | not used: every `<item>` is a result | A child's name without its prefix: `seeders` for `<nyaa:seeders>`. `enclosure@url` for an attribute; `attr:seeders` for `<torznab:attr name="seeders">` |
+| `html` | Result pages | Selector of one result row: `table#results tr.row` | A selector inside the row: `td:nth-child(2)`. `&` is the row itself. Add `"attr": "href"` to read an attribute |
+
+The html reader knows tag, `#id`, `.class`, `[attr]`, `[attr=v]`, `[attr*=v]`, `[attr^=v]`, `[attr$=v]`, `:first-child`, `:last-child`, `:nth-child(n)`, a space (anywhere inside) and `>` (directly inside).
+
+## Fields
+
+| Field | Required | Read as |
+|---|---|---|
+| `title` | yes | text, spaces tidied |
+| `link` or `hash` | one of them | a magnet or a download address; a 40-character or base32 hash |
+| `info` | | the release's page on the site |
+| `size` | | bytes, or written sizes such as `1.4 GiB` and `700 MB` |
+| `seeders`, `leechers`, `grabs` | | whole numbers, `1,204` included |
+| `date` | | unix seconds or milliseconds, RFC 3339, RFC 1123 and the usual written forms, in UTC |
+| `category` | | the site's own category |
+| `imdb` | | `tt0111161` or `111161` |
+| `id` | | what tells this release from the others; else the info page, hash or link |
+| `language` | | the release's language as the site writes it |
+
+A field is a short string or an object:
+
+```json
+"title": "name",
+"title": "{^title} ({^year}) {quality} {type|web=WEBRip,bluray=BluRay} -YTS",
+"size":  {"from": "magnet", "re": "[?&]xl=(\\d+)"},
+"link":  {"from": "a[href^=magnet]", "attr": "href"},
+"seeders": {"from": "status", "map": {"dead": "0"}}
+```
+
+- A string with `{ }` is a **template**. `{name|a=A,b=B}` swaps values and drops any it doesn't list.
+- `re` keeps the part inside its one `( )` group.
+- `attr` reads an attribute instead of the text (`html` only).
+- `else` is a second path, read when `from` gives nothing.
+- `map` swaps whole values. Write the keys of a `map`, and the left side of `a=A`, in lowercase; they match the site's value in any case.
+
+## Reader settings
+
+- `date_order`: `"mdy"` when the site writes `12/31/2025`. Day first when left out; a part above 12 settles it either way.
+- `trackers`: HolyArrs builds a magnet from the hash with these and uses it before the link.
+- `magnet_name`: take the title from the magnet's name.
+- `skip_categories`: drop results of these categories.
+- `signed_out_if`: words on the page that mean the sign-in ran out. Only useful once cards can sign in.
+- `blocked_if`: words in the first 64 KB of the page that mean a bot check or a block, in any case.
+
+## From this repo to HolyArrs
+
+1. Every pull request runs `cardcheck`. It reads each card's saved answer again and compares the results with `expected.json`.
+2. After a merge, a workflow puts all cards in one file and signs it. The key is kept in a GitHub environment that only `main` can use.
+3. The signed list is served at `https://api.holyarrs.com/addons/indexers/indexers.json`.
+4. HolyArrs 1.4.7 and newer fetches it once a day. It uses the list only when the signature is right and the list is newer than the one it has. If anything fails, it keeps the cards it has.
+
+What arrives when:
+
+| Change | Reaches people |
+|---|---|
+| `search`, `latest`, `search_text`, `categories`, `reader` | Within a day |
+| `name`, `addresses`, `pacing`, `kinds` | With a HolyArrs release. A site someone already added keeps the address and limits it was added with |
+| A new site | With a HolyArrs release |
+
+## Versions
+
+`format` is the card format. HolyArrs skips cards with a higher number than it knows, so an older install never breaks on a newer card. New fields arrive with a new `format`.
