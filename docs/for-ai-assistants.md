@@ -96,4 +96,6 @@ go run -C .github/scripts ./cardcheck
 
 The first command shows what the card finds. The second saves the site's answer as the card's test and adds the site to the README's list. The last must end with `0 with problems`. Then they commit the site's folder and `README.md`, one site per pull request.
 
+If they don't have Go, they can paste the card into https://holyarrs.com/add-ons/indexers/submit/ instead. That page checks the card in the browser, makes its test from the answer they saved, and opens the pull request.
+
 If the site needs an account, or a browser to pass a bot check, say that a card can't cover it and suggest **Ask for a site** on GitHub instead.
