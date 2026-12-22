@@ -37,11 +37,11 @@ Needs HolyArrs 1.4.7 or newer, which checks for card fixes once a day.
 
 These sites are already in HolyArrs. You don't install anything from this repo, and you don't need a separate indexer app for them.
 
-1. Open **Settings > Sources** and press **Add a Source**.
+1. Open **Settings › Indexers** and press **Add an Indexer**.
 2. Set **Kind of feed** to **Built-in site** and pick the site.
 3. Press **Save**. HolyArrs tests it right away.
 
-HolyArrs calls every place it searches a Source. The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built-in-sites/), and the [indexers page](https://holyarrs.com/add-ons/indexers/) shows which sites answer right now.
+The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built-in-sites/), and the [indexers page](https://holyarrs.com/add-ons/indexers/) shows which sites answer right now.
 
 <details>
 <summary><b>Questions people ask</b></summary>
