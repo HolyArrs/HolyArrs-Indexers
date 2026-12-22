@@ -1,5 +1,8 @@
 // Sites written into the app itself rather than as cards; listed so the page shows every site HolyArrs searches.
 import BUILTIN from "./builtin.json";
+// The window beside the title, the steps under the list, and every section after it. Made by dev/build-addon-story.py
+// in HolyArrs-Site, which gives the four add-ons pages the same look; {{count}} is the number of sites.
+import SECTIONS from "./sections.html";
 // holyarrs.com/add-ons/indexers/: the list of sites HolyArrs can search, whether each
 // one answers right now, and the signed card list the app downloads.
 // The signed file is served as published on the repo's "published" branch;
@@ -7,9 +10,7 @@ import BUILTIN from "./builtin.json";
 
 const REPO = "HolyArrs/HolyArrs-Indexers";
 const LIST = `https://raw.githubusercontent.com/${REPO}/published/indexers.json`;
-const REQUEST = `https://github.com/${REPO}/issues/new?template=request-a-site.yml`;
 const REPORT = `https://github.com/${REPO}/issues/new?template=report-a-site.yml`;
-const CONTACT = "support@holyarrs.com";
 const SITE = "https://holyarrs.com";
 // The page lives at holyarrs.com/add-ons/indexers/; the app reads api.holyarrs.com/addons/indexers/.
 const BASE = "/add-ons/indexers";
@@ -17,8 +18,9 @@ const HOME = `${SITE}${BASE}/`;
 // The share cover follows holyarrs.com's seasonal covers; swap the file with the season.
 const COVER = "xmas-indexers-1200x630.jpg";
 const COVER_SRC = `https://raw.githubusercontent.com/${REPO}/main/.github/worker/img/${COVER}`;
-// The shell (header, footer, styles) comes from the plugins page, the closest page in kind.
-const SHELL = `${SITE}/add-ons/plugins/`;
+// The shell (header, footer, styles) comes from the plugins page, the closest page in kind. It is kept for ten minutes:
+// raise ?v= together with landing.css, so new sections never show up in the old styles.
+const SHELL = `${SITE}/add-ons/plugins/?v=39`;
 
 function langBoxes(ls) {
   if (!ls.length) return `<span class="ix-lc">ANY</span>`;
@@ -200,6 +202,7 @@ function state(st) {
 }
 
 function main(list, st) {
+  const [art, steps, rest] = SECTIONS.replaceAll("{{count}}", list.length).split(/<!-- (?:steps|rest) -->\r?\n/);
   const up = list.filter((c) => nowOf(st[c.id]) === "up").length;
   const lim = list.filter((c) => nowOf(st[c.id]) === "limited").length;
   const last = Object.values(st).map((x) => Date.parse(x.at)).filter(Boolean).sort().pop();
@@ -236,8 +239,9 @@ function main(list, st) {
         <div class="tv-stage__copy">
           <h1>Search more with HolyArrs.</h1>
           <p class="tv-lede">${list.length} sites HolyArrs reads by itself. Many of them are small cards with no code in them, and when one changes, HolyArrs can pick up the fix within a day, without an update.</p>
-          <div class="tv-cta"><a class="box box--red" href="${REQUEST}">Submit a site</a><a class="box" href="${REPORT}">Report a broken site</a><a class="box" href="https://github.com/${REPO}">Write a card</a></div>
+          <div class="tv-cta"><a class="box box--red" href="#list">Browse<span class="tv-cta__more"> sites</span></a><a class="box" href="#make">Add one</a><a class="box" href="${REPORT}" title="Report a broken site">Report one</a></div>
         </div>
+        ${art}
       </div>
     </section>
     <section class="tv-sec" id="list">
@@ -261,10 +265,11 @@ function main(list, st) {
         <li class="ix-row ix-head"><button type="button" data-sort="name" aria-sort="ascending">Site</button><button type="button" data-sort="has">Category</button><button type="button" data-sort="lang">Languages</button><button type="button" data-sort="proto">Protocol</button><button type="button" data-sort="access">Access</button><button type="button" data-sort="now">Status</button></li>
         ${items || "<li class=\"ix-row\">The list is not published yet.</li>"}
       </ul>
+      <script src="/add-ons/pager.js?v=2" data-noun="site"></script>
       ${SCRIPT}
-      <p class="ix-note">Adding an indexer with a coding assistant? Point it at <a href="/ai/indexer.md">holyarrs.com/ai/indexer.md</a>.</p>
-      <p class="ix-note">This page lists sites only. It hosts nothing and links to no releases. Run a site and want it off the list? Email <a href="mailto:${CONTACT}">${CONTACT}</a> and it leaves with the next list.</p>
-    </section>`;
+      ${steps}
+    </section>
+${rest}`;
 }
 
 // Filter and sort run in the page; with scripts off the full list still shows.
@@ -335,18 +340,13 @@ const SCRIPT = `<script>
 </script>`;
 
 const STYLE = `<style>
-  .ix-stage .tv-stage__in { grid-template-columns: 1fr; }
-  .ix-note { color: var(--muted, inherit); max-width: 70ch; margin: 12px 0 24px; }
-  .ix-note a { color: inherit; }
   .ix-list { list-style: none; margin: 0 0 24px; padding: 0; border: 1px solid var(--ink); background: var(--paper-2, var(--paper)); box-shadow: 3px 3px 0 var(--shadow, var(--ink)); }
-  .ix-row { display: grid; grid-template-columns: minmax(0, 1fr) 106px 120px 69px 50px 46px; gap: 16px; align-items: baseline; padding: 10px 20px; border-top: 1px solid var(--line); }
+  .ix-row { display: grid; grid-template-columns: minmax(0, 1fr) 106px 120px 84px 68px 64px; gap: 16px; align-items: center; padding: 10px 20px; border-top: 1px solid var(--line); }
   .ix-row:first-child { border-top: 0; }
   .ix-head { font: 400 12px/1 var(--pixel); text-transform: uppercase; letter-spacing: var(--pixel-tracking); word-spacing: var(--pixel-word-spacing); color: var(--muted, inherit); padding-block: 14px; }
   .ix-head button { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
   .ix-head button:focus-visible { outline: 2px solid var(--red, #d22f25); outline-offset: 3px; }
   .ix-head button::after { content: "\\2195"; opacity: .35; }
-  .ix-head [data-sort="proto"], .ix-head [data-sort="access"], .ix-head [data-sort="now"] { position: relative; }
-  .ix-head [data-sort="proto"]::after, .ix-head [data-sort="access"]::after, .ix-head [data-sort="now"]::after { position: absolute; left: 100%; margin-left: 2px; font-size: 10px; }
   .ix-head button[aria-sort="ascending"]::after { content: "\\2191"; opacity: 1; }
   .ix-head button[aria-sort="descending"]::after { content: "\\2193"; opacity: 1; }
   .ix-filters { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, auto); gap: 12px; margin: 0 0 12px; }
@@ -371,9 +371,9 @@ const STYLE = `<style>
   .ix-filters input, .ix-filters select { font: 400 15px/1.2 var(--sans); color: var(--ink); background: var(--paper-2, var(--paper)); border: 1px solid var(--ink); border-radius: 0; padding: 10px 12px; min-height: 44px; width: 100%; box-sizing: border-box; }
   .ix-count { font-size: 14px; color: var(--muted, inherit); margin: 0 0 12px; }
   .ix-row[hidden] { display: none; }
-  .ix-site b { display: block; font: 400 22px/1.15 var(--serif); }
+  .ix-site b { display: block; font: 400 22px/1.15 var(--serif); font-kerning: none; } /* kerning pushes the T of LimeTorrents into the e */
   .ix-site { min-width: 0; }
-  .ix-site span { display: block; font-size: 11px; line-height: 1.3; color: var(--muted, inherit); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ix-site span { display: block; font-size: 13px; line-height: 1.35; color: var(--muted, inherit); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ix-has, .ix-lang, .ix-access { font-size: 15px; }
   .ix-ac { display: inline-flex; align-items: center; gap: 6px; font: 400 13px/1 var(--pixel); letter-spacing: var(--pixel-tracking); word-spacing: .15em; white-space: nowrap; }
   .ix-ac svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -403,11 +403,24 @@ const STYLE = `<style>
   }
   .ix-limited::before { background: #e0a91b; }
   .ix-unknown::before { background: #b7b0a2; }
+  /* Narrow lists: what a site is about wraps instead of ending in dots. */
+  @media (max-width: 1000px) { .ix-site span { white-space: normal; overflow: visible; text-wrap: balance; } }
+  /* Tablets: the search box gets a row of its own, the five pickers share the next one. */
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .ix-filters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .ix-filters > :first-child { grid-column: 1 / -1; }
+    .ix-filters .ix-field { width: auto; }
+    .ix-filters .ix-field .ix-pick__list { width: max-content; min-width: 100%; }
+    .ix-filters > :nth-last-child(-n+2) .ix-pick__list { left: auto; right: 0; }
+  }
   @media (max-width: 760px) {
     .ix-filters { grid-template-columns: 1fr 1fr; }
-    .ix-filters label:first-child { grid-column: 1 / -1; }
-    .ix-head { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    .ix-filters > :is(:first-child, :last-child) { grid-column: 1 / -1; }
     .ix-row { grid-template-columns: 1fr auto auto; gap: 6px 12px; padding: 14px 16px; }
+    .ix-head { display: flex; gap: 20px; padding-block: 4px; }
+    .ix-head button { min-height: 40px; }
+    .ix-head :is([data-sort="has"], [data-sort="proto"], [data-sort="access"]) { display: none; } /* one row; the pickers above cover these */
+    .ix-pr, .ix-access { display: flex; }
     .ix-pr { grid-column: 2; grid-row: 2; }
     .ix-site { grid-column: 1 / -1; }
     .ix-has, .ix-lang { grid-column: 1; font-size: 14px; }
@@ -418,7 +431,10 @@ const STYLE = `<style>
     .ix-stage { padding-bottom: 24px; }
     .ix-stage + #list { margin-top: 0; padding-top: 16px; }
   }
-</style>`;
+</style>
+<link rel="stylesheet" href="/add-ons/story.css?v=6">
+<link rel="stylesheet" href="/add-ons/pager.css?v=1">
+<script src="/add-ons/story.js?v=2" defer></script>`;
 
 function seo(list) {
   const ld = {
@@ -462,6 +478,7 @@ async function page(list, st) {
     .on("main", { element(el) { el.setInnerContent(main(list, st), { html: true }); } })
     .on("header a[href], footer a[href]", abs("href"))
     .on('a[aria-current="page"]', { element(el) { el.removeAttribute("aria-current"); } })
+    .on('.ao-kinds a[href$="/add-ons/indexers/"], header a[href="/add-ons/"]', { element(el) { el.setAttribute("aria-current", "page"); } })
     .transform(shell);
   return new Response(out.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
 }

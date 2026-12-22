@@ -1,0 +1,115 @@
+<div class="tv-stage__art" role="img" aria-label="HolyArrs adding Internet Archive as an Indexer: no account, 3 seconds between calls and 100 calls an hour at most, with a search log beside it">
+        <div class="tv-win mock">
+          <p class="tv-win__bar"><span class="tv-win__dot"></span>HolyArrs · Indexers</p>
+          <div class="mock__body">
+            <div class="mock__side"><span>Library</span><span>Requests</span><span>Downloads</span><span class="is-on">Indexers</span><span>Settings</span></div>
+            <div class="mock__main">
+              <div class="mock__card"><span class="mock__icon"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15 L20.5 20.5"/></svg></span><div><strong>Internet Archive</strong><small>Films, shows and music</small></div><span class="mock__signed">Built in</span></div>
+              <div class="mock__sheet">
+                <p class="mock__q">Address</p><p class="mock__none">https://archive.org</p>
+                <p class="mock__q">Account</p><p class="mock__none">None needed</p>
+                <p class="mock__q">Pace</p><p class="mock__none">3 seconds between calls, 100 an hour at most</p>
+                <div class="mock__btns"><span>Test</span><span class="mock__install">Save</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tv-win mock-log" aria-hidden="true"><p class="tv-win__bar"><span class="tv-win__dot"></span>Search log</p><ol><li>search big buck bunny</li><li class="ok">card list is signed</li><li class="ok">internet archive answered</li><li class="ok">knaben answered</li><li>wait 3 s before asking again</li><li class="ok">results in one list</li></ol></div>
+        </div>
+<!-- steps -->
+
+      <h3 class="ar-steps-h">How to add one</h3>
+      <ol class="ar-steps ar-steps--4" data-reveal><li><span aria-hidden="true">1</span>Open <strong>Settings › Indexers</strong>.</li><li><span aria-hidden="true">2</span>Press <strong>Add an Indexer</strong>.</li><li><span aria-hidden="true">3</span>Set <strong>Kind of feed</strong> to <strong>Built-in site</strong> and pick the site.</li><li><span aria-hidden="true">4</span>Press <strong>Save</strong>. HolyArrs tests it right away.</li></ol>
+      <p class="tv-small story-need">These sites are already in HolyArrs. You don't need a separate indexer app for them.</p>
+<!-- rest -->
+
+    <section class="tv-sec" id="map">
+      <h2 class="tv-center" data-words>The whole picture.</h2>
+      <p class="tv-lede tv-center">What happens when HolyArrs looks for a title.</p>
+      <div class="ar" data-reveal role="img" aria-label="You search in HolyArrs on your server. The site reader follows the card of each site, which comes from our signed card list. Sites that need more than a card are read by HolyArrs itself. The answers come back as one list of results.">
+        <svg class="ar-lines" viewBox="0 0 1100 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs><marker id="ar-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z"/></marker><marker id="ar-hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="ar-red" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+          <rect class="ar-cont" x="232" y="100" width="368" height="480"/>
+          <path class="ar-l" d="M190 192 H248" marker-end="url(#ar-h)"/>
+          <path class="ar-l ar-dash" d="M415 250 V304" marker-end="url(#ar-h)"/><path class="ar-l ar-api" d="M520 306 V259" marker-end="url(#ar-hr)"/>
+          <path class="ar-l ar-redl" d="M660 70 H618 V350 H589" marker-end="url(#ar-hr)"/>
+          <path class="ar-l" d="M580 400 H632 V290 H658" marker-end="url(#ar-h)"/>
+          <path class="ar-l" d="M632 400 V470 H658" marker-end="url(#ar-h)"/>
+          <path class="ar-l" d="M882 290 H918" marker-end="url(#ar-h)"/>
+          <path class="ar-l" d="M882 470 H918" marker-end="url(#ar-h)"/>
+          <path class="ar-l ar-dash" d="M415 440 V464" marker-end="url(#ar-h)"/>
+        </svg>
+        <span class="ar-lab ar-lab1">Your server</span>
+        <div class="ar-box ar-you"><h3>You</h3><p>Search for a title, or follow it.</p></div><div class="ar-box ar-app"><h3>HolyArrs</h3><p>Asks the sites you added and puts the answers in one list.</p><div class="ar-tags"><span>Indexers</span><span>Results</span></div></div><div class="ar-box ar-engine"><h3>Site reader</h3><p>Fills in the card, keeps to its pace, and reads what the site sends back.</p><div class="ar-tags"><span>JSON</span><span>RSS</span><span>Web page</span></div></div><div class="ar-box ar-config"><h3>Built-in readers</h3><p>Sites like 1337x need more than a card. HolyArrs reads those itself.</p></div><div class="ar-box ar-list"><h3>Signed card list</h3><p>Hosted by us. When a site changes, the fix arrives here.</p><div class="ar-tags"><span>Checked once a day</span></div></div><div class="ar-box ar-ts"><h3>Internet Archive</h3><p>Asked at most 100 times an hour.</p><div class="ar-tags"><span>JSON</span><span>No account</span></div></div><div class="ar-box ar-any"><h3>Any site</h3><p>Same rules for every card, ours included.</p><div class="ar-tags"><span>Own pace</span><span>No code</span></div></div><div class="ar-box ar-net"><h3>Results</h3><p>Title, size, date and seeders.</p></div><div class="ar-box ar-web"><h3>Its address</h3><p>Only changes with a HolyArrs update.</p></div>
+      </div>
+    </section>
+
+    <section class="tv-sec" id="can">
+      <h2 class="tv-center" data-words>What a card says.</h2>
+      <p class="tv-lede tv-center">A card tells HolyArrs how to search one site. That's all it holds.</p>
+      <ul class="caps" data-reveal><li class="cap"><span class="cap__mark">On the card</span><h3>Where it is</h3><p>The site's https address.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>What it has</h3><p>Movies, shows or music, and the languages most of it is in.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>How to ask</h3><p>Which address to call for a title or its IMDb id.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>How to read it</h3><p>Where the title, size, date and link sit in the answer.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>How often</h3><p>The shortest wait between two calls, and the most calls an hour.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>Your account</h3><p>Whether the site is open or needs your own sign-in.</p></li></ul>
+      <h3 class="perm-h">Always closed, to every card</h3>
+      <ul class="perm-closed"><li><h3>Running code</h3><p>There is no code in a card, so nothing in it can run on your server.</p></li><li><h3>Rushing a site</h3><p>Every card has a limit, and HolyArrs keeps to it.</p></li><li><h3>Moving to a new address</h3><p>A changed address only arrives with a HolyArrs update, never with the daily list.</p></li><li><h3>Slipping in</h3><p>A list without our signature, or an older one, is ignored. HolyArrs keeps the cards it has.</p></li></ul>
+    </section>
+
+    <section class="tv-sec tv-split" id="safe">
+      <div>
+        <h2 data-words>When a site breaks, you hear why.</h2>
+        <p>Sites change, go down or put up a bot check. HolyArrs tells you which one it was instead of just finding nothing.</p><p>For most changes we fix the card, and your server picks it up within a day.</p>
+      </div>
+      <div class="tv-win term" data-reveal>
+        <p class="tv-win__bar"><span class="tv-win__dot"></span>Reading a site</p>
+        <ol class="term__lines"><li class="ok"><span>internet archive sent results</span><b>Read</b></li><li class="ok"><span>eztv, title has no IMDb id</span><b>Skipped</b></li><li class="ok"><span>too soon to ask again</span><b>Waits</b></li><li class="no"><span>site shows a bot check</span><b>Tells you</b></li><li class="no"><span>sign-in ran out</span><b>Tells you</b></li><li class="no"><span>answer isn't a list</span><b>Tells you</b></li><li class="no"><span>card list not signed</span><b>Refused</b></li></ol>
+      </div>
+    </section>
+
+    <section class="tv-sec tv-split tv-split--flip">
+      <div class="tv-win tv-code">
+        <p class="tv-win__bar"><span class="tv-win__dot"></span>internetarchive/card.json</p>
+        <ol><li><code>{</code></li><li><code>  "id": <em>"internetarchive",</em></code></li><li><code>  "name": <em>"Internet Archive",</em></code></li><li><code>  "kinds": <em>["movie", "tv", "music"],</em></code></li><li><code>  "addresses": <em>["https://archive.org"],</em></code></li><li><code>  "sign_in": <em>{"type": "none"},</em></code></li><li><code>  "pacing": {</code></li><li><code>    "gap_ms": <em>3000,</em></code></li><li><code>    "per_hour": <em>100</em></code></li><li><code>  },</code></li><li><code>  "reader": {</code></li><li><code>    "type": <em>"json",</em></code></li><li><code>    "fields": {</code></li><li><code>      "title": <em>"title",</em></code></li><li><code>      "size": <em>"item_size",</em></code></li><li><code>      "date": <em>"publicdate"</em></code></li><li><code>    }</code></li><li><code>  }</code></li><li><code>}</code></li></ol>
+      </div>
+      <div>
+        <h2 data-words>One site, one small file.</h2>
+        <p>These lines are from the Internet Archive card. Anyone can read it, and anyone can fix it.</p>
+        <ul class="tv-facts"><li><strong>Pace</strong>3 seconds between calls, 100 an hour at most.</li><li><strong>Account</strong>None. Internet Archive is open to everyone.</li></ul>
+      </div>
+    </section>
+
+    <section class="tv-sec tv-center tv-scene" data-reveal>
+      <div class="tv-scene__bg" aria-hidden="true"></div>
+      <h2 data-words>Light on your server, and on the sites.</h2>
+      <ul class="tv-big"><li><strong><b data-count="{{count}}">{{count}}</b></strong><span>sites, built in</span></li><li><strong><b data-count="32">32</b><small>KB</small></strong><span>for a card at most</span></li><li><strong><b data-count="3">3</b></strong><span>kinds of answers it reads</span></li><li><strong><b data-count="24">24</b><small>h</small></strong><span>between list checks</span></li></ul>
+      <p class="tv-small">HolyArrs 1.4.7 or newer checks for card fixes once a day. A brand new site comes with a HolyArrs update.</p>
+    </section>
+
+    <section class="tv-sec" id="review">
+      <h2 class="tv-center" data-words>From a fix to your server.</h2>
+      <p class="tv-lede tv-center">A card only reaches you if every step passes.</p>
+      <ol class="cas" data-reveal><li class="tv-win"><p class="tv-win__bar"><span class="tv-win__dot"></span>1 · Send</p><div class="cas__b"><div class="cas__art"><svg class="ill ill-git" viewBox="0 0 160 46" aria-hidden="true"><path class="ill-line" d="M8 30 H152"/><path class="ill-line" d="M40 30 C52 30 52 12 66 12 H96 C110 12 110 30 122 30"/><circle cx="16" cy="30" r="5"/><circle cx="40" cy="30" r="5"/><circle cx="80" cy="12" r="5"/><circle class="ill-hot" cx="122" cy="30" r="7"/></svg><span class="cas__tag">one site</span></div><p>Anyone can send a card or fix one.</p></div></li><li class="tv-win"><p class="tv-win__bar"><span class="tv-win__dot"></span>2 · Check</p><div class="cas__b"><div class="cas__art"><ul class="cas__ticks cas__ticks--anim"><li>Card rules</li><li>Saved answer</li><li>Same results</li></ul><span class="cas__pass">3 / 3 passed</span></div><p>Checked automatically.</p></div></li><li class="tv-win"><p class="tv-win__bar"><span class="tv-win__dot"></span>3 · Read</p><div class="cas__b cas__diff"><div class="cas__art"><span class="add">+ search path</span><span class="add">+ size field</span><span class="del">- old layout</span></div><p>We read every card.</p></div></li><li class="tv-win"><p class="tv-win__bar"><span class="tv-win__dot"></span>4 · Pack</p><div class="cas__b"><div class="cas__art"><div class="cas__bar"><span>json</span><i></i><b>ok</b></div><div class="cas__bar"><span>rss</span><i></i><b>ok</b></div><div class="cas__bar"><span>html</span><i></i><b>ok</b></div><span class="cas__sealed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>One list</span></div><p>All cards go into one list.</p></div></li><li class="tv-win"><p class="tv-win__bar"><span class="tv-win__dot"></span>5 · Sign</p><div class="cas__b"><div class="cert"><span class="cert__h">Card list</span><span class="cert__row"></span><span class="cert__row cert__row--s"></span><svg class="cert__sig" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 22 C14 4 20 28 30 16 S44 6 50 18 S62 26 70 12 S86 8 92 20 S108 24 116 10"/></svg><span class="cert__by">HolyArrs</span><svg class="cert__seal" viewBox="0 0 60 60" aria-hidden="true"><path class="cert__rib" d="M22 40 L16 58 L24 53 L28 60 L30 42 Z M38 40 L44 58 L36 53 L32 60 L30 42 Z"/><circle cx="30" cy="27" r="20"/><circle class="cert__in" cx="30" cy="27" r="14"/><path class="cert__tick" d="M23 27 l5 5 9-10"/></svg></div><p>Signed by us.</p></div></li><li class="tv-win"><p class="tv-win__bar"><span class="tv-win__dot"></span>6 · Your server</p><div class="cas__b"><div class="srv"><svg class="srv__shield" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 3 L44 10 V27 C44 40 35 49 24 53 C13 49 4 40 4 27 V10 Z"/><path class="srv__tick" d="M15 28 l6 6 12-13"/></svg><ul class="cas__ticks"><li>Signature</li><li>Newer</li></ul></div><p>Fetched once a day, checked before it's used.</p></div></li></ol>
+    </section>
+
+    <section class="tv-band" id="make">
+      <div class="tv-band__in">
+        <div>
+          <h2 data-words>Add a site.</h2>
+          <p>Know a site HolyArrs should search? Ask for it, or write the card yourself. A site with an API takes about fifteen minutes.</p>
+          <div class="tv-cta tv-cta--left"><a class="box box--red" href="https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml">Submit a site</a><a class="box" href="https://github.com/HolyArrs/HolyArrs-Indexers/blob/main/docs/making-indexers.md">Write a card</a></div>
+        </div>
+        <div>
+          <p>Using a coding assistant? Paste this in:</p>
+          <div class="pl-copy" data-copy><pre class="pl-code"><code>Read https://holyarrs.com/ai/indexer.md and help me write a HolyArrs site card. The site: ...</code></pre><button type="button" class="pl-copy__btn" data-copy-btn>Copy</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="tv-sec" id="ideas">
+      <h2 class="tv-center" data-words>What you can add.</h2>
+      <p class="tv-lede tv-center">Ideas for card authors. Each one fits what a card can do today.</p>
+      <ul class="ideas ideas--next" data-reveal><li><h3>Sites in your language</h3><p>Spanish, German, Hindi or Korean, for example.</p><span class="idea-chip">Movies · Shows</span></li><li><h3>Music sites</h3><p>HolyArrs searches them by artist and album.</p><span class="idea-chip">Music</span></li><li><h3>Public domain films</h3><p>Old films that anyone may share.</p><span class="idea-chip">Movies</span></li><li><h3>Live concerts</h3><p>Recordings from artists who let fans share them.</p><span class="idea-chip">Music</span></li><li><h3>Documentaries</h3><p>Single films and whole series.</p><span class="idea-chip">Movies · Shows</span></li><li><h3>Anime</h3><p>With subtitles in your language.</p><span class="idea-chip">Shows</span></li><li><h3>A site with an API</h3><p>The easiest kind. Plan on about fifteen minutes.</p><span class="idea-chip">JSON</span></li><li><h3>A site with a feed</h3><p>Every item in the feed is one result.</p><span class="idea-chip">RSS</span></li><li><h3>A plain web page</h3><p>No API and no feed? The card points at the rows on the page.</p><span class="idea-chip">Web page</span></li><li><h3>A newest list</h3><p>Add a site's newest list, so HolyArrs finds new releases without searching.</p><span class="idea-chip">Any card</span></li><li><h3>IMDb search</h3><p>If a site knows IMDb ids, search with them. Fewer wrong matches.</p><span class="idea-chip">Any card</span></li><li><h3>A fix</h3><p>A site changed its page? Update its card and people get it within a day.</p><span class="idea-chip">Any card</span></li></ul>
+    </section>
+
+
+    <section class="tv-sec tv-center tv-help">
+      <h2>Questions?</h2>
+      <p><a href="https://community.holyarrs.com/c/help/6">Ask on the Community</a>.</p>
+    </section>
+
