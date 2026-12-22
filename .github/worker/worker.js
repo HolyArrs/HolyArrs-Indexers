@@ -341,7 +341,7 @@ const SCRIPT = `<script>
 
 const STYLE = `<style>
   .ix-list { list-style: none; margin: 0 0 24px; padding: 0; border: 1px solid var(--ink); background: var(--paper-2, var(--paper)); box-shadow: 3px 3px 0 var(--shadow, var(--ink)); }
-  .ix-row { display: grid; grid-template-columns: minmax(0, 1fr) 106px 120px 84px 68px 64px; gap: 16px; align-items: center; padding: 10px 20px; border-top: 1px solid var(--line); }
+  .ix-row { display: grid; grid-template-columns: minmax(0, 1fr) 106px 128px 84px 68px 64px; gap: 16px; align-items: center; padding: 10px 20px; border-top: 1px solid var(--line); }
   .ix-row:first-child { border-top: 0; }
   .ix-head { font: 400 12px/1 var(--pixel); text-transform: uppercase; letter-spacing: var(--pixel-tracking); word-spacing: var(--pixel-word-spacing); color: var(--muted, inherit); padding-block: 14px; }
   .ix-head button { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
@@ -384,7 +384,7 @@ const STYLE = `<style>
   .ix-k svg { width: 18px; height: 18px; }
   .ix-k.ix-no { opacity: .2; }
   .ix-lang { display: flex; flex-wrap: nowrap; gap: 6px; }
-  .ix-lc { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 7px 0 3px; border: 1px solid var(--ink); font: 400 14px/1 var(--pixel); letter-spacing: var(--pixel-tracking); }
+  .ix-lc { display: inline-flex; flex: none; align-items: center; gap: 5px; white-space: nowrap; height: 26px; padding: 0 7px 0 3px; border: 1px solid var(--ink); font: 400 14px/1 var(--pixel); letter-spacing: var(--pixel-tracking); }
   .ix-row [data-tip] { position: relative; }
   .ix-row [data-tip]:hover::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 30; white-space: pre; text-align: left; padding: 6px 9px; background: var(--ink); color: var(--paper); border: 1px solid var(--paper); font: 400 13px/1.35 var(--pixel); letter-spacing: var(--pixel-tracking); text-transform: none; pointer-events: none; }
   .ix-row .ix-st[data-tip]:hover::after { left: auto; right: -8px; transform: none; }
