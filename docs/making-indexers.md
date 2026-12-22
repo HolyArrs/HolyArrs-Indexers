@@ -5,6 +5,8 @@ You need [Go](https://go.dev/dl/) 1.27 or newer and a site that anyone can searc
 - What each field, slot and reader does: [how indexers work](how-indexers-work.md).
 - Working with a coding assistant? Give it [for-ai-assistants.md](for-ai-assistants.md).
 
+No Go? Write the card (steps 1 and 2), then send it from [holyarrs.com/add-ons/indexers/submit](https://holyarrs.com/add-ons/indexers/submit/). The page checks the card in your browser, makes its test from the answer you saved, and opens the pull request for you.
+
 Run every command from the top of the repo. Replace `<id>` with your site's id: lowercase letters, numbers and dashes, such as `nyaa`.
 
 ## 1. Look at the site's answer

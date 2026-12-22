@@ -10,11 +10,11 @@ import SECTIONS from "./sections.html";
 
 const REPO = "HolyArrs/HolyArrs-Indexers";
 const LIST = `https://raw.githubusercontent.com/${REPO}/published/indexers.json`;
-const REPORT = `https://github.com/${REPO}/issues/new?template=report-a-site.yml`;
 const SITE = "https://holyarrs.com";
 // The page lives at holyarrs.com/add-ons/indexers/; the app reads api.holyarrs.com/addons/indexers/.
 const BASE = "/add-ons/indexers";
 const HOME = `${SITE}${BASE}/`;
+const REPORT = `${BASE}/submit/?for=report`;
 // The share cover follows holyarrs.com's seasonal covers; swap the file with the season.
 const COVER = "xmas-indexers-1200x630.jpg";
 const COVER_SRC = `https://raw.githubusercontent.com/${REPO}/main/.github/worker/img/${COVER}`;
@@ -52,6 +52,8 @@ export default {
       url.pathname = url.pathname.slice("/addons/indexers".length);
       if (!["/indexers.json", "/status.json", "/stats.json"].includes(url.pathname)) return new Response("Not found", { status: 404 });
     } else if (url.pathname.startsWith(BASE + "/")) url.pathname = url.pathname.slice(BASE.length);
+    // The submit form and My sites are pages of holyarrs.com itself (HolyArrs-Site); this Worker only lets them through.
+    if (/^\/(submit|mine)(\/|$)/.test(url.pathname)) return fetch(req);
     switch (url.pathname) {
       case "/indexers.json": {
         const r = await fetch(LIST, { cf: { cacheTtl: 300, cacheEverything: true } });
