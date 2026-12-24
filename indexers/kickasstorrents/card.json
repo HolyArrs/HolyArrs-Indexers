@@ -3,7 +3,7 @@
   "format": 1,
   "id": "kickasstorrents",
   "name": "KickassTorrents",
-  "about": "Public index of movies and shows.",
+  "about": "Public index of movies and shows. This mirror holds mostly older releases.",
   "languages": ["en"],
   "kinds": ["movie", "tv"],
   "private": false,
@@ -11,7 +11,6 @@
   "sign_in": {"type": "none"},
   "pacing": {"gap_ms": 3000, "per_hour": 100, "timeout_ms": 20000},
   "search": {"path": "/usearch/{text}%20category:{category}/"},
-  "latest": {"path": "/{category}/"},
   "categories": {"movie": ["movies"], "tv": ["tv"]},
   "reader": {
     "type": "html",
