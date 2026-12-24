@@ -1,0 +1,35 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 1,
+  "id": "kickasstorrents",
+  "name": "KickassTorrents",
+  "about": "Public index of movies and shows.",
+  "languages": ["en"],
+  "kinds": ["movie", "tv"],
+  "private": false,
+  "addresses": ["https://kickasstorrents.bz"],
+  "sign_in": {"type": "none"},
+  "pacing": {"gap_ms": 3000, "per_hour": 100, "timeout_ms": 20000},
+  "search": {"path": "/usearch/{text}%20category:{category}/"},
+  "latest": {"path": "/{category}/"},
+  "categories": {"movie": ["movies"], "tv": ["tv"]},
+  "reader": {
+    "type": "html",
+    "items": "tr[id^=torrent_]",
+    "fields": {
+      "title": {"from": "a.cellMainLink", "re": "^(.*?)(?:\\.\\.\\.)?$"},
+      "hash": {"from": "a[title^=Torrent]", "attr": "href", "re": "btih%3[Aa]([0-9A-Fa-f]{40})"},
+      "info": {"from": "a.cellMainLink", "attr": "href"},
+      "size": "td:nth-child(2)",
+      "seeders": "td.green",
+      "leechers": "td.red"
+    },
+    "trackers": [
+      "udp://tracker.opentrackr.org:1337/announce",
+      "udp://open.stealth.si:80/announce",
+      "udp://exodus.desync.com:6969/announce",
+      "udp://tracker.torrent.eu.org:451/announce"
+    ]
+  },
+  "maintainers": ["sry9681"]
+}
