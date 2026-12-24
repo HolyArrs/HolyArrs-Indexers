@@ -73,7 +73,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [ACG.RIP](indexers/acgrip/card.json) | Anime, music and games from Chinese and Japanese groups. | Movies, Shows | Open | `rss` |
 | [EZTV](indexers/eztv/card.json) | TV episodes, found by the show's IMDb id. | Shows | Open | `json` |
 | [Internet Archive](indexers/internetarchive/card.json) | Public domain and freely shared films, shows and music from archive.org. | Movies, Shows, Music | Open | `json` |
-| [KickassTorrents](indexers/kickasstorrents/card.json) | Public index of movies and shows. | Movies, Shows | Open | `html` |
+| [KickassTorrents](indexers/kickasstorrents/card.json) | Public index of movies and shows. This mirror holds mostly older releases. | Movies, Shows | Open | `html` |
 | [Knaben](indexers/knaben/card.json) | Searches many public torrent sites at once and answers with one list. | Movies, Shows, Music | Open | `json` |
 | [Mikan](indexers/mikan/card.json) | Anime releases from Chinese subtitle groups, by season. | Movies, Shows | Open | `rss` |
 | [Nyaa](indexers/nyaa/card.json) | The largest public tracker for anime, in many languages. | Movies, Shows | Open | `rss` |
