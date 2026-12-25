@@ -131,7 +131,7 @@ A field is a short string or an object:
 - `trackers`: HolyArrs builds a magnet from the hash with these and uses it before the link.
 - `magnet_name`: take the title from the magnet's name.
 - `skip_categories`: drop results of these categories.
-- `signed_out_if`: words on the page that mean the sign-in ran out. Only useful once cards can sign in.
+- `signed_out_if`: words on the page that mean the sign-in ran out. Only for sites with an account.
 - `blocked_if`: words in the first 64 KB of the page that mean a bot check or a block, in any case.
 
 ## From this repo to HolyArrs

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schema/card.schema.json",
+  "$schema": "../../docs/template/card.schema.json",
   "format": 1,
   "id": "torrentleech",
   "name": "TorrentLeech",
