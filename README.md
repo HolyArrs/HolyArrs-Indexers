@@ -113,7 +113,7 @@ HolyArrs has three readers built in, and a card picks one:
 
 Every card sets the least time between two calls and the most calls an hour, so HolyArrs stays gentle with the site. All fields, slots and readers are in [how indexers work](docs/how-indexers-work.md).
 
-Some sites need code inside HolyArrs: the ones with a sign-in, and the ones that need a browser to get past a bot check. [Ask for a site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) and say which it is.
+A site with a sign-in can have a card too, when your browser cookie is enough, as with TorrentDay. A site that needs a browser to get past a bot check needs code inside HolyArrs. For both, [ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first and say which it is.
 
 <a id="reach"></a>
 <a id="journey"></a>

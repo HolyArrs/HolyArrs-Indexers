@@ -15,7 +15,7 @@ Look at the site's real answer before you write anything. If you can't open the 
 3. `id`: up to 40 lowercase letters, numbers and dashes, with no dash first or last, the same as the folder name. `name`: up to 60 characters. `about`: up to 160. The whole card: up to 32 KB.
 4. `addresses`: `https://` only, no `/` at the end. HolyArrs uses the first.
 5. `pacing`: `gap_ms` 2000 or more, `per_hour` 100 or less, `timeout_ms` 20000, unless the site's own rules say otherwise.
-6. Only write cards for sites anyone can search without an account: `"private": false` and `"sign_in": {"type": "none"}`. Never put an API key, cookie, user name or passkey in the card or the sample.
+6. This guide is for sites anyone can search without an account: `"private": false` and `"sign_in": {"type": "none"}`. For a site with an account, stop and read the end of this page. Never put an API key, cookie, user name or passkey in the card or the sample.
 7. `title` and one of `link` or `hash` are required. Add `size`, `seeders`, `leechers`, `date` and `info` when the site has them.
 8. `maintainers` is the person's GitHub name. Ask for it.
 9. Keep the `$schema` line as it is.
@@ -98,4 +98,6 @@ The first command shows what the card finds. The second saves the site's answer 
 
 If they don't have Go, they can paste the card into https://holyarrs.com/add-ons/indexers/submit/ instead. That page checks the card in the browser, makes its test from the answer they saved, and opens the pull request.
 
-If the site needs an account, or a browser to pass a bot check, say that a card can't cover it and suggest **Ask for a site** on GitHub instead.
+If the site needs an account, don't write the card yet. HolyArrs 1.4.1 and newer can use the person's browser cookie for such a site, but we look at it together first: suggest **Ask for a site** on GitHub.
+
+If the site needs a browser to pass a bot check, say that a card can't cover it and suggest **Ask for a site** too.
