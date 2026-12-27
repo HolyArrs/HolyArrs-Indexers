@@ -10,6 +10,10 @@ import SECTIONS from "./sections.html";
 
 const REPO = "HolyArrs/HolyArrs-Indexers";
 const LIST = `https://raw.githubusercontent.com/${REPO}/published/indexers.json`;
+// The cards inside the newest HolyArrs: its main branch only moves with a release.
+const IN_APP = "https://raw.githubusercontent.com/HolyArrs/HolyArrs/main/app/backend/internal/sources/cards/cards.json";
+// Sites whose robots.txt keeps bots out. We never open them, so they have no entry in status.json.
+const NO_VISIT = new Set(["hd-space", "immortalseed"]);
 const SITE = "https://holyarrs.com";
 // The page lives at holyarrs.com/add-ons/indexers/; the app reads api.holyarrs.com/addons/indexers/.
 const BASE = "/add-ons/indexers";
@@ -79,7 +83,7 @@ export default {
       case "/sitemap.xml":
         return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${HOME}</loc><changefreq>daily</changefreq></url></urlset>\n`, { headers: { "content-type": "application/xml" } });
       case "/":
-        return page(await cards(), await status(env));
+        return page(await cards(), await status(env), await inApp());
       default:
         // The page borrows holyarrs.com's styles, fonts, pictures and scripts.
         if (/\.(css|js|woff2?|svg|png|webp|jpe?g|ico)$/.test(url.pathname)) {
@@ -94,7 +98,7 @@ export default {
     const out = {};
     for (const c of await cards()) {
       const addr = (c.addresses || [])[0];
-      if (!addr) continue;
+      if (!addr || NO_VISIT.has(c.id)) continue;
       let ok = false, code = 0;
       try {
         const r = await fetch(addr, { redirect: "follow", signal: AbortSignal.timeout(15000), headers: { "user-agent": "HolyArrs-Indexers status check" } });
@@ -117,6 +121,18 @@ async function cards() {
     return [...(payload.cards || []), ...BUILTIN.filter((c) => !ids.has(c.id))].sort((a, b) => a.name.localeCompare(b.name));
   } catch {
     return [...BUILTIN];
+  }
+}
+
+// The ids of the sites the newest HolyArrs has. When that can't be read we get null, and every
+// site is shown as usual: a site people already use must never look unavailable.
+async function inApp() {
+  try {
+    const r = await fetch(IN_APP, { signal: AbortSignal.timeout(5000), cf: { cacheTtl: 300, cacheEverything: true } });
+    const ids = r.ok ? (await r.json()).cards.map((c) => c.id) : [];
+    return ids.length ? new Set([...ids, ...BUILTIN.map((c) => c.id)]) : null;
+  } catch {
+    return null;
   }
 }
 
@@ -167,12 +183,13 @@ const DESC = "Indexers for HolyArrs, the self-hosted app for movies, shows and m
 
 // A site that answers 401, 403 or 429 is online but turned our check away (often a bot check),
 // so it gets its own yellow state instead of counting as fully up.
-const nowOf = (st) => (!st ? "unknown" : !st.ok ? "down" : [401, 403, 429].includes(st.code) ? "limited" : "up");
+const nowOf = (st) => (!st ? "unknown" : st.never ? "never" : !st.ok ? "down" : [401, 403, 429].includes(st.code) ? "limited" : "up");
 const NOW = {
   up: ["UP", "Answered our check"],
   limited: ["LIMITED", "Online, but turned our check away"],
   down: ["DOWN", "No answer or a server error"],
   unknown: ["NEW", "Not checked yet"],
+  never: ["NO CHECK", "This site asks bots to stay away"],
 };
 // What a reply code means, in plain words, for the status hover text.
 const CODE = {
@@ -195,7 +212,8 @@ const CODE = {
 function state(st) {
   const k = nowOf(st), [word, tip] = NOW[k];
   let text = word[0] + word.slice(1).toLowerCase();
-  if (st) {
+  if (k === "never") text += `\n${tip}`;
+  else if (st) {
     const [name, means] = CODE[st.code] || [st.code >= 500 ? "Server error" : st.code >= 400 ? "Refused" : "Answered", st.code >= 500 ? "The site's server had a problem." : st.code >= 400 ? "The site turned the request away." : "The site answered."];
     const h = Math.round((Date.now() - new Date(st.at)) / 36e5);
     text += ` · ${st.code ? st.code + " " + name : name}\nChecked ${h < 1 ? "under an hour" : h === 1 ? "1 hour" : h + " hours"} ago`;
@@ -203,14 +221,19 @@ function state(st) {
   return `<span class="pixel ix-st ix-${k}" data-tip="${esc(text)}"><span class="ix-word">${word}</span></span>`;
 }
 
-function main(list, st) {
+const ready = (all, have) => all.filter((c) => !have || have.has(c.id));
+
+function main(all, st, have) {
+  st = { ...st, ...Object.fromEntries([...NO_VISIT].map((id) => [id, { never: true }])) };
+  // A new site only works once a HolyArrs release has it; until then it is listed apart and not counted.
+  const list = ready(all, have), next = all.filter((c) => !list.includes(c));
   const [art, steps, rest] = SECTIONS.replaceAll("{{count}}", list.length).split(/<!-- (?:steps|rest) -->\r?\n/);
   const up = list.filter((c) => nowOf(st[c.id]) === "up").length;
   const lim = list.filter((c) => nowOf(st[c.id]) === "limited").length;
   const last = Object.values(st).map((x) => Date.parse(x.at)).filter(Boolean).sort().pop();
   const hours = last ? Math.max(0, Math.round((Date.now() - last) / 3600e3)) : null;
   const ago = hours === null ? "" : hours === 0 ? " less than an hour ago" : ` ${hours} hour${hours === 1 ? "" : "s"} ago`;
-  const items = list.map((c) => {
+  const row = (c) => {
     const kinds = [...new Set((c.kinds || []).map((k) => KIND[k] || k))];
     const langs = (c.languages || []).map(lang);
     const now = nowOf(st[c.id]);
@@ -222,7 +245,8 @@ function main(list, st) {
       <div class="ix-access" data-tip="${{open:"Public",signup:"Sign-up",private:"Private"}[access(c)]}"><span class="ix-ac">${ACCESS[access(c)].svg}<span class="ix-word">${ACCESS[access(c)].word}</span></span></div>
       <div class="ix-now">${state(st[c.id])}</div>
     </li>`;
-  }).join("");
+  };
+  const items = list.map(row).join("");
   const picker = (name, label, items) => `<div class="ix-field"><span id="ix-${name}-l">${label}</span><div class="ix-pick">
           <input type="hidden" name="${name}" value="">
           <button type="button" class="ix-pick__btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ix-${name}-l"><span class="ix-pick__val">All</span></button>
@@ -260,7 +284,7 @@ function main(list, st) {
         ${picker("lang", "Language", langCodes.map((l) => [lang(l), `<span class="ix-lc">${FLAG[l] ? `<img src="${BASE}/flag/${FLAG[l]}.png" alt="" width="22" height="15">` : ""}${esc(l.toUpperCase())}</span>${esc(lang(l))}`]))}
         ${picker("proto", "Protocol", Object.keys(PROTO).map((k) => [k, `<span class="ix-ac">${PROTO[k][2]}<span>${PROTO[k][0]}</span></span>`, PROTO[k][1]]))}
         ${picker("access", "Access", ["open", "signup", "private"].map((k) => [k, `<span class="ix-ac">${ACCESS[k].svg}<span>${ACCESS[k].word}</span></span>`, ACCESS[k].tip]))}
-        ${picker("now", "Status", ["up", "limited", "down", "unknown"].map((k) => [k, `<span class="pixel ix-st ix-${k}">${NOW[k][0]}</span>`, NOW[k][1]]))}
+        ${picker("now", "Status", ["up", "limited", "down", "unknown", ...(list.some((c) => NO_VISIT.has(c.id)) ? ["never"] : [])].map((k) => [k, `<span class="pixel ix-st ix-${k}">${NOW[k][0]}</span>`, NOW[k][1]]))}
       </form>
       <p class="ix-count" aria-live="polite"></p>
       <ul class="ix-list">
@@ -270,7 +294,11 @@ function main(list, st) {
       <script src="/add-ons/pager.js?v=2" data-noun="site"></script>
       ${SCRIPT}
       ${steps}
-    </section>
+    </section>${next.length ? `
+    <section class="tv-sec" id="next">
+      <h2>Coming with the next HolyArrs update</h2>
+      <ul class="ix-list">${next.map(row).join("")}</ul>
+    </section>` : ""}
 ${rest}`;
 }
 
@@ -279,7 +307,7 @@ const SCRIPT = `<script>
 (() => {
   const list = document.querySelector(".ix-list"), f = document.querySelector(".ix-filters"), count = document.querySelector(".ix-count");
   const rows = [...list.querySelectorAll(".ix-row:not(.ix-head)")];
-  const order = { up: 0, limited: 1, unknown: 2, down: 3 };
+  const order = { up: 0, limited: 1, unknown: 2, never: 2, down: 3 };
   let key = "name", dir = 1;
   function apply() {
     const q = f.q.value.trim().toLowerCase();
@@ -404,7 +432,7 @@ const STYLE = `<style>
     .ix-head [data-sort="proto"], .ix-head [data-sort="access"], .ix-head [data-sort="now"] { justify-self: center; }
   }
   .ix-limited::before { background: #e0a91b; }
-  .ix-unknown::before { background: #b7b0a2; }
+  .ix-unknown::before, .ix-never::before { background: #b7b0a2; }
   /* Narrow lists: what a site is about wraps instead of ending in dots. */
   @media (max-width: 1000px) { .ix-site span { white-space: normal; overflow: visible; text-wrap: balance; } }
   /* Tablets: the search box gets a row of its own, the five pickers share the next one. */
@@ -459,7 +487,7 @@ function seo(list) {
 
 // page puts our list inside holyarrs.com's plugins page: same header, footer,
 // fonts and styles, so it always matches the main site.
-async function page(list, st) {
+async function page(list, st, have) {
   const shell = await fetch(SHELL, { cf: { cacheTtl: 600, cacheEverything: true } });
   if (!shell.ok) return new Response("Try again in a minute", { status: 502 });
   const abs = (attr) => ({
@@ -476,8 +504,8 @@ async function page(list, st) {
     .on('meta[property="og:url"], link[rel="canonical"]', { element(el) { el.setAttribute(el.tagName === "link" ? "href" : "content", HOME); } })
     .on('script[type="application/ld+json"], script[src*="holydash"], script[src*="cloudflareinsights"]', { element(el) { el.remove(); } })
     .on('meta[property="og:image"], meta[name="twitter:image"], meta[name="twitter:title"], meta[name="twitter:description"], meta[property^="og:image:"], link[rel="alternate"]', { element(el) { el.remove(); } })
-    .on("head", { element(el) { el.append(STYLE + seo(list), { html: true }); } })
-    .on("main", { element(el) { el.setInnerContent(main(list, st), { html: true }); } })
+    .on("head", { element(el) { el.append(STYLE + seo(ready(list, have)), { html: true }); } })
+    .on("main", { element(el) { el.setInnerContent(main(list, st, have), { html: true }); } })
     .on("header a[href], footer a[href]", abs("href"))
     .on('a[aria-current="page"]', { element(el) { el.removeAttribute("aria-current"); } })
     .on('.ao-kinds a[href$="/add-ons/indexers/"], header a[href="/add-ons/"]', { element(el) { el.setAttribute("aria-current", "page"); } })
