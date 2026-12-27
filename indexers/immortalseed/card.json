@@ -3,7 +3,7 @@
   "format": 1,
   "id": "immortalseed",
   "name": "ImmortalSeed",
-  "about": "Experimental. Private tracker for movies, shows and music. Needs your browser cookie.",
+  "about": "Experimental. Private tracker for movies, shows and music.",
   "languages": ["en"],
   "kinds": ["movie", "tv", "music"],
   "private": true,
