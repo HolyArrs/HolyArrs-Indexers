@@ -105,4 +105,15 @@ We may still add it as **experimental**. We decide that and write the card ourse
 - Its sample is a page we wrote by hand, with made-up titles. The pull request says so, and `about` starts with "Experimental."
 - It is checked with the three commands above. That shows the card reads our page, not that it can search the site.
 
-It stops being experimental when a member tells us, with their HolyArrs version, that search, the newest list and a download all work, and a real, cleaned answer replaces our sample.
+#### How a site stops being experimental
+
+We take the word off, but only a member of the site can test it. If that's you, [tell us](https://community.holyarrs.com/c/help/6), or answer in the site's request if it's still open for replies:
+
+1. Your HolyArrs version.
+2. Whether a search finds the right things. Try each kind the site has here: a movie, a show, an album.
+3. Whether the newest list fills.
+4. Whether a download starts.
+
+If something fails, tell us what you searched for and what you saw. We fix the card and ask you to try again.
+
+When all of it works, we take "Experimental." off the card. A real page of results, cleaned as in step 3 above, is welcome too, but not needed. Never send a cookie, password or passkey.
