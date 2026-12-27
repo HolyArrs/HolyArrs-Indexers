@@ -33,14 +33,3 @@ body:
     attributes:
       label: How it can be searched
       description: Does it have an API, an RSS feed or only web pages? A link to its API page helps.
-  - type: dropdown
-    id: rules
-    attributes:
-      label: Does the site allow apps like HolyArrs?
-      description: Some private sites ban people for using apps. Not sure? Pick "I don't know", that's fine.
-      options:
-        - "Yes"
-        - "No"
-        - I don't know
-    validations:
-      required: true
