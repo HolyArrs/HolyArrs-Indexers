@@ -221,6 +221,8 @@ function state(st) {
   return `<span class="pixel ix-st ix-${k}" data-tip="${esc(text)}"><span class="ix-word">${word}</span></span>`;
 }
 
+// A card whose line starts with "Experimental." gets this badge beside its name instead of the word.
+const EXPERIMENTAL = ` <i class="ix-lc ix-exp" data-tip="Testing needed\nCheck the site's rules first.">EXPERIMENTAL<span class="ix-word">. Testing needed. Check the site's rules first.</span></i>`;
 const ready = (all, have) => all.filter((c) => !have || have.has(c.id));
 
 function main(all, st, have) {
@@ -237,8 +239,9 @@ function main(all, st, have) {
     const kinds = [...new Set((c.kinds || []).map((k) => KIND[k] || k))];
     const langs = (c.languages || []).map(lang);
     const now = nowOf(st[c.id]);
+    const about = String(c.about ?? "").replace(/^Experimental\.\s*/, "");
     return `<li class="ix-row" data-name="${esc(c.name.toLowerCase())}" data-text="${esc((c.name + " " + c.about).toLowerCase())}" data-has="${esc(kinds.join("|"))}" data-lang="${esc(langs.join("|"))}" data-access="${access(c)}" data-proto="${proto(c)}" data-now="${now}">
-      <div class="ix-site"><b>${esc(c.name)}</b><span title="${esc(c.about)}">${esc(c.about)}</span></div>
+      <div class="ix-site"><b>${esc(c.name)}${about === c.about ? "" : EXPERIMENTAL}</b><span title="${esc(about)}">${esc(about)}</span></div>
       <div class="ix-has" aria-label="${esc(kinds.join(", "))}">${ORDER.map((k) => has(c, k) ? `<span class="ix-k" data-tip="${KIND[k]}">${ICON[k]}<span>${KIND[k]}</span></span>` : `<span class="ix-k ix-no" data-tip="No ${KIND[k].toLowerCase()}" aria-hidden="true">${ICON[k]}</span>`).join("")}</div>
       <div class="ix-lang" aria-label="${esc(langs.join(", ") || "Any language")}">${langBoxes(c.languages || [])}</div>
       <div class="ix-pr" data-tip="${{torrent:"Torrent",usenet:"Usenet",direct:"Direct"}[proto(c)]}"><span class="ix-ac">${PROTO[proto(c)][2]}<span class="ix-word">${PROTO[proto(c)][0]}</span></span></div>
@@ -419,6 +422,7 @@ const STYLE = `<style>
   .ix-row [data-tip]:hover::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 30; white-space: pre; text-align: left; padding: 6px 9px; background: var(--ink); color: var(--paper); border: 1px solid var(--paper); font: 400 13px/1.35 var(--pixel); letter-spacing: var(--pixel-tracking); text-transform: none; pointer-events: none; }
   .ix-row .ix-st[data-tip]:hover::after { left: auto; right: -8px; transform: none; }
   .ix-more { padding: 0 7px; cursor: help; }
+  .ix-exp { height: 20px; padding: 0 6px; font-size: 12px; vertical-align: 3px; }
   .ix-lc img { width: 22px; height: 15px; object-fit: cover; border: 1px solid rgba(5, 8, 13, .25); }
   .ix-st { font: 400 12px/1 var(--pixel); text-transform: uppercase; letter-spacing: var(--pixel-tracking); word-spacing: var(--pixel-word-spacing); white-space: nowrap; }
   .ix-st::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: currentColor; }
