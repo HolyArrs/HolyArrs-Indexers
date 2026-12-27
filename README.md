@@ -129,7 +129,7 @@ Some sites need code inside HolyArrs: the ones with a sign-in, and the ones that
   </picture>
 </p>
 
-Every card ships with one real answer from its site and the results it must give. A change that breaks a card shows up in the check, before it's merged.
+Every card ships with one saved answer from its site and the results it must give. For an experimental card the answer is a page we made ourselves. A change that breaks a card shows up in the check, before it's merged.
 
 <a id="make"></a>
 ## 🛠️ Contributing

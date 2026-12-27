@@ -61,11 +61,6 @@
         "from": "a[href^=index.php?page=torrents&category=]",
         "attr": "href",
         "re": "category=(\\d+)"
-      },
-      "imdb": {
-        "from": "a[href^=index.php?page=torrent-details]",
-        "attr": "onmouseover",
-        "re": "(?:^|\\D)(\\d{8})\\.jpg"
       }
     },
     "signed_out_if": [
