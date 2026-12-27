@@ -36,11 +36,11 @@ body:
   - type: dropdown
     id: rules
     attributes:
-      label: Do the site's rules allow programs like HolyArrs to search it?
-      description: Look in its rules or FAQ. If they forbid it, we can't add the site.
+      label: Does the site allow apps like HolyArrs?
+      description: Some private sites ban people for using apps. Not sure? Pick "I don't know", that's fine.
       options:
         - "Yes"
         - "No"
-        - I couldn't find out
+        - I don't know
     validations:
       required: true
