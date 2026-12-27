@@ -18,7 +18,7 @@ const (
 )
 
 var kindNames = map[string]string{"movie": "Movies", "tv": "Shows", "music": "Music", "book": "Books"}
-var accountNames = map[string]string{"none": "Open", "key": "API key", "cookie": "Cookie"}
+var accessNames = map[string]string{"none": "Open", "key": "Closed", "cookie": "Closed"}
 
 // The pictures above the table: the first three sites, then the rest behind
 // a fold. They are drawn ahead of time and kept in docs/assets.
@@ -47,7 +47,7 @@ func List(cards []*Card) string {
 // table is the plain table inside the "As a table" fold.
 func table(cards []*Card) string {
 	var b strings.Builder
-	b.WriteString("| Site | What's on it | For | Account | Reader |\n|---|---|---|---|---|\n")
+	b.WriteString("| Site | What's on it | For | Access | Reader |\n|---|---|---|---|---|\n")
 	cell := strings.NewReplacer("|", `\|`, "[", `\[`, "]", `\]`, "\n", " ").Replace
 	for _, c := range cards {
 		var kinds []string
@@ -56,7 +56,7 @@ func table(cards []*Card) string {
 				kinds = append(kinds, kindNames[k])
 			}
 		}
-		fmt.Fprintf(&b, "| [%s](indexers/%s/card.json) | %s | %s | %s | `%s` |\n", cell(c.Name), c.ID, cell(c.About), strings.Join(kinds, ", "), accountNames[c.SignIn.Type], c.Reader.Type)
+		fmt.Fprintf(&b, "| [%s](indexers/%s/card.json) | %s | %s | %s | `%s` |\n", cell(c.Name), c.ID, cell(c.About), strings.Join(kinds, ", "), accessNames[c.SignIn.Type], c.Reader.Type)
 	}
 	return b.String()
 }

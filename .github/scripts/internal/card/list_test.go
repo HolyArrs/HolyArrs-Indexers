@@ -38,7 +38,7 @@ func TestListFollowsTheCards(t *testing.T) {
 
 func TestListCellsStayInTheirCell(t *testing.T) {
 	got := table([]*Card{{ID: "x", Name: "A|B [C]", About: "one|two", Kinds: []string{"music", "movie"}, SignIn: SignIn{Type: "key"}}})
-	if !strings.Contains(got, `| [A\|B \[C\]](indexers/x/card.json) | one\|two | Movies, Music | API key |`) {
+	if !strings.Contains(got, `| [A\|B \[C\]](indexers/x/card.json) | one\|two | Movies, Music | Closed |`) {
 		t.Fatal(got)
 	}
 }

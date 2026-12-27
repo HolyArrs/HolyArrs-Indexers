@@ -68,18 +68,18 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 <details>
 <summary><sub>As a table</sub></summary>
 
-| Site | What's on it | For | Account | Reader |
+| Site | What's on it | For | Access | Reader |
 |---|---|---|---|---|
 | [ACG.RIP](indexers/acgrip/card.json) | Anime, music and games from Chinese and Japanese groups. | Movies, Shows | Open | `rss` |
 | [EZTV](indexers/eztv/card.json) | TV episodes, found by the show's IMDb id. | Shows | Open | `json` |
-| [HD-Space](indexers/hd-space/card.json) | Experimental. Private tracker for movies, shows and music. Needs your browser cookie. | Movies, Shows, Music | Cookie | `html` |
+| [HD-Space](indexers/hd-space/card.json) | Experimental. Private tracker for movies, shows and music. Needs your browser cookie. | Movies, Shows, Music | Closed | `html` |
 | [Internet Archive](indexers/internetarchive/card.json) | Public domain and freely shared films, shows and music from archive.org. | Movies, Shows, Music | Open | `json` |
 | [Knaben](indexers/knaben/card.json) | Searches many public torrent sites at once and answers with one list. | Movies, Shows, Music | Open | `json` |
 | [Mikan](indexers/mikan/card.json) | Anime releases from Chinese subtitle groups, by season. | Movies, Shows | Open | `rss` |
 | [Nyaa](indexers/nyaa/card.json) | The largest public tracker for anime, in many languages. | Movies, Shows | Open | `rss` |
 | [SubsPlease](indexers/subsplease/card.json) | New anime episodes with English subtitles, usually within hours of airing. | Shows | Open | `json` |
-| [TorrentDay](indexers/torrentday/card.json) | Private tracker for movies, shows and music. Needs your browser cookie. | Movies, Shows, Music | Cookie | `json` |
-| [TorrentLeech](indexers/torrentleech/card.json) | Private tracker for movies, shows and music. Needs your browser cookie. | Movies, Shows, Music | Cookie | `json` |
+| [TorrentDay](indexers/torrentday/card.json) | Private tracker for movies, shows and music. Needs your browser cookie. | Movies, Shows, Music | Closed | `json` |
+| [TorrentLeech](indexers/torrentleech/card.json) | Private tracker for movies, shows and music. Needs your browser cookie. | Movies, Shows, Music | Closed | `json` |
 | [TorrentsCSV](indexers/torrentscsv/card.json) | An open database of torrents that anyone can search or download. | Movies, Shows, Music | Open | `json` |
 | [YTS](indexers/yts/card.json) | Small, good-quality movie encodes, searchable by name or IMDb id. | Movies | Open | `json` |
 
