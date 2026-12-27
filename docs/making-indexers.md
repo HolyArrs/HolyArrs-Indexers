@@ -78,7 +78,7 @@ Run `cardtry` again, fix the fields and save a fresh answer with `-save`. The pu
 
 ## Sites with an account
 
-[Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first: a new site also needs a HolyArrs release that lists it. If its rules forbid programs like HolyArrs, it gets no card. If you can't find a rule, say so in the pull request. Check the rules before you use the site too: a ban would hit your account.
+[Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first: a new site also needs a HolyArrs release that lists it. If its rules forbid programs like HolyArrs, it gets no card. If you can't find a rule, say so in the pull request.
 
 HolyArrs signs in with your browser cookie only, never a password (`sign_in` type `cookie`, HolyArrs 1.4.1 and newer). There is no field for a card's API key yet. If your browser passed a bot check, HolyArrs also needs that browser's user agent, in **Browser user agent**.
 
