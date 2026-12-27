@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://api.holyarrs.com/addons/indexers/stats.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.holyarrs.com%2Faddons%2Findexers%2Fstats.json&query=%24.indexers.servers&label=servers&color=e5484d&style=flat-square" alt="servers"></a>
-  <a href="#list"><img src="https://img.shields.io/badge/sites-12-24292f?style=flat-square" alt="sites: 12"></a>
+  <a href="#list"><img src="https://img.shields.io/badge/sites-13-24292f?style=flat-square" alt="sites: 13"></a>
   <img src="https://img.shields.io/badge/HolyArrs-1.4.7%2B-555?style=flat-square" alt="HolyArrs: 1.4.7+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-3b82f6?style=flat-square" alt="Licence: AGPL-3.0"></a>
 </p>
@@ -35,7 +35,7 @@
 
 Needs HolyArrs 1.4.7 or newer, which checks for card fixes once a day.
 
-These sites are already in HolyArrs. You don't install anything from this repo, and you don't need a separate indexer app for them.
+These sites are built into HolyArrs. You don't install anything from this repo, and you don't need a separate indexer app for them. A site that was just added here comes with the next HolyArrs release.
 
 1. Open **Settings › Indexers** and press **Add an Indexer**.
 2. Set **Kind of feed** to **Built-in site** and pick the site.
@@ -59,7 +59,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 <a href="indexers/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/indexers-light-narrow.svg"><source media="(max-width: 600px)" srcset="docs/assets/indexers-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/indexers-light.svg"><img src="docs/assets/indexers-dark.svg" width="100%" alt="Sites you can search"></picture></a>
 
 <details>
-<summary><b>See all 12 sites</b></summary>
+<summary><b>See all 13 sites</b></summary>
 
 <a href="indexers/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/indexers-more-light-narrow.svg"><source media="(max-width: 600px)" srcset="docs/assets/indexers-more-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/indexers-more-light.svg"><img src="docs/assets/indexers-more-dark.svg" width="100%" alt="More sites"></picture></a>
 
@@ -73,6 +73,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [ACG.RIP](indexers/acgrip/card.json) | Anime, music and games from Chinese and Japanese groups. | Movies, Shows | Open | `rss` |
 | [EZTV](indexers/eztv/card.json) | TV episodes, found by the show's IMDb id. | Shows | Open | `json` |
 | [HD-Space](indexers/hd-space/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
+| [ImmortalSeed](indexers/immortalseed/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
 | [Internet Archive](indexers/internetarchive/card.json) | Public domain and freely shared films, shows and music from archive.org. | Movies, Shows, Music | Open | `json` |
 | [Knaben](indexers/knaben/card.json) | Searches many public torrent sites at once and answers with one list. | Movies, Shows, Music | Open | `json` |
 | [Mikan](indexers/mikan/card.json) | Anime releases from Chinese subtitle groups, by season. | Movies, Shows | Open | `rss` |
@@ -85,6 +86,8 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 
 </details>
 <!-- sites:end -->
+
+**Experimental** means testing is needed: we couldn't try the site ourselves. If you have an account there, check its rules first, then tell us on the [HolyArrs Community](https://community.holyarrs.com/c/help/6) if it works.
 
 HolyArrs also reads some sites with code of its own, such as The Pirate Bay, 1337x and IPTorrents. They have no card here, but they are on the [indexers page](https://holyarrs.com/add-ons/indexers/) too.
 
@@ -114,7 +117,7 @@ HolyArrs has three readers built in, and a card picks one:
 
 Every card sets the least time between two calls and the most calls an hour, so HolyArrs stays gentle with the site. All fields, slots and readers are in [how indexers work](docs/how-indexers-work.md).
 
-Some sites need code inside HolyArrs: the ones with a sign-in, and the ones that need a browser to get past a bot check. [Ask for a site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) and say which it is.
+A site with a sign-in can have a card too, when your browser cookie is enough, as with TorrentDay. HolyArrs never asks for the password. For a site with a sign-in or a bot check, [ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first and say which it is.
 
 <a id="reach"></a>
 <a id="journey"></a>
