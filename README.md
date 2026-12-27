@@ -35,7 +35,7 @@
 
 Needs HolyArrs 1.4.7 or newer, which checks for card fixes once a day.
 
-These sites are already in HolyArrs. You don't install anything from this repo, and you don't need a separate indexer app for them.
+These sites are built into HolyArrs. You don't install anything from this repo, and you don't need a separate indexer app for them. A site that was just added here comes with the next HolyArrs release.
 
 1. Open **Settings › Indexers** and press **Add an Indexer**.
 2. Set **Kind of feed** to **Built-in site** and pick the site.
@@ -85,6 +85,8 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 </details>
 <!-- sites:end -->
 
+**Experimental** means we couldn't try the site ourselves. If you have an account there, check its rules first, then tell us on the [HolyArrs Community](https://community.holyarrs.com/c/help/6) if it works.
+
 HolyArrs also reads some sites with code of its own, such as The Pirate Bay, 1337x and IPTorrents. They have no card here, but they are on the [indexers page](https://holyarrs.com/add-ons/indexers/) too.
 
 Want one that isn't here? [Ask for a site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml), or [add it yourself](#make).
@@ -113,7 +115,7 @@ HolyArrs has three readers built in, and a card picks one:
 
 Every card sets the least time between two calls and the most calls an hour, so HolyArrs stays gentle with the site. All fields, slots and readers are in [how indexers work](docs/how-indexers-work.md).
 
-A site with a sign-in can have a card too, when your browser cookie is enough, as with TorrentDay. A site that needs a browser to get past a bot check needs code inside HolyArrs. For both, [ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first and say which it is.
+A site with a sign-in can have a card too, when your browser cookie is enough, as with TorrentDay. HolyArrs never asks for the password. For a site with a sign-in or a bot check, [ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first and say which it is.
 
 <a id="reach"></a>
 <a id="journey"></a>
