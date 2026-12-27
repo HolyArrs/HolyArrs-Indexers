@@ -10,7 +10,7 @@
 - [ ] `cardtry` found real results on the site, and the saved answer is a real one.
 - [ ] `go run -C .github/scripts ./cardcheck` passes.
 - [ ] The saved answer has nothing personal in it.
-- [ ] The site allows searching by programs like HolyArrs, or I found no rule about it and `about` says to check first.
+- [ ] The site allows searching by programs like HolyArrs, or I found no rule about it and say so above.
 - [ ] The card waits long enough between calls.
 - [ ] The card is written fresh for this repo, not copied or converted from another project's files.
 - [ ] I'm listed in `maintainers` and will look after this card.
@@ -21,7 +21,7 @@
 
 - [ ] Nobody here has tried it on the site. The sample is a page we made, with made-up titles.
 - [ ] It is built from known facts about how the site answers. No guesses.
-- [ ] We found no rule against programs like HolyArrs. `about` starts with "Experimental: not tried by us yet." and tells people to check the site's rules first.
+- [ ] We found no rule against programs like HolyArrs. `about` starts with "Experimental."
 
 ## Made with an AI assistant?
 

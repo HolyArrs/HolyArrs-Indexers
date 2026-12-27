@@ -30,7 +30,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | `format` | yes | The card format, `1` |
 | `id` | yes | Up to 40 lowercase letters, numbers and dashes. The same as the folder |
 | `name` | yes | The site's name, up to 60 characters (about 20 in Chinese or Japanese) |
-| `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese). It starts with "Experimental: not tried by us yet." when [nobody here could try the site](making-indexers.md#nobody-here-can-open-it) |
+| `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese). It starts with "Experimental." when [nobody here could try the site](making-indexers.md#nobody-here-can-open-it) |
 | `languages` | yes | Languages most releases are in, such as `["en"]` |
 | `kinds` | yes | `movie`, `tv` and `music`. `book` is in the format, but HolyArrs doesn't search for books yet |
 | `private` | yes | `true` when the site needs an account |

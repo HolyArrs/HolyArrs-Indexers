@@ -78,7 +78,7 @@ Run `cardtry` again, fix the fields and save a fresh answer with `-save`. The pu
 
 ## Sites with an account
 
-[Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first: a new site also needs a HolyArrs release that lists it. If its rules forbid programs like HolyArrs, it gets no card. If nobody can find out, the card's `about` tells people to check the rules first, because a ban would hit their account.
+[Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first: a new site also needs a HolyArrs release that lists it. If its rules forbid programs like HolyArrs, it gets no card. If you can't find a rule, say so in the pull request. Check the rules before you use the site too: a ban would hit your account.
 
 HolyArrs signs in with your browser cookie only, never a password (`sign_in` type `cookie`, HolyArrs 1.4.1 and newer). There is no field for a card's API key yet. If your browser passed a bot check, HolyArrs also needs that browser's user agent, in **Browser user agent**.
 
@@ -102,7 +102,7 @@ go run -C .github/scripts ./cardcheck
 We may still add it as **experimental**. We decide that and write the card ourselves, so please send a request and not a card.
 
 - The card is built from what is known about how the site answers, never from a guess.
-- Its sample is a page we wrote by hand, with made-up titles. The pull request says so, and `about` starts with "Experimental: not tried by us yet."
+- Its sample is a page we wrote by hand, with made-up titles. The pull request says so, and `about` starts with "Experimental."
 - It is checked with the three commands above. That shows the card reads our page, not that it can search the site.
 
 It stops being experimental when a member tells us, with their HolyArrs version, that search, the newest list and a download all work, and a real, cleaned answer replaces our sample.

@@ -85,7 +85,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 </details>
 <!-- sites:end -->
 
-**Experimental** means we couldn't try the site ourselves. If you have an account there, check its rules first, then tell us on the [HolyArrs Community](https://community.holyarrs.com/c/help/6) if it works.
+**Experimental** means testing is needed: we couldn't try the site ourselves. If you have an account there, check its rules first, then tell us on the [HolyArrs Community](https://community.holyarrs.com/c/help/6) if it works.
 
 HolyArrs also reads some sites with code of its own, such as The Pirate Bay, 1337x and IPTorrents. They have no card here, but they are on the [indexers page](https://holyarrs.com/add-ons/indexers/) too.
 

@@ -20,7 +20,7 @@ Look at the site's real answer before you write anything. If you can't open the 
 8. `maintainers` is the person's GitHub name. Ask for it.
 9. Keep the `$schema` line as it is.
 10. Write `card.json` only. The commands below make the other files and the README's row.
-11. Check that the site's rules allow programs to search it. If they forbid it, stop and say so: that site gets no card. If you can't find a rule, tell the person, and let `about` say to check the site's rules first.
+11. Check that the site's rules allow programs to search it. If they forbid it, stop and say so: that site gets no card. If you can't find a rule, tell the person to say so in the pull request.
 
 ## The card
 
