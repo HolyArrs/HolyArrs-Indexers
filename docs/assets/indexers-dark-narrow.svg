@@ -47,9 +47,8 @@
 <rect x="212" y="366" width="69" height="22" fill="#EDEDEA"/>
 <rect x="209" y="363" width="69" height="22" fill="#E5483C"/>
 <g fill="#FFFFFF"><use href="#p67" transform="translate(217.1 379.0) scale(0.13)"/><use href="#p79" transform="translate(228.2 379.0) scale(0.13)"/><use href="#p79" transform="translate(239.4 379.0) scale(0.13)"/><use href="#p75" transform="translate(250.6 379.0) scale(0.13)"/><use href="#p73" transform="translate(259.6 379.0) scale(0.13)"/><use href="#p69" transform="translate(263.2 379.0) scale(0.13)"/></g>
-<text x="42" y="416" class="d" fill="#B8BCC1">Experimental: not tried by us yet. Private</text>
-<text x="42" y="437" class="d" fill="#B8BCC1">tracker for movies, shows and music. Check its</text>
-<text x="42" y="458" class="d" fill="#B8BCC1">rules first. Needs your browser cookie.</text>
+<text x="42" y="416" class="d" fill="#B8BCC1">Experimental: not tried by us yet. Check the</text>
+<text x="42" y="437" class="d" fill="#B8BCC1">site's rules first. Needs your browser cookie.</text>
 <text x="42" y="475" class="d" fill="#EDEDEA">by CoderLuii</text>
 </g>
 </svg>

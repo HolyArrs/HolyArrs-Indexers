@@ -72,7 +72,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 |---|---|---|---|---|
 | [ACG.RIP](indexers/acgrip/card.json) | Anime, music and games from Chinese and Japanese groups. | Movies, Shows | Open | `rss` |
 | [EZTV](indexers/eztv/card.json) | TV episodes, found by the show's IMDb id. | Shows | Open | `json` |
-| [HD-Space](indexers/hd-space/card.json) | Experimental: not tried by us yet. Private tracker for movies, shows and music. Check its rules first. Needs your browser cookie. | Movies, Shows, Music | Cookie | `html` |
+| [HD-Space](indexers/hd-space/card.json) | Experimental: not tried by us yet. Check the site's rules first. Needs your browser cookie. | Movies, Shows, Music | Cookie | `html` |
 | [Internet Archive](indexers/internetarchive/card.json) | Public domain and freely shared films, shows and music from archive.org. | Movies, Shows, Music | Open | `json` |
 | [Knaben](indexers/knaben/card.json) | Searches many public torrent sites at once and answers with one list. | Movies, Shows, Music | Open | `json` |
 | [Mikan](indexers/mikan/card.json) | Anime releases from Chinese subtitle groups, by season. | Movies, Shows | Open | `rss` |
