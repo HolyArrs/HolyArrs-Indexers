@@ -83,7 +83,7 @@ export default {
       case "/sitemap.xml":
         return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${HOME}</loc><changefreq>daily</changefreq></url></urlset>\n`, { headers: { "content-type": "application/xml" } });
       case "/":
-        return page(await cards(), await status(env), await inApp());
+        return page(...await Promise.all([cards(), status(env), inApp()]));
       default:
         // The page borrows holyarrs.com's styles, fonts, pictures and scripts.
         if (/\.(css|js|woff2?|svg|png|webp|jpe?g|ico)$/.test(url.pathname)) {
@@ -130,7 +130,7 @@ async function inApp() {
   try {
     const r = await fetch(IN_APP, { signal: AbortSignal.timeout(5000), cf: { cacheTtl: 300, cacheEverything: true } });
     const ids = r.ok ? (await r.json()).cards.map((c) => c.id) : [];
-    return ids.length ? new Set([...ids, ...BUILTIN.map((c) => c.id)]) : null;
+    return ids.length && ids.every(Boolean) ? new Set([...ids, ...BUILTIN.map((c) => c.id)]) : null;
   } catch {
     return null;
   }
