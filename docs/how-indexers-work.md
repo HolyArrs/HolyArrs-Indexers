@@ -30,7 +30,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | `format` | yes | The card format, `1` |
 | `id` | yes | Up to 40 lowercase letters, numbers and dashes. The same as the folder |
 | `name` | yes | The site's name, up to 60 characters (about 20 in Chinese or Japanese) |
-| `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese) |
+| `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese). It starts with "Experimental." when [nobody here could try the site](making-indexers.md#nobody-here-can-open-it) |
 | `languages` | yes | Languages most releases are in, such as `["en"]` |
 | `kinds` | yes | `movie`, `tv` and `music`. `book` is in the format, but HolyArrs doesn't search for books yet |
 | `private` | yes | `true` when the site needs an account |
@@ -131,7 +131,7 @@ A field is a short string or an object:
 - `trackers`: HolyArrs builds a magnet from the hash with these and uses it before the link.
 - `magnet_name`: take the title from the magnet's name.
 - `skip_categories`: drop results of these categories.
-- `signed_out_if`: words on the page that mean the sign-in ran out. Only useful once cards can sign in.
+- `signed_out_if`: words on the page that mean the sign-in ran out. Only for sites with an account.
 - `blocked_if`: words in the first 64 KB of the page that mean a bot check or a block, in any case.
 
 ## From this repo to HolyArrs
