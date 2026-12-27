@@ -6,7 +6,7 @@ Give this file to your assistant along with the site's address. It holds every r
 
 You are writing one HolyArrs site card: a JSON file at `indexers/<id>/card.json` that tells HolyArrs how to search one site and where each value sits in its answer. It holds no code. Follow these rules exactly.
 
-Look at the site's real answer before you write anything. If you can't open the site, ask the person to paste one answer. Never guess a path or a selector.
+Look at the site's real answer before you write anything. If you can't open the site, ask the person to paste one answer, with anything personal taken out. If nobody can get one, stop: don't write the card. Never guess a path or a selector, and never make up an answer or a sample.
 
 ## Rules
 
@@ -15,12 +15,12 @@ Look at the site's real answer before you write anything. If you can't open the 
 3. `id`: up to 40 lowercase letters, numbers and dashes, with no dash first or last, the same as the folder name. `name`: up to 60 characters. `about`: up to 160. The whole card: up to 32 KB.
 4. `addresses`: `https://` only, no `/` at the end. HolyArrs uses the first.
 5. `pacing`: `gap_ms` 2000 or more, `per_hour` 100 or less, `timeout_ms` 20000, unless the site's own rules say otherwise.
-6. Only write cards for sites anyone can search without an account: `"private": false` and `"sign_in": {"type": "none"}`. Never put an API key, cookie, user name or passkey in the card or the sample.
+6. This guide is for sites anyone can search without an account: `"private": false` and `"sign_in": {"type": "none"}`. For a site with an account, read [Sites with an account](#sites-with-an-account) first. Never put an API key, cookie, user name, password or passkey in the card or the sample.
 7. `title` and one of `link` or `hash` are required. Add `size`, `seeders`, `leechers`, `date` and `info` when the site has them.
 8. `maintainers` is the person's GitHub name. Ask for it.
 9. Keep the `$schema` line as it is.
 10. Write `card.json` only. The commands below make the other files and the README's row.
-11. Check that the site's rules allow programs to search it. If they don't, stop and say so.
+11. Check that the site's rules allow programs to search it. If they forbid it, stop and say so: that site gets no card. If you can't find a rule, tell the person to say so in the pull request.
 
 ## The card
 
@@ -56,7 +56,7 @@ Look at the site's real answer before you write anything. If you can't open the 
 
 ### Slots
 
-`{text}` `{imdb}` (tt0111161) `{imdb_number}` (0111161) `{category}` `{categories}`. Use no others: HolyArrs leaves them empty. `search` needs `{text}` or `{imdb}`. A query pair whose slot is empty is left out. In a POST body, a string that is only a slot sends category ids as numbers, `{categories}` as a list and the rest as text; an empty one removes its key. Use `{imdb}` there, not `{imdb_number}`, which loses its zeros.
+`{text}` `{imdb}` (tt0111161) `{imdb_number}` (0111161) `{category}` `{categories}`. Use no others: HolyArrs leaves them empty. Only a card for a site with an account also uses `{cookie}`. `search` needs `{text}` or `{imdb}`. A query pair whose slot is empty is left out. In a POST body, a string that is only a slot sends category ids as numbers, `{categories}` as a list and the rest as text; an empty one removes its key. Use `{imdb}` there, not `{imdb_number}`, which loses its zeros.
 
 ### Readers
 
@@ -98,4 +98,11 @@ The first command shows what the card finds. The second saves the site's answer 
 
 If they don't have Go, they can paste the card into https://holyarrs.com/add-ons/indexers/submit/ instead. That page checks the card in the browser, makes its test from the answer they saved, and opens the pull request.
 
-If the site needs an account, or a browser to pass a bot check, say that a card can't cover it and suggest **Ask for a site** on GitHub instead.
+If the site shows a bot check, don't try to get around it. Suggest [Ask for a site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) and say so there.
+
+## Sites with an account
+
+Don't start with a card. Suggest [Ask for a site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first, because a new site also needs a HolyArrs release.
+
+- **The person has an account:** once we agree on the site, they save one real answer themselves and take out everything personal. You write the card from that. HolyArrs 1.4.1 and newer signs in with their browser cookie only: `"private": true`, `"sign_in": {"type": "cookie"}`, and the header `"Cookie": "{cookie}"` in `search` and `latest`. Write `{cookie}` as it is, and never ask for the cookie itself or a password. Add `signed_out_if`: words the site shows only when you are signed out. The [TorrentDay card](https://raw.githubusercontent.com/HolyArrs/HolyArrs-Indexers/main/indexers/torrentday/card.json) is an example. The person runs `cardtry` in their own terminal, so you never see the cookie, and pastes back only the results. `-save` doesn't work here; the steps are in [making indexers](https://raw.githubusercontent.com/HolyArrs/HolyArrs-Indexers/main/docs/making-indexers.md).
+- **Nobody can open the site:** stop after the request. Cards marked "Experimental" are for sites like that, and only the HolyArrs team adds them. Don't write one, and don't make up a page to test with.

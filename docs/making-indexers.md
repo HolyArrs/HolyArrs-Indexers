@@ -1,6 +1,6 @@
 # Making a card
 
-You need [Go](https://go.dev/dl/) 1.27 or newer and a site that anyone can search without signing in. Plan on about fifteen minutes for a site with a JSON API.
+You need [Go](https://go.dev/dl/) 1.27 or newer and a site you can search yourself. Plan on about fifteen minutes for an open site with a JSON API. Does it need an account? Read [Sites with an account](#sites-with-an-account) first.
 
 - What each field, slot and reader does: [how indexers work](how-indexers-work.md).
 - Working with a coding assistant? Give it [for-ai-assistants.md](for-ai-assistants.md).
@@ -78,4 +78,31 @@ Run `cardtry` again, fix the fields and save a fresh answer with `-save`. The pu
 
 ## Sites with an account
 
-HolyArrs 1.4.1 and newer can sign in to a card's site with the person's browser cookie (`sign_in` type `cookie`); it has no field for a card's API key yet. A new site also needs a HolyArrs release that lists it, so [ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first.
+[Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first: a new site also needs a HolyArrs release that lists it. If its rules forbid programs like HolyArrs, it gets no card. If you can't find a rule, say so in the pull request.
+
+HolyArrs signs in with your browser cookie only, never a password (`sign_in` type `cookie`, HolyArrs 1.4.1 and newer). There is no field for a card's API key yet. If your browser passed a bot check, HolyArrs also needs that browser's user agent, in **Browser user agent**.
+
+### You have an account
+
+You can send a normal card, made from a real answer:
+
+1. Write the card with `"private": true`, `"sign_in": {"type": "cookie"}` and the header `"Cookie": "{cookie}"` in `search` and `latest`, as in [TorrentDay's](../indexers/torrentday/card.json). `{cookie}` stays as it is: your own cookie never goes in the card. Add `signed_out_if` and `blocked_if`, so people read why it stopped.
+2. To try it, put your cookie in the `HOLYARRS_CARD_SECRET` environment variable and run `cardtry` without `-save`. It can't send your browser's user agent, so a bot check may stop it. If that happens, tell us in your request, and leave your user agent out of the card.
+3. Save one page of results by hand as `sample.html` (or `.json`, `.xml`). Take out your user name, ids, passkeys and keys inside links. Keep two or three rows and change their titles.
+4. Make the test and the README row, then check:
+
+```sh
+go run -C .github/scripts ./cardcheck -write indexers/<id>
+go run -C .github/scripts ./cardcheck -list
+go run -C .github/scripts ./cardcheck
+```
+
+### Nobody here can open it
+
+We may still add it as **experimental**. We decide that and write the card ourselves, so please send a request and not a card.
+
+- The card is built from what is known about how the site answers, never from a guess.
+- Its sample is a page we wrote by hand, with made-up titles. The pull request says so, and `about` starts with "Experimental."
+- It is checked with the three commands above. That shows the card reads our page, not that it can search the site.
+
+It stops being experimental when a member tells us, with their HolyArrs version, that search, the newest list and a download all work, and a real, cleaned answer replaces our sample.
