@@ -23,6 +23,33 @@ type Expected struct {
 	First []readers.Item `json:"first"`
 }
 
+// builtinList names the sites written into HolyArrs, for the indexers page.
+// unit3d is written in too, but is a kind of site, so the page doesn't list it.
+const builtinList = ".github/worker/builtin.json"
+
+// checkOwnID refuses the id of a site written into HolyArrs: up to 1.4.15
+// such a card takes that site over, later versions ignore it.
+func checkOwnID(dir, id string) error {
+	b, err := os.ReadFile(filepath.Join(dir, "..", "..", builtinList))
+	if err != nil {
+		return err
+	}
+	var sites []struct {
+		ID string `json:"id"`
+	}
+	if err := json.Unmarshal(b, &sites); err != nil {
+		return fmt.Errorf("%s: %w", builtinList, err)
+	}
+	ids := []string{"unit3d"}
+	for _, s := range sites {
+		ids = append(ids, s.ID)
+	}
+	if has(ids, id) {
+		return fmt.Errorf("id %q belongs to a site written into HolyArrs, so a card can't use it", id)
+	}
+	return nil
+}
+
 // Folder is a loaded site folder.
 type Folder struct {
 	Dir    string
@@ -49,6 +76,9 @@ func OpenFolder(dir string) (*Folder, error) {
 	}
 	if c.ID != filepath.Base(dir) {
 		return nil, fmt.Errorf("the folder is %q but the card's id is %q; they must match", filepath.Base(dir), c.ID)
+	}
+	if err := checkOwnID(dir, c.ID); err != nil {
+		return nil, err
 	}
 	f := &Folder{Dir: dir, Card: c, Sample: filepath.Join(dir, "sample"+SampleExt[c.Reader.Type])}
 	ents, err := os.ReadDir(dir)
