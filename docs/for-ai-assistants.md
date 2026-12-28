@@ -102,7 +102,7 @@ If the site shows a bot check, don't try to get around it. Suggest [Ask for a si
 
 ## Sites with an account
 
-Don't start with a card. Suggest [Ask for a site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first, because a new site also needs a HolyArrs release.
+Don't start with a card. Suggest [Ask for a site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first, so we can agree on the site before anyone writes its card.
 
 - **The person has an account:** once we agree on the site, they save one real answer themselves and take out everything personal. You write the card from that. HolyArrs 1.4.1 and newer signs in with their browser cookie only: `"private": true`, `"sign_in": {"type": "cookie"}`, and the header `"Cookie": "{cookie}"` in `search` and `latest`. Write `{cookie}` as it is, and never ask for the cookie itself or a password. Add `signed_out_if`: words the site shows only when you are signed out. The [TorrentDay card](https://raw.githubusercontent.com/HolyArrs/HolyArrs-Indexers/main/indexers/torrentday/card.json) is an example. The person runs `cardtry` in their own terminal, so you never see the cookie, and pastes back only the results. `-save` doesn't work here; the steps are in [making indexers](https://raw.githubusercontent.com/HolyArrs/HolyArrs-Indexers/main/docs/making-indexers.md).
 - **Nobody can open the site:** stop after the request. Cards marked "Experimental" are for sites like that, and only the HolyArrs team adds them. Don't write one, and don't make up a page to test with.

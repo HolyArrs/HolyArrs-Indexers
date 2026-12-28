@@ -227,7 +227,7 @@ const ready = (all, have) => all.filter((c) => !have || have.has(c.id));
 
 function main(all, st, have) {
   st = { ...st, ...Object.fromEntries([...NO_VISIT].map((id) => [id, { never: true }])) };
-  // A new site only works once a HolyArrs release has it; until then it is listed apart and not counted.
+  // A site the newest HolyArrs release has no card for reaches 1.4.16 and newer only, so it is listed apart and not counted.
   const list = ready(all, have), next = all.filter((c) => !list.includes(c));
   const [art, steps, rest] = SECTIONS.replaceAll("{{count}}", list.length).split(/<!-- (?:steps|rest) -->\r?\n/);
   const up = list.filter((c) => nowOf(st[c.id]) === "up").length;
@@ -299,7 +299,7 @@ function main(all, st, have) {
       ${steps}
     </section>${next.length ? `
     <section class="tv-sec" id="next">
-      <h2>Coming with the next HolyArrs update</h2>
+      <h2>New: needs HolyArrs 1.4.16 or newer</h2>
       <ul class="ix-list">${next.map(row).join("")}</ul>
     </section>` : ""}
 ${rest}`;

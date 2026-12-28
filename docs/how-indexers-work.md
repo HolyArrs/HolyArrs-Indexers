@@ -146,8 +146,8 @@ What arrives when:
 | Change | Reaches people |
 |---|---|
 | `search`, `latest`, `search_text`, `categories`, `reader` | Within a day |
-| `name`, `addresses`, `pacing`, `kinds` | With a HolyArrs release. A site someone already added keeps the address and limits it was added with |
-| A new site | With a HolyArrs release |
+| `name`, `addresses`, `pacing`, `kinds` | Within a day, for a site added from then on (HolyArrs 1.4.16 or newer). A site someone already added keeps the address and limits it was added with |
+| A new site | Within a day, on HolyArrs 1.4.16 or newer. One that needs a change in HolyArrs comes with that release |
 
 ## Versions
 

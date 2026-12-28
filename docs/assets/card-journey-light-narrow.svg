@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 1208" width="436" height="1208" role="img" aria-label="How a card reaches your HolyArrs, in 6 steps. 1. Your pull request: One site: its card and a saved answer. Who: You. Needs: Real results from cardtry. 2. Our check: Every card is read again, offline. Who: Bot, every pull request. Blocks it: A broken rule, or other results. 3. We read the card: Address, pacing and the saved answer. Who: Us. Blocks it: Copied cards, private data. 4. Sign and publish: All cards become one signed list. Who: Workflow with the key, on main. Blocks it: Any card that fails the check. 5. HolyArrs checks: It fetches the list once a day. Who: HolyArrs 1.4.7 or newer. Blocks it: A wrong signature or an older list. 6. The fix is live: The next search uses the new card. In a day: How the site is asked and read. Release: New sites, addresses, pacing.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 1208" width="436" height="1208" role="img" aria-label="How a card reaches your HolyArrs, in 6 steps. 1. Your pull request: One site: its card and a saved answer. Who: You. Needs: Real results from cardtry. 2. Our check: Every card is read again, offline. Who: Bot, every pull request. Blocks it: A broken rule, or other results. 3. We read the card: Address, pacing and the saved answer. Who: Us. Blocks it: Copied cards, private data. 4. Sign and publish: All cards become one signed list. Who: Workflow with the key, on main. Blocks it: Any card that fails the check. 5. HolyArrs checks: It fetches the list once a day. Who: HolyArrs 1.4.7 or newer. Blocks it: A wrong signature or an older list. 6. The fix is live: The next search uses the new card. In a day: Fixes, and new sites on 1.4.16+. Kept: Address, pace of an added site.">
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Noto Sans",Ubuntu,sans-serif}.t{font-family:Georgia,"Times New Roman",Times,serif;font-size:21px}.s{font-size:16px}.h{font-size:15px}.k{font-size:12px;font-weight:700;letter-spacing:.08em}.n{font-size:15px;font-weight:700}</style>
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#C9271D" stroke-width="2"/></marker></defs>
 <rect width="436" height="1208" fill="#F3F3F1"/>
@@ -82,7 +82,7 @@
 <text x="38" y="1099" class="s" fill="#4A4E55">The next search uses the new card</text>
 <path d="M38 1114H398" stroke="#C9C9C5"/>
 <text x="38" y="1139" class="k" fill="#686C73">IN A DAY</text>
-<text x="132" y="1139" class="h" fill="#0B0D10">How the site is asked and read</text>
-<text x="38" y="1166" class="k" fill="#686C73">RELEASE</text>
-<text x="132" y="1166" class="h" fill="#0B0D10">New sites, addresses, pacing</text>
+<text x="132" y="1139" class="h" fill="#0B0D10">Fixes, and new sites on 1.4.16+</text>
+<text x="38" y="1166" class="k" fill="#686C73">KEPT</text>
+<text x="132" y="1166" class="h" fill="#0B0D10">Address, pace of an added site</text>
 </svg>

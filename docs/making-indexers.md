@@ -59,7 +59,7 @@ go run -C .github/scripts ./cardcheck
 
 ## 5. Open the pull request
 
-One site per pull request. Commit the folder and `README.md`; the template has a short checklist. Once we merge it, your site comes to HolyArrs with a release. Later fixes to how it is searched or read reach people within a day.
+One site per pull request. Commit the folder and `README.md`; the template has a short checklist. Once we merge it, your site shows up in HolyArrs 1.4.16 or newer within a day, unless it needs a change in HolyArrs first. Later fixes to how it is searched or read reach people within a day too.
 
 ## When something is wrong
 
@@ -78,7 +78,7 @@ Run `cardtry` again, fix the fields and save a fresh answer with `-save`. The pu
 
 ## Sites with an account
 
-[Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first: a new site also needs a HolyArrs release that lists it. If its rules forbid programs like HolyArrs, it gets no card. If you can't find a rule, say so in the pull request.
+[Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first, so we can agree on the site before you write its card. If its rules forbid programs like HolyArrs, it gets no card. If you can't find a rule, say so in the pull request.
 
 HolyArrs signs in with your browser cookie only, never a password (`sign_in` type `cookie`, HolyArrs 1.4.1 and newer). There is no field for a card's API key yet. If your browser passed a bot check, HolyArrs also needs that browser's user agent, in **Browser user agent**.
 
