@@ -35,7 +35,7 @@
 
 Needs HolyArrs 1.4.7 or newer, which checks for card fixes once a day.
 
-These sites are built into HolyArrs. You don't install anything from this repo, and you don't need a separate indexer app for them. A site that was just added here comes with the next HolyArrs release.
+These sites are built into HolyArrs. You don't install anything from this repo, and you don't need a separate indexer app for them. A site that was just added here shows up by itself in HolyArrs 1.4.16 or newer, unless it needs a change in HolyArrs first.
 
 1. Open **Settings › Indexers** and press **Add an Indexer**.
 2. Set **Kind of feed** to **Built-in site** and pick the site.
@@ -79,8 +79,8 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [Mikan](indexers/mikan/card.json) | Anime releases from Chinese subtitle groups, by season. | Movies, Shows | Open | `rss` |
 | [Nyaa](indexers/nyaa/card.json) | The largest public tracker for anime, in many languages. | Movies, Shows | Open | `rss` |
 | [SubsPlease](indexers/subsplease/card.json) | New anime episodes with English subtitles, usually within hours of airing. | Shows | Open | `json` |
-| [TorrentDay](indexers/torrentday/card.json) | Private tracker for movies, shows and music. Needs your browser cookie. | Movies, Shows, Music | Closed | `json` |
-| [TorrentLeech](indexers/torrentleech/card.json) | Private tracker for movies, shows and music. Needs your browser cookie. | Movies, Shows, Music | Closed | `json` |
+| [TorrentDay](indexers/torrentday/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
+| [TorrentLeech](indexers/torrentleech/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
 | [TorrentsCSV](indexers/torrentscsv/card.json) | An open database of torrents that anyone can search or download. | Movies, Shows, Music | Open | `json` |
 | [YTS](indexers/yts/card.json) | Small, good-quality movie encodes, searchable by name or IMDb id. | Movies | Open | `json` |
 
@@ -128,7 +128,7 @@ A site with a sign-in can have a card too, when your browser cookie is enough, a
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/card-journey-light-narrow.svg">
     <source media="(max-width: 600px)" srcset="docs/assets/card-journey-dark-narrow.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/card-journey-light.svg">
-    <img src="docs/assets/card-journey-dark.svg" width="100%" alt="How a card reaches your HolyArrs: 1. Your pull request with one site. 2. Our check reads every card again, offline. 3. We read the card. 4. All cards become one signed list. 5. HolyArrs 1.4.7 or newer fetches the list once a day and checks the signature. 6. Changes to how a site is searched and read are live within a day; new sites, addresses and pacing come with a HolyArrs release.">
+    <img src="docs/assets/card-journey-dark.svg" width="100%" alt="How a card reaches your HolyArrs: 1. Your pull request with one site. 2. Our check reads every card again, offline. 3. We read the card. 4. All cards become one signed list. 5. HolyArrs 1.4.7 or newer fetches the list once a day and checks the signature. 6. Changes to how a site is searched and read are live within a day; so are new sites on HolyArrs 1.4.16 or newer; a site you already added keeps its address and pacing.">
   </picture>
 </p>
 

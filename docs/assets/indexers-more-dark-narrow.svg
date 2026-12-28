@@ -102,7 +102,6 @@
 <rect x="247" y="1007" width="73" height="22" fill="#E5483C"/>
 <g fill="#FFFFFF"><use href="#p67" transform="translate(254.8 1023.0) scale(0.13)"/><use href="#p76" transform="translate(266.0 1023.0) scale(0.13)"/><use href="#p79" transform="translate(275.0 1023.0) scale(0.13)"/><use href="#p83" transform="translate(286.2 1023.0) scale(0.13)"/><use href="#p69" transform="translate(295.2 1023.0) scale(0.13)"/><use href="#p68" transform="translate(304.2 1023.0) scale(0.13)"/></g>
 <text x="42" y="1060" class="d" fill="#B8BCC1">Private tracker for movies, shows and music.</text>
-<text x="42" y="1081" class="d" fill="#B8BCC1">Needs your browser cookie.</text>
 <text x="42" y="1119" class="d" fill="#EDEDEA">by lightningdocfd</text>
 </g>
 <g class="r" style="animation-delay:560ms">
@@ -116,7 +115,6 @@
 <rect x="275" y="1168" width="73" height="22" fill="#E5483C"/>
 <g fill="#FFFFFF"><use href="#p67" transform="translate(282.5 1184.0) scale(0.13)"/><use href="#p76" transform="translate(293.7 1184.0) scale(0.13)"/><use href="#p79" transform="translate(302.7 1184.0) scale(0.13)"/><use href="#p83" transform="translate(313.9 1184.0) scale(0.13)"/><use href="#p69" transform="translate(322.9 1184.0) scale(0.13)"/><use href="#p68" transform="translate(331.9 1184.0) scale(0.13)"/></g>
 <text x="42" y="1221" class="d" fill="#B8BCC1">Private tracker for movies, shows and music.</text>
-<text x="42" y="1242" class="d" fill="#B8BCC1">Needs your browser cookie.</text>
 <text x="42" y="1280" class="d" fill="#EDEDEA">by lightningdocfd</text>
 </g>
 <g class="r" style="animation-delay:640ms">
