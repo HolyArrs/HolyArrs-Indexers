@@ -51,17 +51,14 @@
       "grabs": "snatches",
       "date": "time",
       "free": {
-        "template": "{isFreeleech} {isPersonalFreeleech} {isNeutralLeech} {isFreeload}",
+        "template": "{isFreeleech} {isPersonalFreeleech} {isNeutralLeech}",
         "re": "(true)"
       }
     },
     "signed_out_if": [
-      "bad credentials",
       "invalid token",
       "invalid authorization",
-      "login.php",
-      "<!doctype html",
-      "<html"
+      "login.php"
     ],
     "blocked_if": [
       "<title>Just a moment"

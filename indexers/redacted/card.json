@@ -57,9 +57,8 @@
     },
     "signed_out_if": [
       "bad credentials",
-      "login.php",
-      "<!doctype html",
-      "<html"
+      "invalid token",
+      "login.php"
     ],
     "blocked_if": [
       "<title>Just a moment"

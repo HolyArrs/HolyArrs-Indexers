@@ -1,83 +1,97 @@
 {
   "status": "success",
   "response": {
+    "currentPage": 1,
+    "pages": 1,
     "results": [
       {
-        "groupId": 101,
-        "groupName": "Paper Lanterns &amp; Rain",
+        "groupId": 301,
+        "groupName": "Glass Harbour",
         "artist": "The Example Band",
         "groupYear": 2001,
+        "releaseType": "Single",
         "torrents": [
           {
-            "torrentId": 5001,
+            "torrentId": 8001,
+            "remasterYear": 0,
             "remasterTitle": "",
+            "media": "CD",
             "format": "FLAC",
             "encoding": "Lossless",
-            "media": "CD",
-            "size": 412345678,
-            "seeders": 14,
-            "leechers": 1,
-            "snatches": 52,
-            "time": "2026-03-04 18:22:10",
-            "isFreeleech": false,
-            "isNeutralLeech": false,
-            "isFreeload": false,
-            "isPersonalFreeleech": false,
             "hasLog": true,
-            "hasCue": true
-          },
-          {
-            "torrentId": 5002,
-            "remasterTitle": "Deluxe Edition",
-            "format": "MP3",
-            "encoding": "320",
-            "media": "WEB",
-            "size": 98765432,
-            "seeders": 7,
+            "logScore": 100,
+            "hasCue": true,
+            "time": "2026-03-04 18:22:10",
+            "size": 91234567,
+            "snatches": 12,
+            "seeders": 3,
             "leechers": 0,
-            "snatches": 19,
-            "time": "2026-02-11 09:05:00",
-            "isFreeleech": true,
-            "isNeutralLeech": false,
-            "isFreeload": false,
-            "isPersonalFreeleech": false,
-            "hasLog": false,
-            "hasCue": false
+            "isFreeleech": false,
+            "isNeutralLeech": true,
+            "isPersonalFreeleech": false
           }
-        ],
-        "releaseType": "Album"
+        ]
       },
       {
-        "groupId": 102,
-        "groupName": "Salt&section",
-        "artist": "Nobody Special",
+        "groupId": "302",
+        "groupName": "Songs for Nobody &#39;98",
+        "artist": "Various Artists",
         "groupYear": 1998,
+        "releaseType": "Compilation",
         "torrents": [
           {
-            "torrentId": 5003,
-            "remasterTitle": "",
-            "format": "FLAC",
-            "encoding": "24bit Lossless",
-            "media": "Vinyl",
-            "size": 876543210,
-            "seeders": 3,
-            "leechers": 2,
-            "snatches": 8,
-            "time": "2025-12-30 23:59:59",
+            "torrentId": 8002,
+            "remasterYear": 0,
+            "remasterTitle": "Bonus Edition",
+            "media": "WEB",
+            "format": "MP3",
+            "encoding": "V0 (VBR)",
+            "hasLog": false,
+            "logScore": 0,
+            "hasCue": false,
+            "time": "2026-02-11 09:05:00",
+            "size": 187654321,
+            "snatches": 40,
+            "seeders": 9,
+            "leechers": 1,
             "isFreeleech": false,
             "isNeutralLeech": false,
-            "isFreeload": false,
-            "isPersonalFreeleech": true,
-            "hasLog": false,
-            "hasCue": false
+            "isPersonalFreeleech": false
           }
-        ],
-        "releaseType": "Live album"
+        ]
       },
       {
-        "groupId": 103,
+        "groupId": 303,
+        "groupName": "Glass Harbour",
+        "artist": "The Example Band",
+        "groupYear": 2001,
+        "releaseType": "",
+        "torrents": [
+          {
+            "torrentId": 8003,
+            "remasterYear": 0,
+            "remasterTitle": "",
+            "media": "Vinyl",
+            "format": "FLAC",
+            "encoding": "24bit Lossless",
+            "hasLog": false,
+            "logScore": 0,
+            "hasCue": false,
+            "time": "2025-12-30 23:59:59",
+            "size": 1876543210,
+            "snatches": 5,
+            "seeders": 2,
+            "leechers": 0,
+            "isFreeleech": false,
+            "isNeutralLeech": false,
+            "isPersonalFreeleech": false
+          }
+        ]
+      },
+      {
+        "groupId": 304,
         "groupName": "A made-up program",
-        "torrentId": 5004,
+        "torrentId": 8004,
         "category": "Applications",
         "size": 1000,
         "snatches": 1,
@@ -85,5 +99,9 @@
         "leechers": 0
       }
     ]
+  },
+  "info": {
+    "source": "Orpheus",
+    "version": 2
   }
 }
