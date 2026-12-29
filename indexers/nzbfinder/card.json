@@ -1,0 +1,15 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "uses": "newznab",
+  "id": "nzbfinder",
+  "name": "NZBFinder",
+  "about": "Experimental. Usenet indexer for movies, shows and music.",
+  "languages": ["en"],
+  "kinds": ["movie", "tv", "music"],
+  "private": true,
+  "addresses": ["https://nzbfinder.ws"],
+  "sign_in": { "type": "key", "name": "API key", "where": "On the site, in your account or profile page" },
+  "pacing": { "gap_ms": 1000, "per_hour": 200, "timeout_ms": 30000 },
+  "maintainers": ["CoderLuii"]
+}
