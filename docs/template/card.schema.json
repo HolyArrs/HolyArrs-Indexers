@@ -5,10 +5,12 @@
   "description": "One site HolyArrs can search, as data. cardcheck applies a few more rules than this file can say; run it before a pull request.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "id", "name", "about", "languages", "kinds", "private", "addresses", "sign_in", "pacing", "search", "reader", "maintainers"],
+  "required": ["format", "id", "name", "about", "languages", "kinds", "private", "addresses", "sign_in", "pacing", "maintainers"],
   "properties": {
     "$schema": {"type": "string"},
-    "format": {"const": 1, "description": "Card format version. HolyArrs skips cards newer than it understands."},
+    "format": {"enum": [1, 2], "description": "Card format version. HolyArrs skips cards newer than it understands: 2 needs HolyArrs 1.4.21."},
+    "uses": {"enum": ["torznab", "newznab", "unit3d", "rss"], "description": "Format 2: HolyArrs reads the site as this type, so the card has no search or reader. Never changes once the card is published."},
+    "feed": {"type": "string", "pattern": "^/[^#]*$", "description": "Only with uses rss: the feed's path. With a key, {key} once, after the ?."},
     "id": {"type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,38}[a-z0-9])?$", "description": "Lowercase letters, numbers and dashes. Same as the folder name."},
     "name": {"type": "string", "minLength": 1, "maxLength": 60},
     "about": {"type": "string", "minLength": 1, "maxLength": 160, "description": "One short line shown in the site picker."},
@@ -18,7 +20,11 @@
     "addresses": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^https://[^?#]*[^/]$"}, "description": "HolyArrs uses the first address."},
     "sign_in": {
       "type": "object", "additionalProperties": false, "required": ["type"],
-      "properties": {"type": {"enum": ["none", "key", "cookie"], "description": "What a person gives HolyArrs. The value goes into HolyArrs' secret store and fills {key} or {cookie}."}}
+      "properties": {
+        "type": {"enum": ["none", "key", "cookie"], "description": "What a person gives HolyArrs. The value goes into HolyArrs' secret store and fills {key} or {cookie}."},
+        "name": {"type": "string", "maxLength": 40, "description": "Format 2: what the site calls its key or cookie."},
+        "where": {"type": "string", "maxLength": 160, "description": "Format 2: where a person finds it on the site."}
+      }
     },
     "pacing": {
       "type": "object", "additionalProperties": false, "required": ["gap_ms", "per_hour", "timeout_ms"],
@@ -62,6 +68,36 @@
     },
     "maintainers": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "GitHub names of the people who look after this card."}
   },
+  "allOf": [
+    {
+      "if": {"required": ["uses"]},
+      "then": {
+        "properties": {
+          "format": {"const": 2}, "kinds": {"items": {"enum": ["movie", "tv", "music"]}}, "sign_in": {"properties": {"type": {"enum": ["none", "key"]}}},
+          "search": false, "latest": false, "search_text": false, "categories": false, "reader": false
+        }
+      },
+      "else": {"required": ["search", "reader"], "properties": {"feed": false}}
+    },
+    {
+      "if": {"required": ["uses"], "properties": {"uses": {"const": "rss"}}},
+      "then": {"required": ["feed"]},
+      "else": {"properties": {"feed": false}}
+    },
+    {
+      "if": {"required": ["uses"], "properties": {"uses": {"const": "unit3d"}}},
+      "then": {"properties": {"sign_in": {"properties": {"type": {"const": "key"}}}}}
+    },
+    {
+      "if": {"required": ["feed", "sign_in"], "properties": {"sign_in": {"required": ["type"], "properties": {"type": {"const": "key"}}}}},
+      "then": {"properties": {"feed": {"pattern": "^/[^?{}]*\\?[^{}]*\\{key\\}[^{}]*$"}}},
+      "else": {"properties": {"feed": {"pattern": "^/[^{}]*$"}}}
+    },
+    {
+      "if": {"anyOf": [{"properties": {"format": {"const": 1}}}, {"properties": {"sign_in": {"properties": {"type": {"const": "none"}}}}}]},
+      "then": {"properties": {"sign_in": {"properties": {"name": false, "where": false}}}}
+    }
+  ],
   "$defs": {
     "ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
     "request": {
