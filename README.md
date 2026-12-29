@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://api.holyarrs.com/addons/indexers/stats.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.holyarrs.com%2Faddons%2Findexers%2Fstats.json&query=%24.indexers.servers&label=servers&color=e5484d&style=flat-square" alt="servers"></a>
-  <a href="#list"><img src="https://img.shields.io/badge/sites-14-24292f?style=flat-square" alt="sites: 14"></a>
+  <a href="#list"><img src="https://img.shields.io/badge/sites-22-24292f?style=flat-square" alt="sites: 22"></a>
   <img src="https://img.shields.io/badge/HolyArrs-1.4.7%2B-555?style=flat-square" alt="HolyArrs: 1.4.7+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-3b82f6?style=flat-square" alt="Licence: AGPL-3.0"></a>
 </p>
@@ -59,7 +59,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 <a href="indexers/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/indexers-light-narrow.svg"><source media="(max-width: 600px)" srcset="docs/assets/indexers-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/indexers-light.svg"><img src="docs/assets/indexers-dark.svg" width="100%" alt="Sites you can search"></picture></a>
 
 <details>
-<summary><b>See all 14 sites</b></summary>
+<summary><b>See all 22 sites</b></summary>
 
 <a href="indexers/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/indexers-more-light-narrow.svg"><source media="(max-width: 600px)" srcset="docs/assets/indexers-more-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/indexers-more-light.svg"><img src="docs/assets/indexers-more-dark.svg" width="100%" alt="More sites"></picture></a>
 
@@ -77,10 +77,18 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [ImmortalSeed](indexers/immortalseed/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
 | [Internet Archive](indexers/internetarchive/card.json) | Public domain and freely shared films, shows and music from archive.org. | Movies, Shows, Music | Open | `json` |
 | [Knaben](indexers/knaben/card.json) | Searches many public torrent sites at once and answers with one list. | Movies, Shows, Music | Open | `json` |
+| [Lat-Team](indexers/lat-team/card.json) | Experimental. Private tracker in Spanish for movies, shows and music. Asks for 7 days of seeding. | Movies, Shows, Music | Closed | `unit3d` |
 | [Mikan](indexers/mikan/card.json) | Anime releases from Chinese subtitle groups, by season. | Movies, Shows | Open | `rss` |
+| [NinjaCentral](indexers/ninjacentral/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
 | [Nyaa](indexers/nyaa/card.json) | The largest public tracker for anime, in many languages. | Movies, Shows | Open | `rss` |
+| [Nzb.life](indexers/nzb-life/card.json) | Experimental. Formerly NZB.su. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
+| [NZBFinder](indexers/nzbfinder/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
+| [NZBgeek](indexers/nzbgeek/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
+| [NzbPlanet](indexers/nzbplanet/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
+| [SpeedApp](indexers/speedapp/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `torznab` |
 | [SubsPlease](indexers/subsplease/card.json) | New anime episodes with English subtitles, usually within hours of airing. | Shows | Open | `json` |
 | [TorrentDay](indexers/torrentday/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
+| [Torrenteros](indexers/torrenteros/card.json) | Experimental. Private tracker in Spanish for movies, shows and music. | Movies, Shows, Music | Closed | `unit3d` |
 | [TorrentLeech](indexers/torrentleech/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
 | [TorrentsCSV](indexers/torrentscsv/card.json) | An open database of torrents that anyone can search or download. | Movies, Shows, Music | Open | `json` |
 | [YTS](indexers/yts/card.json) | Small, good-quality movie encodes, searchable by name or IMDb id. | Movies | Open | `json` |

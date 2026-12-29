@@ -1,0 +1,15 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "uses": "unit3d",
+  "id": "lat-team",
+  "name": "Lat-Team",
+  "about": "Experimental. Private tracker in Spanish for movies, shows and music. Asks for 7 days of seeding.",
+  "languages": ["es"],
+  "kinds": ["movie", "tv", "music"],
+  "private": true,
+  "addresses": ["https://lat-team.com"],
+  "sign_in": {"type": "key"},
+  "pacing": {"gap_ms": 5000, "per_hour": 60, "timeout_ms": 30000},
+  "maintainers": ["CoderLuii"]
+}
