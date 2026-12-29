@@ -103,7 +103,8 @@ export default {
       } catch { /* no answer */ }
       out[c.id] = { ok, code, at: new Date().toISOString() };
     }
-    await env.STATUS.put("status", JSON.stringify(out));
+    // Nothing checked means the list could not be read: keep the last answers.
+    if (Object.keys(out).length) await env.STATUS.put("status", JSON.stringify(out));
   },
 };
 
@@ -247,7 +248,7 @@ function main(list, st) {
       <div class="tv-stage__in">
         <div class="tv-stage__copy">
           <h1>Search more with HolyArrs.</h1>
-          <p class="tv-lede">${list.length} sites HolyArrs reads by itself. Each one is a small card with no code in it, and when a site changes, HolyArrs can pick up the fix within a day, without an update.</p>
+          <p class="tv-lede">${list.length ? `${list.length} sites` : "Sites"} HolyArrs reads by itself. Each one is a small card with no code in it, and when a site changes, HolyArrs can pick up the fix within a day, without an update.</p>
           <div class="tv-cta"><a class="box box--red" href="#list">Browse<span class="tv-cta__more"> sites</span></a><a class="box" href="#make">Add one</a><a class="box" href="${REPORT}" title="Report a broken site">Report one</a></div>
         </div>
         ${art}

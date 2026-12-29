@@ -72,7 +72,7 @@ Look at the site's real answer before you write anything. If you can't open the 
 
 The field names are `title`, `link`, `hash`, `info`, `size`, `seeders`, `leechers`, `grabs`, `date`, `category`, `imdb`, `id` and `language`.
 
-Values are read for you: sizes like `1.4 GiB`, counts like `1,204`, unix or written dates, ages like `3 days ago`, hashes in hex or base32, and relative links. Do not add patterns for these.
+Values are read for you: sizes like `1.4 GiB`, counts like `1,204`, unix or written dates, hashes in hex or base32, and relative links. Do not add patterns for these. Ages like `3 days ago`, sizes like `2 Go` and counts like `1 204` or `1.204` need `"format": 2`.
 
 ### Reader settings
 

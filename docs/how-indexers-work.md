@@ -156,14 +156,16 @@ The html reader knows tag, `#id`, `.class`, `[attr]`, `[attr=v]`, `[attr*=v]`, `
 | `title` | yes | text, spaces tidied |
 | `link` or `hash` | one of them | a magnet or a download address; a 40-character or base32 hash |
 | `info` | | the release's page on the site |
-| `size` | | bytes, or written sizes such as `1.4 GiB`, `700 MB`, `2 Go` and `1,5 ГБ`. GB counts as GiB. A 0 tries the field's `else` |
-| `seeders`, `leechers`, `grabs` | | whole numbers, `1,204`, `1 204` and `1.204` included |
-| `date` | | unix seconds or milliseconds, RFC 3339, RFC 1123, the usual written forms in UTC, and ages such as `3 days ago` |
+| `size` | | bytes, or written sizes such as `1.4 GiB` and `700 MB`. GB counts as GiB. From 1.4.21 also `2 Go` and `1,5 ГБ`, and a 0 tries the field's `else` |
+| `seeders`, `leechers`, `grabs` | | whole numbers, `1,204` included. From 1.4.21 also `1 204` and `1.204` |
+| `date` | | unix seconds or milliseconds, RFC 3339, RFC 1123, and the usual written forms, in UTC. From 1.4.21 also ages such as `3 days ago` |
 | `category` | | the site's own category |
 | `imdb` | | `tt0111161` or `111161` |
 | `id` | | what tells this release from the others; else the info page, hash or link |
 | `language` | | the release's language as the site writes it |
 | `free` | | `1`, `true` or `yes`: the download does not count against your ratio. Format `2` |
+
+A card that needs a form marked "from 1.4.21" uses format `2`: older versions read those values wrong, and `cardcheck` can't tell.
 
 A field is a short string or an object:
 
@@ -208,7 +210,7 @@ What arrives when:
 | Change | Reaches people |
 |---|---|
 | `search`, `latest`, `search_text`, `categories`, `reader` | Within a day |
-| `name`, `addresses`, `pacing`, `kinds` | Within a day, for a site added from then on (HolyArrs 1.4.16 or newer). A site someone already added keeps the address and limits it was added with, unless the card names that address in `moved_from` |
+| `name`, `addresses`, `pacing`, `kinds` | Within a day, for a site added from then on (HolyArrs 1.4.16 or newer). A site someone already added keeps the address and limits it was added with. Only an address the card names in `moved_from` is swapped for the new one |
 | A new site | Within a day, on HolyArrs 1.4.16 or newer, or 1.4.21 for a format `2` card. One that needs a change in HolyArrs comes with that release |
 
 ## Versions
