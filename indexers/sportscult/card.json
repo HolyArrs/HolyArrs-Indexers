@@ -1,0 +1,39 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 1,
+  "id": "sportscult",
+  "name": "SportsCult",
+  "about": "Experimental. Private tracker for sports events and sports documentaries.",
+  "languages": ["en"],
+  "kinds": ["movie", "tv"],
+  "private": true,
+  "addresses": ["https://sportscult.org"],
+  "sign_in": { "type": "cookie" },
+  "pacing": { "gap_ms": 5000, "per_hour": 60, "timeout_ms": 30000 },
+  "search": {
+    "path": "/index.php?page=torrents&search={text}&category=0&active=0&gold=0&order=3&by=2",
+    "headers": { "Cookie": "{cookie}" }
+  },
+  "latest": {
+    "path": "/index.php?page=torrents&category=0&active=0&gold=0&order=3&by=2",
+    "headers": { "Cookie": "{cookie}" }
+  },
+  "reader": {
+    "type": "html",
+    "items": "table.tl-list > tbody > tr",
+    "fields": {
+      "title": "a[href^=index.php?page=torrent-details]",
+      "link": { "from": "a[href^=download.php?id=]", "attr": "href" },
+      "info": { "from": "a[href^=index.php?page=torrent-details]", "attr": "href" },
+      "size": ".tl-size",
+      "seeders": ".tl-s",
+      "leechers": ".tl-l",
+      "grabs": ".tl-c",
+      "date": ".tl-date",
+      "category": { "from": "a[href^=index.php?page=torrents&category=]", "attr": "href", "re": "category=(\\d+)" }
+    },
+    "signed_out_if": ["index.php?page=login"],
+    "blocked_if": ["<title>Just a moment", "<title>Attention Required! | Cloudflare"]
+  },
+  "maintainers": ["CoderLuii"]
+}

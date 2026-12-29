@@ -104,7 +104,8 @@ func main() {
 	parsed := time.Since(parse)
 	fmt.Printf("%s %s -> %d, %d KB in %d ms; read in %.2f ms\n", b.Method, mask(b.URL, secret), resp.StatusCode, len(raw)>>10, took.Milliseconds(), float64(parsed.Microseconds())/1000)
 	if err != nil {
-		die(err)
+		// The site's own reason may repeat the key.
+		die(errors.New(mask(err.Error(), secret)))
 	}
 	fmt.Printf("%d results\n", len(items))
 	for i, it := range items[:min(5, len(items))] {
@@ -112,7 +113,15 @@ func main() {
 		if it.Seeders != nil {
 			s = fmt.Sprint(*it.Seeders)
 		}
-		fmt.Printf("  %d. %s  [%s, %s seeders]\n", i+1, it.Title, human(it.Size), s)
+		if !it.Published.IsZero() {
+			s += " seeders, " + it.Published.UTC().Format("2006-01-02 15:04") + " UTC"
+		} else {
+			s += " seeders"
+		}
+		if it.Free {
+			s += ", free"
+		}
+		fmt.Printf("  %d. %s  [%s, %s]\n", i+1, it.Title, human(it.Size), s)
 	}
 	if *save {
 		if resp.StatusCode != 200 || len(items) == 0 {
