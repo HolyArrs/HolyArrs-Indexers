@@ -28,7 +28,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | Key | Required | What it is |
 |---|---|---|
 | `$schema` | | Points your editor at the rules. Keep it |
-| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type) a `sign_in` with `name` or `where`, or a reader with `free`, `utc_offset` or `error_from`; it needs HolyArrs 1.4.21 or newer |
+| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type), a `sign_in` with `name` or `where`, or a reader with `free`, `utc_offset` or `error_from`; it needs HolyArrs 1.4.21 or newer |
 | `id` | yes | Up to 40 lowercase letters, numbers and dashes. The same as the folder |
 | `name` | yes | The site's name, up to 60 characters (about 20 in Chinese or Japanese) |
 | `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese). It starts with "Experimental." when [nobody here could try the site](making-indexers.md#nobody-here-can-open-it) |

@@ -55,14 +55,11 @@
             "leechers": {"$ref": "#/$defs/field"}, "grabs": {"$ref": "#/$defs/field"}, "date": {"$ref": "#/$defs/field"},
             "category": {"$ref": "#/$defs/field"}, "imdb": {"$ref": "#/$defs/field"},
             "id": {"$ref": "#/$defs/field"}, "language": {"$ref": "#/$defs/field"},
-            "free": {"$ref": "#/$defs/field", "description": "Format 2: 1, true or yes means the download does not count against your ratio."},
             "free": {"$ref": "#/$defs/field", "description": "Format 2: 1, true or yes means the download does not count against your ratio."}
           },
           "anyOf": [{"required": ["link"]}, {"required": ["hash"]}]
         },
         "date_order": {"enum": ["dmy", "mdy"], "description": "How the site writes slashed dates. Day first when left out."},
-        "utc_offset": {"type": "integer", "minimum": -12, "maximum": 14, "description": "Format 2: hours the site's written times are ahead of UTC, for times that name no zone."},
-        "error_from": {"type": "string", "description": "Format 2, json only: path to the site's own reason for refusing, such as error."},
         "utc_offset": {"type": "integer", "minimum": -12, "maximum": 14, "description": "Format 2: hours the site's written times are ahead of UTC, for times that name no zone."},
         "error_from": {"type": "string", "description": "Format 2, json only: path to the site's own reason for refusing, such as error."},
         "trackers": {"type": "array", "items": {"type": "string"}, "description": "With these, a magnet is built from the hash and used before the link."},
@@ -75,14 +72,6 @@
     "maintainers": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "GitHub names of the people who look after this card."}
   },
   "allOf": [
-    {
-      "if": {"properties": {"format": {"const": 1}}},
-      "then": {"properties": {"reader": {"properties": {"utc_offset": {"const": 0}, "error_from": {"const": ""}, "fields": {"properties": {"free": false}}}}}}
-    },
-    {
-      "if": {"required": ["reader"], "properties": {"reader": {"required": ["type"], "properties": {"type": {"enum": ["rss", "html"]}}}}},
-      "then": {"properties": {"reader": {"properties": {"error_from": {"const": ""}}}}}
-    },
     {
       "if": {"properties": {"format": {"const": 1}}},
       "then": {"properties": {"reader": {"properties": {"utc_offset": {"const": 0}, "error_from": {"const": ""}, "fields": {"properties": {"free": false}}}}}}
