@@ -4,7 +4,7 @@
           <div class="mock__body">
             <div class="mock__side"><span>Library</span><span>Requests</span><span>Downloads</span><span class="is-on">Indexers</span><span>Settings</span></div>
             <div class="mock__main">
-              <div class="mock__card"><span class="mock__icon"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15 L20.5 20.5"/></svg></span><div><strong>Internet Archive</strong><small>Films, shows and music</small></div><span class="mock__signed">Built in</span></div>
+              <div class="mock__card"><span class="mock__icon"><svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15 L20.5 20.5"/></svg></span><div><strong>Internet Archive</strong><small>Films, shows and music</small></div><span class="mock__signed">Signed</span></div>
               <div class="mock__sheet">
                 <p class="mock__q">Address</p><p class="mock__none">https://archive.org</p>
                 <p class="mock__q">Account</p><p class="mock__none">None needed</p>
@@ -20,13 +20,13 @@
 
       <h3 class="ar-steps-h">How to add one</h3>
       <ol class="ar-steps ar-steps--4" data-reveal><li><span aria-hidden="true">1</span>Open <strong>Settings › Indexers</strong>.</li><li><span aria-hidden="true">2</span>Press <strong>Add an Indexer</strong>.</li><li><span aria-hidden="true">3</span>Set <strong>Kind of feed</strong> to <strong>Built-in site</strong> and pick the site.</li><li><span aria-hidden="true">4</span>Press <strong>Save</strong>. HolyArrs tests it right away.</li></ol>
-      <p class="tv-small story-need">These sites are already in HolyArrs. You don't need a separate indexer app for them.</p>
+      <p class="tv-small story-need">HolyArrs gets these sites from our signed list. You don't need a separate indexer app for them.</p>
 <!-- rest -->
 
     <section class="tv-sec" id="map">
       <h2 class="tv-center" data-words>The whole picture.</h2>
       <p class="tv-lede tv-center">What happens when HolyArrs looks for a title.</p>
-      <div class="ar" data-reveal role="img" aria-label="You search in HolyArrs on your server. The site reader follows the card of each site, which comes from our signed card list. Sites that need more than a card are read by HolyArrs itself. The answers come back as one list of results.">
+      <div class="ar" data-reveal role="img" aria-label="You search in HolyArrs on your server. The site reader follows the card of each site, which comes from our signed card list. Some cards only name a type of site HolyArrs already knows, such as Torznab or UNIT3D. The answers come back as one list of results.">
         <svg class="ar-lines" viewBox="0 0 1100 600" preserveAspectRatio="none" aria-hidden="true">
           <defs><marker id="ar-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z"/></marker><marker id="ar-hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path class="ar-red" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
           <rect class="ar-cont" x="232" y="100" width="368" height="480"/>
@@ -40,7 +40,7 @@
           <path class="ar-l ar-dash" d="M415 440 V464" marker-end="url(#ar-h)"/>
         </svg>
         <span class="ar-lab ar-lab1">Your server</span>
-        <div class="ar-box ar-you"><h3>You</h3><p>Search for a title, or follow it.</p></div><div class="ar-box ar-app"><h3>HolyArrs</h3><p>Asks the sites you added and puts the answers in one list.</p><div class="ar-tags"><span>Indexers</span><span>Results</span></div></div><div class="ar-box ar-engine"><h3>Site reader</h3><p>Fills in the card, keeps to its pace, and reads what the site sends back.</p><div class="ar-tags"><span>JSON</span><span>RSS</span><span>Web page</span></div></div><div class="ar-box ar-config"><h3>Built-in readers</h3><p>Sites like 1337x need more than a card. HolyArrs reads those itself.</p></div><div class="ar-box ar-list"><h3>Signed card list</h3><p>Hosted by us. When a site changes, the fix arrives here.</p><div class="ar-tags"><span>Checked once a day</span></div></div><div class="ar-box ar-ts"><h3>Internet Archive</h3><p>Asked at most 100 times an hour.</p><div class="ar-tags"><span>JSON</span><span>No account</span></div></div><div class="ar-box ar-any"><h3>Any site</h3><p>Same rules for every card, ours included.</p><div class="ar-tags"><span>Own pace</span><span>No code</span></div></div><div class="ar-box ar-net"><h3>Results</h3><p>Title, size, date and seeders.</p></div><div class="ar-box ar-web"><h3>Its address</h3><p>Stays as it was when you added the site.</p></div>
+        <div class="ar-box ar-you"><h3>You</h3><p>Search for a title, or follow it.</p></div><div class="ar-box ar-app"><h3>HolyArrs</h3><p>Asks the sites you added and puts the answers in one list.</p><div class="ar-tags"><span>Indexers</span><span>Results</span></div></div><div class="ar-box ar-engine"><h3>Site reader</h3><p>Fills in the card, keeps to its pace, and reads what the site sends back.</p><div class="ar-tags"><span>JSON</span><span>RSS</span><span>Web page</span></div></div><div class="ar-box ar-config"><h3>Site types</h3><p>Torznab, Newznab and UNIT3D sites. Their card only names the type.</p></div><div class="ar-box ar-list"><h3>Signed card list</h3><p>Hosted by us. When a site changes, the fix arrives here.</p><div class="ar-tags"><span>Checked once a day</span></div></div><div class="ar-box ar-ts"><h3>Internet Archive</h3><p>Asked at most 100 times an hour.</p><div class="ar-tags"><span>JSON</span><span>No account</span></div></div><div class="ar-box ar-any"><h3>Any site</h3><p>Same rules for every card, ours included.</p><div class="ar-tags"><span>Own pace</span><span>No code</span></div></div><div class="ar-box ar-net"><h3>Results</h3><p>Title, size, date and seeders.</p></div><div class="ar-box ar-web"><h3>Its address</h3><p>Never changes for a site you signed in to.</p></div>
       </div>
     </section>
 
@@ -49,7 +49,7 @@
       <p class="tv-lede tv-center">A card tells HolyArrs how to search one site. That's all it holds.</p>
       <ul class="caps" data-reveal><li class="cap"><span class="cap__mark">On the card</span><h3>Where it is</h3><p>The site's https address.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>What it has</h3><p>Movies, shows or music, and the languages most of it is in.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>How to ask</h3><p>Which address to call for a title or its IMDb id.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>How to read it</h3><p>Where the title, size, date and link sit in the answer.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>How often</h3><p>The shortest wait between two calls, and the most calls an hour.</p></li><li class="cap"><span class="cap__mark">On the card</span><h3>Your account</h3><p>Whether the site is open or needs your own sign-in.</p></li></ul>
       <h3 class="perm-h">Always closed, to every card</h3>
-      <ul class="perm-closed"><li><h3>Running code</h3><p>There is no code in a card, so nothing in it can run on your server.</p></li><li><h3>Rushing a site</h3><p>Every card has a limit, and HolyArrs keeps to it.</p></li><li><h3>Moving to a new address</h3><p>A site you already added keeps its address. The daily list can't move it.</p></li><li><h3>Slipping in</h3><p>A list without our signature, or an older one, is ignored. HolyArrs keeps the cards it has.</p></li></ul>
+      <ul class="perm-closed"><li><h3>Running code</h3><p>There is no code in a card, so nothing in it can run on your server.</p></li><li><h3>Rushing a site</h3><p>Every card has a limit, and HolyArrs keeps to it.</p></li><li><h3>Moving to a new address</h3><p>A site you signed in to keeps the address you added. The daily list can't send your key or cookie elsewhere.</p></li><li><h3>Slipping in</h3><p>A list without our signature, or an older one, is ignored. HolyArrs keeps the cards it has.</p></li></ul>
     </section>
 
     <section class="tv-sec tv-split" id="safe">
@@ -78,8 +78,8 @@
     <section class="tv-sec tv-center tv-scene" data-reveal>
       <div class="tv-scene__bg" aria-hidden="true"></div>
       <h2 data-words>Light on your server, and on the sites.</h2>
-      <ul class="tv-big"><li><strong><b data-count="{{count}}">{{count}}</b></strong><span>sites, built in</span></li><li><strong><b data-count="32">32</b><small>KB</small></strong><span>for a card at most</span></li><li><strong><b data-count="3">3</b></strong><span>kinds of answers it reads</span></li><li><strong><b data-count="24">24</b><small>h</small></strong><span>between list checks</span></li></ul>
-      <p class="tv-small">HolyArrs 1.4.7 or newer checks for card fixes once a day. A brand new site shows up by itself in HolyArrs 1.4.16 or newer.</p>
+      <ul class="tv-big"><li><strong><b data-count="{{count}}">{{count}}</b></strong><span>sites on the list</span></li><li><strong><b data-count="32">32</b><small>KB</small></strong><span>for a card at most</span></li><li><strong><b data-count="3">3</b></strong><span>kinds of answers it reads</span></li><li><strong><b data-count="24">24</b><small>h</small></strong><span>between list checks</span></li></ul>
+      <p class="tv-small">HolyArrs 1.4.7 or newer checks for card fixes once a day. HolyArrs 1.4.21 gets every site from that list.</p>
     </section>
 
     <section class="tv-sec" id="review">

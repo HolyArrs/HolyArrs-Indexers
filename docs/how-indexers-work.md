@@ -28,7 +28,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | Key | Required | What it is |
 |---|---|---|
 | `$schema` | | Points your editor at the rules. Keep it |
-| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type), a `sign_in` with `name` or `where`, or a reader with `free`, `utc_offset` or `error_from`; it needs HolyArrs 1.4.21 or newer |
+| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type), a `sign_in` with `name` or `where`, a reader with `free`, `utc_offset` or `error_from`, or anything marked format `2` below; it needs HolyArrs 1.4.21 or newer |
 | `id` | yes | Up to 40 lowercase letters, numbers and dashes. The same as the folder |
 | `name` | yes | The site's name, up to 60 characters (about 20 in Chinese or Japanese) |
 | `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese). It starts with "Experimental." when [nobody here could try the site](making-indexers.md#nobody-here-can-open-it) |
@@ -36,16 +36,27 @@ This page is the reference. To write a card, start with [making indexers](making
 | `kinds` | yes | `movie`, `tv` and `music`. `book` is in the format, but HolyArrs doesn't search for books yet |
 | `private` | yes | `true` when the site needs an account |
 | `addresses` | yes | `https://` with no `/` at the end. HolyArrs 1.4.0 uses only the first |
-| `sign_in` | yes | `{"type": "none"}`, or `{"type": "cookie"}` for a site that needs the person's browser cookie (HolyArrs 1.4.1 and newer). `{"type": "key"}` for a site that gives a key (format `2`, HolyArrs 1.4.21 and newer). In format `2`, `name` is what the site calls it (up to 40 characters) and `where` says where to find it (up to 160) |
+| `sign_in` | yes | `{"type": "none"}`, or `{"type": "cookie"}` for a site that needs the person's browser cookie (HolyArrs 1.4.1 and newer). `{"type": "key"}` for a site that gives a key (format `2`, HolyArrs 1.4.21 and newer). In format `2`, `name` is what the site calls it (up to 40 characters) and `where` says where to find it (up to 160). See also [two more keys for a site with a key](#sites-with-a-key) |
 | `pacing` | yes | `gap_ms` between two calls (500 to 600000), `per_hour` at most (1 to 3600), `timeout_ms` (2000 to 60000) |
 | `search` | yes | The search [request](#requests) |
 | `latest` | | The request for the site's newest list, read without words. Without it HolyArrs only finds releases here by searching, and its **Test** button searches for "linux" |
 | `search_text` | | What [`{text}`](#slots) holds |
 | `categories` | | The site's own category ids, for kinds the card lists: `{"movie": ["1"], "tv": ["2"]}` |
+| `category_join` | | What goes between the ids of `{categories}` in a path. A comma when left out. Format `2` |
+| `moved_from` | | Old addresses of the site. An Indexer saved with one is called at the first of `addresses`. Only for a site with `sign_in` type `none`: a saved key or cookie must not go to another address. Format `2` |
 | `reader` | yes | How to [read the answer](#the-readers) |
 | `maintainers` | yes | GitHub names of the people who look after the card |
 
 A card with `uses` has no `search` or `reader`: see the next part.
+
+`sign_in.type` never changes once the card is published, because HolyArrs keeps the saved key or cookie under the card's `id`. A site that starts to sign in another way gets a new card with a new `id`. The cookie version of a site is `<id>-cookie`.
+
+### Sites with a key
+
+Both need format `2` and `sign_in.type` `key`:
+
+- `user`: what the site calls the user id it wants beside the key, up to 40 characters. It fills `{user}`, so the two go together. On such a card HolyArrs takes digits only for the user id, and refuses a key that holds `=`, `;` or `://`.
+- `refused_404`: `true` when the site answers a wrong key with `404 Not Found`.
 
 For a public site, use `gap_ms` 2000 or more and `per_hour` 100 or less, unless the site's own rules say otherwise.
 
@@ -107,7 +118,7 @@ In a `body`, a string that is only a slot keeps its type: numbers and category i
 
 `search` needs `{text}`, `{imdb}` or `{imdb_number}`.
 
-The format also has `{tmdb}`, `{tvdb}`, `{season}`, `{episode}`, `{page}`, `{limit}`, which HolyArrs leaves empty, so don't build a card that depends on one. `{cookie}` holds the person's cookie on a `cookie` card (HolyArrs 1.4.1 and newer), and `{key}` the person's key on a `key` card (format `2`, HolyArrs 1.4.21 and newer). Season and episode are already part of `{text}`.
+The format also has `{tmdb}`, `{tvdb}`, `{season}`, `{episode}`, `{page}`, `{limit}`, which HolyArrs leaves empty, so don't build a card that depends on one. `{cookie}` holds the person's cookie on a `cookie` card (HolyArrs 1.4.1 and newer), `{key}` the person's key on a `key` card, and `{user}` the user id beside it (both format `2`, HolyArrs 1.4.21 and newer). Season and episode are already part of `{text}`.
 
 `search_text` says what `{text}` holds:
 
@@ -116,7 +127,9 @@ The format also has `{tmdb}`, `{tvdb}`, `{season}`, `{episode}`, `{page}`, `{lim
 | left out | The title with the year, or with the episode: `Show S01E05` |
 | `title` | The title alone |
 | `episode_number` | The title and the episode's number, as anime sites write it: `Show 05` |
+| `episode_plain` | The same, for a site that can't search for "05 or 5": always `Show 05`. Format `2` |
 | `imdb` | The IMDb id, or the title when there is none |
+| `imdb_then_title` | For a movie, the IMDb id, then the title when that finds nothing. Format `2` |
 
 - With `imdb`, fill the `imdb` field too. HolyArrs drops every result whose id isn't the one it searched for.
 - A `search` with `{imdb}` and no `{text}` is skipped for titles that have no IMDb id.
@@ -130,7 +143,11 @@ The format also has `{tmdb}`, `{tvdb}`, `{season}`, `{episode}`, `{page}`, `{lim
 | `rss` | RSS and Torznab feeds | not used: every `<item>` is a result | A child's name without its prefix: `seeders` for `<nyaa:seeders>`. `enclosure@url` for an attribute; `attr:seeders` for `<torznab:attr name="seeders">` |
 | `html` | Result pages | Selector of one result row: `table#results tr.row` | A selector inside the row: `td:nth-child(2)`. `&` is the row itself. Add `"attr": "href"` to read an attribute |
 
-The html reader knows tag, `#id`, `.class`, `[attr]`, `[attr=v]`, `[attr*=v]`, `[attr^=v]`, `[attr$=v]`, `:first-child`, `:last-child`, `:nth-child(n)`, a space (anywhere inside) and `>` (directly inside).
+The html reader knows tag, `#id`, `.class`, `[attr]`, `[attr=v]`, `[attr*=v]`, `[attr^=v]`, `[attr$=v]`, `:first-child`, `:last-child`, `:nth-child(n)`, `:nth-last-child(n)` (counted from the end of the row, format `2`), a space (anywhere inside) and `>` (directly inside).
+
+- An answer with no `<html`, `<table` or `<tr` is an error, not an empty search. So are rows that hold a link or hash but not one title, so `link` must not match in a heading or a "nothing found" row.
+- An answer that is only table rows is read too.
+- Text in `b`, `i`, `em`, `strong`, `u`, `mark`, `font` and `wbr` joins the text around it. Every other tag parts words.
 
 ## Fields
 
@@ -139,9 +156,9 @@ The html reader knows tag, `#id`, `.class`, `[attr]`, `[attr=v]`, `[attr*=v]`, `
 | `title` | yes | text, spaces tidied |
 | `link` or `hash` | one of them | a magnet or a download address; a 40-character or base32 hash |
 | `info` | | the release's page on the site |
-| `size` | | bytes, or written sizes such as `1.4 GiB` and `700 MB` |
-| `seeders`, `leechers`, `grabs` | | whole numbers, `1,204` included |
-| `date` | | unix seconds or milliseconds, RFC 3339, RFC 1123 and the usual written forms, in UTC |
+| `size` | | bytes, or written sizes such as `1.4 GiB`, `700 MB`, `2 Go` and `1,5 ГБ`. GB counts as GiB. A 0 tries the field's `else` |
+| `seeders`, `leechers`, `grabs` | | whole numbers, `1,204`, `1 204` and `1.204` included |
+| `date` | | unix seconds or milliseconds, RFC 3339, RFC 1123, the usual written forms in UTC, and ages such as `3 days ago` |
 | `category` | | the site's own category |
 | `imdb` | | `tt0111161` or `111161` |
 | `id` | | what tells this release from the others; else the info page, hash or link |
@@ -162,6 +179,7 @@ A field is a short string or an object:
 - `re` keeps the part inside its one `( )` group.
 - `attr` reads an attribute instead of the text (`html` only).
 - `else` is a second path, read when `from` gives nothing.
+- `prefix` goes before a value that was found, after `re` and `map`. Format `2`.
 - `map` swaps whole values. Write the keys of a `map`, and the left side of `a=A`, in lowercase; they match the site's value in any case.
 
 ## Reader settings
@@ -169,6 +187,9 @@ A field is a short string or an object:
 - `date_order`: `"mdy"` when the site writes `12/31/2025`. Day first when left out; a part above 12 settles it either way.
 - `utc_offset`: how many hours the site's written times are ahead of UTC (-12 to 14), for times that name no zone. Format `2`.
 - `error_from`: `json` only, the path to the site's own reason for refusing, such as `error`. HolyArrs shows that reason. In a json answer it looks for `signed_out_if` and `blocked_if` words in the reason only, so a title can't set them off; any other page is still searched whole. Format `2`.
+- `charset`: `"windows-1251"`, `html` only, for a page in that alphabet instead of UTF-8. Format `2`.
+- `page_link`: `true` when `link` is the release's page. HolyArrs looks up the magnet there when it downloads. Format `2`.
+- `need_size`: `true` leaves out rows with no size. Format `2`.
 - `trackers`: HolyArrs builds a magnet from the hash with these and uses it before the link.
 - `magnet_name`: take the title from the magnet's name.
 - `skip_categories`: drop results of these categories.
@@ -187,11 +208,11 @@ What arrives when:
 | Change | Reaches people |
 |---|---|
 | `search`, `latest`, `search_text`, `categories`, `reader` | Within a day |
-| `name`, `addresses`, `pacing`, `kinds` | Within a day, for a site added from then on (HolyArrs 1.4.16 or newer). A site someone already added keeps the address and limits it was added with |
+| `name`, `addresses`, `pacing`, `kinds` | Within a day, for a site added from then on (HolyArrs 1.4.16 or newer). A site someone already added keeps the address and limits it was added with, unless the card names that address in `moved_from` |
 | A new site | Within a day, on HolyArrs 1.4.16 or newer, or 1.4.21 for a format `2` card. One that needs a change in HolyArrs comes with that release |
 
 ## Versions
 
 `format` is the card format. HolyArrs skips cards with a higher number than it knows, so an older install never breaks on a newer card. New fields arrive with a new `format`.
 
-Leave a published format `1` card on `1` unless the site can't work without `2`. Older installs skip the new card, and lose the site if it isn't built into them.
+Leave a published format `1` card on `1` unless the site can't work without `2`. Older installs skip the new card and lose the site. Only the nine sites that HolyArrs 1.4.20 and older read with code of their own keep working there.

@@ -54,8 +54,6 @@ func TestUsesFolderAndBundle(t *testing.T) {
 	t.Chdir(t.TempDir())
 	dir := filepath.Join("indexers", "x")
 	os.MkdirAll(dir, 0o755)
-	os.MkdirAll(filepath.Dir(builtinList), 0o755)
-	os.WriteFile(builtinList, []byte(`[]`), 0o644)
 	os.WriteFile(filepath.Join(dir, "card.json"), []byte(usesCard("x", `"format":2,"uses":"newznab"`+withKey)), 0o644)
 	f, err := OpenFolder(dir)
 	if err != nil {
@@ -80,8 +78,9 @@ func TestUsesFolderAndBundle(t *testing.T) {
 	}
 }
 
-// People's Indexers stay the type they were added as, so a published card must too.
-func TestKeepsUses(t *testing.T) {
+// People's Indexers stay the type they were added as and keep their saved
+// secret, so a published card keeps its uses and its sign-in type.
+func TestKeepsPromises(t *testing.T) {
 	t.Chdir(t.TempDir())
 	git := func(args ...string) {
 		t.Helper()
@@ -96,17 +95,18 @@ func TestKeepsUses(t *testing.T) {
 	git("add", ".")
 	git("-c", "user.name=t", "-c", "user.email=t@x.test", "commit", "-qm", "x")
 	for _, c := range []struct {
-		id, uses, base string
-		ok             bool
+		id, uses, signIn, base string
+		ok                     bool
 	}{
-		{"x", "newznab", "HEAD", true},
-		{"x", "torznab", "HEAD", false},
-		{"x", "", "HEAD", false},
-		{"new", "torznab", "HEAD", true},
-		{"x", "newznab", "no-such-commit", false},
+		{"x", "newznab", "key", "HEAD", true},
+		{"x", "torznab", "key", "HEAD", false},
+		{"x", "", "key", "HEAD", false},
+		{"x", "newznab", "none", "HEAD", false},
+		{"new", "torznab", "key", "HEAD", true},
+		{"x", "newznab", "key", "no-such-commit", false},
 	} {
-		f := &Folder{Card: &Card{ID: c.id, Uses: c.uses}}
-		if err := f.KeepsUses(c.base); (err == nil) != c.ok {
+		f := &Folder{Card: &Card{ID: c.id, Uses: c.uses, SignIn: SignIn{Type: c.signIn}}}
+		if err := f.KeepsPromises(c.base); (err == nil) != c.ok {
 			t.Errorf("%+v: %v", c, err)
 		}
 	}

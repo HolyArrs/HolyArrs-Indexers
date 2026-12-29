@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://api.holyarrs.com/addons/indexers/stats.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.holyarrs.com%2Faddons%2Findexers%2Fstats.json&query=%24.indexers.servers&label=servers&color=e5484d&style=flat-square" alt="servers"></a>
-  <a href="#list"><img src="https://img.shields.io/badge/sites-27-24292f?style=flat-square" alt="sites: 27"></a>
+  <a href="#list"><img src="https://img.shields.io/badge/sites-37-24292f?style=flat-square" alt="sites: 37"></a>
   <img src="https://img.shields.io/badge/HolyArrs-1.4.7%2B-555?style=flat-square" alt="HolyArrs: 1.4.7+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-3b82f6?style=flat-square" alt="Licence: AGPL-3.0"></a>
 </p>
@@ -35,7 +35,7 @@
 
 Needs HolyArrs 1.4.7 or newer, which checks for card fixes once a day.
 
-These sites are built into HolyArrs. You don't install anything from this repo, and you don't need a separate indexer app for them. A site that was just added here shows up by itself in HolyArrs 1.4.16 or newer, unless it needs a change in HolyArrs first.
+HolyArrs gets these sites from the signed list made in this repo. You don't install anything from here, and you don't need a separate indexer app for them. A site that was just added shows up by itself in HolyArrs 1.4.16 or newer (1.4.21 for a format `2` card), unless it needs a change in HolyArrs first.
 
 1. Open **Settings › Indexers** and press **Add an Indexer**.
 2. Set **Kind of feed** to **Built-in site** and pick the site.
@@ -59,7 +59,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 <a href="indexers/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/indexers-light-narrow.svg"><source media="(max-width: 600px)" srcset="docs/assets/indexers-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/indexers-light.svg"><img src="docs/assets/indexers-dark.svg" width="100%" alt="Sites you can search"></picture></a>
 
 <details>
-<summary><b>See all 27 sites</b></summary>
+<summary><b>See all 37 sites</b></summary>
 
 <a href="indexers/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/indexers-more-light-narrow.svg"><source media="(max-width: 600px)" srcset="docs/assets/indexers-more-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/indexers-more-light.svg"><img src="docs/assets/indexers-more-dark.svg" width="100%" alt="More sites"></picture></a>
 
@@ -70,15 +70,21 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 
 | Site | What's on it | For | Access | Reader |
 |---|---|---|---|---|
+| [1337x](indexers/1337x/card.json) | A large public torrent index for films, shows and music. | Movies, Shows, Music | Open | `html` |
 | [ACG.RIP](indexers/acgrip/card.json) | Anime, music and games from Chinese and Japanese groups. | Movies, Shows | Open | `rss` |
+| [Bangumi Moe](indexers/bangumimoe/card.json) | Anime releases from Chinese and Japanese groups, tagged by show. | Movies, Shows | Open | `json` |
+| [BigFANGroup](indexers/bigfangroup/card.json) | A Russian public tracker for films, shows and music. | Movies, Shows, Music | Open | `html` |
 | [DrunkenSlug](indexers/drunkenslug/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
 | [EZTV](indexers/eztv/card.json) | TV episodes, found by the show's IMDb id. | Shows | Open | `json` |
 | [GreatPosterWall](indexers/greatposterwall/card.json) | Experimental. Private movie tracker. Needs your browser cookie. | Movies | Closed | `json` |
 | [HD-Space](indexers/hd-space/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
 | [ImmortalSeed](indexers/immortalseed/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
 | [Internet Archive](indexers/internetarchive/card.json) | Public domain and freely shared films, shows and music from archive.org. | Movies, Shows, Music | Open | `json` |
+| [IPTorrents](indexers/iptorrents/card.json) | A large private tracker. You sign in with your own account. | Movies, Shows, Music | Closed | `rss` |
+| [IPTorrents (cookie)](indexers/iptorrents-cookie/card.json) | IPTorrents, signed in with your browser cookie. | Movies, Shows, Music | Closed | `html` |
 | [Knaben](indexers/knaben/card.json) | Searches many public torrent sites at once and answers with one list. | Movies, Shows, Music | Open | `json` |
 | [Lat-Team](indexers/lat-team/card.json) | Experimental. Private tracker in Spanish for movies, shows and music. Asks for 7 days of seeding. | Movies, Shows, Music | Closed | `unit3d` |
+| [LimeTorrents](indexers/limetorrents/card.json) | A public torrent index with verified uploads and health scores. | Movies, Shows, Music | Open | `rss` |
 | [Mikan](indexers/mikan/card.json) | Anime releases from Chinese subtitle groups, by season. | Movies, Shows | Open | `rss` |
 | [NinjaCentral](indexers/ninjacentral/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
 | [Nyaa](indexers/nyaa/card.json) | The largest public tracker for anime, in many languages. | Movies, Shows | Open | `rss` |
@@ -92,7 +98,11 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [SpeedApp](indexers/speedapp/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `torznab` |
 | [SportsCult](indexers/sportscult/card.json) | Experimental. Private tracker for sports events and sports documentaries. | Movies, Shows | Closed | `html` |
 | [SubsPlease](indexers/subsplease/card.json) | New anime episodes with English subtitles, usually within hours of airing. | Shows | Open | `json` |
+| [The Pirate Bay](indexers/thepiratebay/card.json) | The oldest big public torrent index, searched through its own API. | Movies, Shows, Music | Open | `json` |
+| [Tokyo Toshokan](indexers/tokyotoshokan/card.json) | A long-running public index of Japanese releases and fansubs. | Movies, Shows | Open | `rss` |
+| [Torrent9](indexers/torrent9/card.json) | A French public torrent site for films and shows. | Movies, Shows | Open | `html` |
 | [TorrentDay](indexers/torrentday/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
+| [TorrentDownload](indexers/torrentdownload/card.json) | A public torrent search that gathers results from many sites. | Movies, Shows, Music | Open | `html` |
 | [Torrenteros](indexers/torrenteros/card.json) | Experimental. Private tracker in Spanish for movies, shows and music. | Movies, Shows, Music | Closed | `unit3d` |
 | [TorrentLeech](indexers/torrentleech/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
 | [TorrentsCSV](indexers/torrentscsv/card.json) | An open database of torrents that anyone can search or download. | Movies, Shows, Music | Open | `json` |
@@ -103,7 +113,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 
 **Experimental** means testing is needed: we couldn't try the site ourselves. If you have an account there, check its rules first, then tell us on the [HolyArrs Community](https://community.holyarrs.com/c/help/6) if it works.
 
-HolyArrs also reads some sites with code of its own, such as The Pirate Bay, 1337x and IPTorrents. They have no card here, but they are on the [indexers page](https://holyarrs.com/add-ons/indexers/) too.
+Before 1.4.21, HolyArrs read nine of these sites with code of its own: The Pirate Bay, 1337x, LimeTorrents, TorrentDownload, Torrent9, Tokyo Toshokan, Bangumi Moe, BigFANGroup and IPTorrents. Those versions skip the nine cards and keep reading the sites their own way.
 
 Want one that isn't here? [Ask for a site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml), or [add it yourself](#make).
 

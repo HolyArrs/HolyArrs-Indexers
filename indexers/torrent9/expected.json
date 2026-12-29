@@ -1,0 +1,21 @@
+{
+  "count": 2,
+  "first": [
+    {
+      "title": "Sample.Film.2024.FRENCH.1080p.WEB-GROUP",
+      "link": "https://www7.torrent9.to/torrent/100",
+      "info_url": "https://www7.torrent9.to/torrent/100",
+      "size": 2147483648,
+      "seeders": 1234,
+      "leechers": 2345
+    },
+    {
+      "title": "Sample.Show.S01E02.FRENCH.720p.WEB-GROUP",
+      "link": "https://www7.torrent9.to/torrent/101",
+      "info_url": "https://www7.torrent9.to/torrent/101",
+      "size": 734003200,
+      "seeders": 45,
+      "leechers": 5
+    }
+  ]
+}

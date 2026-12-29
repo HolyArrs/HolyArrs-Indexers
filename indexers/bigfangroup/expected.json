@@ -1,0 +1,21 @@
+{
+  "count": 2,
+  "first": [
+    {
+      "title": "Пример фильма / Sample Film (2024) 1080p",
+      "link": "https://bigfangroup.org/download.php?id=101",
+      "info_url": "https://bigfangroup.org/details.php?id=101",
+      "size": 2147483648,
+      "seeders": 34,
+      "leechers": 6
+    },
+    {
+      "title": "Пример сериала / Sample Show S01",
+      "link": "https://bigfangroup.org/download.php?id=102\u0026hit=1",
+      "info_url": "https://bigfangroup.org/details.php?id=102\u0026hit=1",
+      "size": 1610612736,
+      "seeders": 1234,
+      "leechers": 1005
+    }
+  ]
+}

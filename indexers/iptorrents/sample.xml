@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Hand-made sample in the shape of the site's answer, with made-up releases. -->
+<rss version="2.0"><channel>
+<item><title>Sample.Show.S01E02.1080p.WEB.h264-GROUP</title><link>https://iptorrents.com/download.php/1001/sample.torrent?torrent_pass=made-up</link><guid isPermaLink="true">https://iptorrents.com/t/1001</guid><pubDate>Mon, 01 Jun 2026 12:00:00 +0000</pubDate><description>1.46 GB; TV/x265 (S:1,204 L:37)</description><enclosure url="https://iptorrents.com/download.php/1001/sample.torrent?torrent_pass=made-up" length="1567663063" type="application/x-bittorrent" /></item>
+<item><title>Sample.Film.2024.1080p.WEB.h264-GROUP &amp; Co</title><link>https://iptorrents.com/download.php/1002/sample.torrent?torrent_pass=made-up</link><guid isPermaLink="true">https://iptorrents.com/t/1002</guid><pubDate>Mon, 01 Jun 2026 12:00:00 +0000</pubDate><description>812 MB; TV/x265 (S:0 L:0)</description></item>
+</channel></rss>

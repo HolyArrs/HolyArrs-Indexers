@@ -1,0 +1,46 @@
+[
+ {
+  "id": "101",
+  "name": "Sample.Film.2024.1080p.WEB.h264-GROUP",
+  "info_hash": "0001A2B3C4D5E6F0000000000000000001111111",
+  "leechers": "5",
+  "seeders": "42",
+  "size": "2147483648",
+  "added": "1700000000",
+  "category": "207",
+  "imdb": "tt0000001"
+ },
+ {
+  "id": "102",
+  "name": "Sample.Show.S01E02.1080p.WEB.h264-GROUP",
+  "info_hash": "0001A2B3C4D5E6F0000000000000000002222222",
+  "leechers": "3",
+  "seeders": "18",
+  "size": "1073741824",
+  "added": "1700001000",
+  "category": "208",
+  "imdb": ""
+ },
+ {
+  "id": "103",
+  "name": "Sample.App.v1.0",
+  "info_hash": "0001A2B3C4D5E6F0000000000000000003333333",
+  "leechers": "1",
+  "seeders": "2",
+  "size": "500000",
+  "added": "1700001000",
+  "category": "301",
+  "imdb": ""
+ },
+ {
+  "id": "0",
+  "name": "No results returned",
+  "info_hash": "0000000000000000000000000000000000000000",
+  "leechers": "0",
+  "seeders": "0",
+  "size": "0",
+  "added": "0",
+  "category": "0",
+  "imdb": ""
+ }
+]

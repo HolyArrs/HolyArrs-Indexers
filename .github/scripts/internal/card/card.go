@@ -50,9 +50,16 @@ type Card struct {
 	Pacing    Pacing   `json:"pacing"`
 	Search    Request  `json:"search,omitzero"`
 	// SearchText says what {text} holds: "" (title with the episode or
-	// year), "title", "episode_number" (Show 05) or "imdb" (the IMDb id,
-	// else the title).
-	SearchText  string              `json:"search_text,omitempty"`
+	// year), "title", "episode_number" (Show 05), "imdb" (the IMDb id, else
+	// the title), "imdb_then_title" (a movie by IMDb id, and by title when that
+	// finds nothing) or "episode_plain" (as episode_number, but 05 where that
+	// asks for either of 05 and 5).
+	SearchText string `json:"search_text,omitempty"`
+	// CategoryJoin goes between the ids of {categories}; a comma without it.
+	CategoryJoin string `json:"category_join,omitempty"`
+	// MovedFrom are addresses the site left: an Indexer saved with one is
+	// called at the first of Addresses.
+	MovedFrom   []string            `json:"moved_from,omitempty"`
 	Latest      *Request            `json:"latest,omitempty"`
 	Categories  map[string][]string `json:"categories,omitempty"`
 	Reader      readers.Spec        `json:"reader,omitzero"`
@@ -67,6 +74,11 @@ type SignIn struct {
 	// find it there. Both are optional and need format 2.
 	Name  string `json:"name,omitempty"`
 	Where string `json:"where,omitempty"`
+	// User is what the site calls a user id asked beside the key, which is not
+	// a secret; it fills {user}.
+	User string `json:"user,omitempty"`
+	// Refused404 says the site answers a key it doesn't know with "404 Not Found".
+	Refused404 bool `json:"refused_404,omitempty"`
 }
 
 // Pacing keeps HolyArrs gentle with the site.
@@ -86,7 +98,7 @@ type Request struct {
 }
 
 // Slots are the names a request may use.
-var Slots = []string{"text", "imdb", "imdb_number", "tmdb", "tvdb", "season", "episode", "category", "categories", "key", "cookie", "page", "limit"}
+var Slots = []string{"user", "text", "imdb", "imdb_number", "tmdb", "tvdb", "season", "episode", "category", "categories", "key", "cookie", "page", "limit"}
 
 // Kinds are the kinds of media a site can hold.
 var Kinds = []string{"movie", "tv", "music", "book"}
@@ -134,6 +146,14 @@ func (c *Card) Check() error {
 	if _, free := c.Reader.Fields["free"]; c.Format == 1 && (free || c.Reader.UTCOffset != 0 || c.Reader.ErrorFrom != "") {
 		bad("reader: free, utc_offset and error_from need format 2")
 	}
+	if c.Format == 1 {
+		if key := c.newKey(); key != "" {
+			bad("%s needs format 2", key)
+		}
+	}
+	if strings.HasSuffix(c.ID, "-cookie") && c.SignIn.Type != "cookie" {
+		bad(`id: one that ends in -cookie is the version of a site with sign_in.type "cookie"`)
+	}
 	if !idRe.MatchString(c.ID) {
 		bad("id %q: use 1-40 lowercase letters, numbers and dashes", c.ID)
 	}
@@ -158,10 +178,22 @@ func (c *Card) Check() error {
 		bad("addresses: at least one")
 	}
 	for _, a := range c.Addresses {
-		u, err := url.Parse(a)
-		if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil || u.RawQuery != "" || u.Fragment != "" || strings.HasSuffix(a, "/") {
+		if !isAddress(a) {
 			bad("addresses: %q must be https://host or https://host/path, with no / at the end", a)
 		}
+	}
+	for _, a := range c.MovedFrom {
+		if !isAddress(a) {
+			bad("moved_from: %q must be https://host or https://host/path, with no / at the end", a)
+		}
+		if has(c.Addresses, a) {
+			bad("moved_from: %q is still in addresses", a)
+		}
+	}
+	// HolyArrs does not check this itself: it would send the saved key or
+	// cookie to the new address.
+	if len(c.MovedFrom) > 0 && c.SignIn.Type != "none" {
+		bad(`moved_from: only with sign_in.type "none", so a saved key or cookie never goes to another address`)
 	}
 	switch c.SignIn.Type {
 	case "none":
@@ -224,8 +256,8 @@ func (c *Card) Check() error {
 			}
 		}
 	}
-	if !has([]string{"", "title", "episode_number", "imdb"}, c.SearchText) {
-		bad(`search_text: "title", "episode_number" or "imdb"`)
+	if !has([]string{"", "title", "episode_number", "episode_plain", "imdb", "imdb_then_title"}, c.SearchText) {
+		bad(`search_text: "title", "episode_number", "episode_plain", "imdb" or "imdb_then_title"`)
 	}
 	checkReq("search", &c.Search)
 	if !strings.Contains(c.Search.Path+string(c.Search.Body), "{text}") && !strings.Contains(c.Search.Path+string(c.Search.Body), "{imdb") {
@@ -233,6 +265,15 @@ func (c *Card) Check() error {
 	}
 	if c.Latest != nil {
 		checkReq("latest", c.Latest)
+	}
+	if need["user"] != (c.SignIn.User != "") || c.SignIn.User != "" && (c.SignIn.Type != "key" || len(c.SignIn.User) > 40) {
+		bad(`{user} and sign_in.user (up to 40 characters) go together, with sign_in.type "key"`)
+	}
+	if c.SignIn.Refused404 && c.SignIn.Type != "key" {
+		bad(`sign_in.refused_404: only with type "key"`)
+	}
+	if c.CategoryJoin != "" && !need["categories"] {
+		bad("category_join: no request uses {categories}")
 	}
 	if need["key"] && c.SignIn.Type != "key" {
 		bad(`{key} needs sign_in.type "key"`)
@@ -293,6 +334,41 @@ func (c *Card) checkUses(bad func(string, ...any)) {
 		c.Latest != nil || c.SearchText != "" || len(c.Categories) > 0 || !reflect.DeepEqual(c.Reader, readers.Spec{}) {
 		bad("a card with uses has no search, latest, search_text, categories or reader")
 	}
+	if c.CategoryJoin != "" || c.SignIn.User != "" || c.SignIn.Refused404 {
+		bad("a card with uses has no category_join, sign_in.user or sign_in.refused_404")
+	}
+}
+
+// newKey names a key of the card that came with HolyArrs 1.4.21, or "".
+func (c *Card) newKey() string {
+	switch {
+	case c.SearchText == "imdb_then_title" || c.SearchText == "episode_plain":
+		return "search_text " + strconv.Quote(c.SearchText)
+	case c.CategoryJoin != "":
+		return "category_join"
+	case len(c.MovedFrom) > 0:
+		return "moved_from"
+	case c.SignIn.User != "" || c.SignIn.Refused404:
+		return "sign_in: user and refused_404"
+	case c.Reader.Charset != "" || c.Reader.PageLink || c.Reader.NeedSize:
+		return "reader: charset, page_link and need_size"
+	case strings.Contains(c.Reader.Items, ":nth-last-child("):
+		return "reader: :nth-last-child(n)"
+	}
+	for _, f := range c.Reader.Fields {
+		if f.Prefix != "" {
+			return "reader: prefix"
+		}
+		if strings.Contains(f.From+f.Else+f.Template, ":nth-last-child(") {
+			return "reader: :nth-last-child(n)"
+		}
+	}
+	return ""
+}
+
+func isAddress(a string) bool {
+	u, err := url.Parse(a)
+	return err == nil && u.Scheme == "https" && u.Host != "" && u.User == nil && u.RawQuery == "" && u.Fragment == "" && !strings.HasSuffix(a, "/")
 }
 
 // Query is what HolyArrs is looking for.
@@ -305,6 +381,7 @@ type Query struct {
 	// Kinds asks for several at once, as a newest list does.
 	Kinds       []string
 	Key, Cookie string // from the secret store
+	User        string // the person's user id on the site
 	Page, Limit int
 }
 
@@ -327,7 +404,7 @@ func (c *Card) Build(r *Request, address string, q Query) (Built, error) {
 			for i, v := range parts {
 				out[i] = esc(v)
 			}
-			return strings.Join(out, ",")
+			return strings.Join(out, c.join(m))
 		})
 	}
 	path, query, hasQ := strings.Cut(r.Path, "?")
@@ -357,8 +434,16 @@ func (c *Card) Build(r *Request, address string, q Query) (Built, error) {
 	return out, nil
 }
 
+// join is what goes between the values of one slot.
+func (c *Card) join(slot string) string {
+	if slot == "{categories}" && c.CategoryJoin != "" {
+		return c.CategoryJoin
+	}
+	return ","
+}
+
 func (c *Card) values(q Query) map[string][]string {
-	v := map[string][]string{"text": {q.Text}, "key": {q.Key}, "cookie": {q.Cookie}, "tmdb": {q.TMDB}, "tvdb": {q.TVDB}}
+	v := map[string][]string{"user": {q.User}, "text": {q.Text}, "key": {q.Key}, "cookie": {q.Cookie}, "tmdb": {q.TMDB}, "tvdb": {q.TVDB}}
 	if n := readers.IMDb(q.IMDb); n != "" {
 		v["imdb_number"] = []string{fmt.Sprintf("%07s", n)}
 		v["imdb"] = []string{fmt.Sprintf("tt%07s", n)}

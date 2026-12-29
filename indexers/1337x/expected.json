@@ -1,0 +1,29 @@
+{
+  "count": 3,
+  "first": [
+    {
+      "title": "Sample.Film.2024.1080p.WEB.h264-GROUP",
+      "link": "https://1337x.to/torrent/1000/Sample-0/",
+      "info_url": "https://1337x.to/torrent/1000/Sample-0/",
+      "size": 2147483648,
+      "seeders": 1204,
+      "leechers": 37
+    },
+    {
+      "title": "Sample.Show.S01E02.1080p.WEB.h264-GROUP",
+      "link": "https://1337x.to/torrent/1001/Sample-1/",
+      "info_url": "https://1337x.to/torrent/1001/Sample-1/",
+      "size": 851968000,
+      "seeders": 88,
+      "leechers": 12
+    },
+    {
+      "title": "Sample Album 2024 FLAC",
+      "link": "https://1337x.to/torrent/1002/Sample-2/",
+      "info_url": "https://1337x.to/torrent/1002/Sample-2/",
+      "size": 408944640,
+      "seeders": 3,
+      "leechers": 0
+    }
+  ]
+}

@@ -1,5 +1,3 @@
-// Sites written into the app itself rather than as cards; listed so the page shows every site HolyArrs searches.
-import BUILTIN from "./builtin.json";
 // The window beside the title, the steps under the list, and every section after it. Made by dev/build-addon-story.py
 // in HolyArrs-Site, which gives the four add-ons pages the same look; {{count}} is the number of sites.
 import SECTIONS from "./sections.html";
@@ -10,8 +8,6 @@ import SECTIONS from "./sections.html";
 
 const REPO = "HolyArrs/HolyArrs-Indexers";
 const LIST = `https://raw.githubusercontent.com/${REPO}/published/indexers.json`;
-// The cards inside the newest HolyArrs: its main branch only moves with a release.
-const IN_APP = "https://raw.githubusercontent.com/HolyArrs/HolyArrs/main/app/backend/internal/sources/cards/cards.json";
 // Sites whose robots.txt keeps bots out. We never open them, so they have no entry in status.json.
 const NO_VISIT = new Set(["hd-space", "immortalseed", "drunkenslug", "greatposterwall", "ninjacentral", "nzb-life", "nzbgeek", "orpheus", "redacted", "speedapp", "sportscult"]);
 const SITE = "https://holyarrs.com";
@@ -83,7 +79,7 @@ export default {
       case "/sitemap.xml":
         return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${HOME}</loc><changefreq>daily</changefreq></url></urlset>\n`, { headers: { "content-type": "application/xml" } });
       case "/":
-        return page(...await Promise.all([cards(), status(env), inApp()]));
+        return page(...await Promise.all([cards(), status(env)]));
       default:
         // The page borrows holyarrs.com's styles, fonts, pictures and scripts.
         if (/\.(css|js|woff2?|svg|png|webp|jpe?g|ico)$/.test(url.pathname)) {
@@ -113,26 +109,13 @@ export default {
 
 async function cards() {
   const r = await fetch(LIST, { cf: { cacheTtl: 300, cacheEverything: true } });
-  if (!r.ok) return [...BUILTIN];
+  if (!r.ok) return [];
   try {
     const s = await r.json();
     const payload = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.payload), (ch) => ch.charCodeAt(0))));
-    const ids = new Set((payload.cards || []).map((c) => c.id));
-    return [...(payload.cards || []), ...BUILTIN.filter((c) => !ids.has(c.id))].sort((a, b) => a.name.localeCompare(b.name));
+    return (payload.cards || []).sort((a, b) => a.name.localeCompare(b.name));
   } catch {
-    return [...BUILTIN];
-  }
-}
-
-// The ids of the sites the newest HolyArrs has. When that can't be read we get null, and every
-// site is shown as usual: a site people already use must never look unavailable.
-async function inApp() {
-  try {
-    const r = await fetch(IN_APP, { signal: AbortSignal.timeout(5000), cf: { cacheTtl: 300, cacheEverything: true } });
-    const ids = r.ok ? (await r.json()).cards.map((c) => c.id) : [];
-    return ids.length && ids.every(Boolean) ? new Set([...ids, ...BUILTIN.map((c) => c.id)]) : null;
-  } catch {
-    return null;
+    return [];
   }
 }
 
@@ -223,12 +206,9 @@ function state(st) {
 
 // A card whose line starts with "Experimental." gets this badge beside its name instead of the word.
 const EXPERIMENTAL = ` <i class="ix-lc ix-exp" data-tip="Testing needed\nCheck the site's rules first.">EXPERIMENTAL<span class="ix-word">. Testing needed. Check the site's rules first.</span></i>`;
-const ready = (all, have) => all.filter((c) => !have || have.has(c.id));
 
-function main(all, st, have) {
+function main(list, st) {
   st = { ...st, ...Object.fromEntries([...NO_VISIT].map((id) => [id, { never: true }])) };
-  // A site the newest HolyArrs release has no card for reaches 1.4.16 and newer only (a format 2 card 1.4.21), so it is listed apart and not counted.
-  const list = ready(all, have), next = all.filter((c) => !list.includes(c));
   const [art, steps, rest] = SECTIONS.replaceAll("{{count}}", list.length).split(/<!-- (?:steps|rest) -->\r?\n/);
   const up = list.filter((c) => nowOf(st[c.id]) === "up").length;
   const lim = list.filter((c) => nowOf(st[c.id]) === "limited").length;
@@ -267,7 +247,7 @@ function main(all, st, have) {
       <div class="tv-stage__in">
         <div class="tv-stage__copy">
           <h1>Search more with HolyArrs.</h1>
-          <p class="tv-lede">${list.length} sites HolyArrs reads by itself. Many of them are small cards with no code in them, and when one changes, HolyArrs can pick up the fix within a day, without an update.</p>
+          <p class="tv-lede">${list.length} sites HolyArrs reads by itself. Each one is a small card with no code in it, and when a site changes, HolyArrs can pick up the fix within a day, without an update.</p>
           <div class="tv-cta"><a class="box box--red" href="#list">Browse<span class="tv-cta__more"> sites</span></a><a class="box" href="#make">Add one</a><a class="box" href="${REPORT}" title="Report a broken site">Report one</a></div>
         </div>
         ${art}
@@ -297,11 +277,7 @@ function main(all, st, have) {
       <script src="/add-ons/pager.js?v=2" data-noun="site"></script>
       ${SCRIPT}
       ${steps}
-    </section>${[["1.4.16", next.filter((c) => c.format !== 2)], ["1.4.21", next.filter((c) => c.format === 2)]].filter(([, cs]) => cs.length).map(([v, cs]) => `
-    <section class="tv-sec" id="needs-${v.replaceAll(".", "-")}">
-      <h2>New: needs HolyArrs ${v} or newer</h2>
-      <ul class="ix-list">${cs.map(row).join("")}</ul>
-    </section>`).join("")}
+    </section>
 ${rest}`;
 }
 
@@ -491,7 +467,7 @@ function seo(list) {
 
 // page puts our list inside holyarrs.com's plugins page: same header, footer,
 // fonts and styles, so it always matches the main site.
-async function page(list, st, have) {
+async function page(list, st) {
   const shell = await fetch(SHELL, { cf: { cacheTtl: 600, cacheEverything: true } });
   if (!shell.ok) return new Response("Try again in a minute", { status: 502 });
   const abs = (attr) => ({
@@ -508,8 +484,8 @@ async function page(list, st, have) {
     .on('meta[property="og:url"], link[rel="canonical"]', { element(el) { el.setAttribute(el.tagName === "link" ? "href" : "content", HOME); } })
     .on('script[type="application/ld+json"], script[src*="holydash"], script[src*="cloudflareinsights"]', { element(el) { el.remove(); } })
     .on('meta[property="og:image"], meta[name="twitter:image"], meta[name="twitter:title"], meta[name="twitter:description"], meta[property^="og:image:"], link[rel="alternate"]', { element(el) { el.remove(); } })
-    .on("head", { element(el) { el.append(STYLE + seo(ready(list, have)), { html: true }); } })
-    .on("main", { element(el) { el.setInnerContent(main(list, st, have), { html: true }); } })
+    .on("head", { element(el) { el.append(STYLE + seo(list), { html: true }); } })
+    .on("main", { element(el) { el.setInnerContent(main(list, st), { html: true }); } })
     .on("header a[href], footer a[href]", abs("href"))
     .on('a[aria-current="page"]', { element(el) { el.removeAttribute("aria-current"); } })
     .on('.ao-kinds a[href$="/add-ons/indexers/"], header a[href="/add-ons/"]', { element(el) { el.setAttribute("aria-current", "page"); } })
