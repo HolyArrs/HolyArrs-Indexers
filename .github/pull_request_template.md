@@ -7,7 +7,7 @@
 <!-- Delete this part if you didn't change a card. -->
 
 - [ ] One site per pull request, in `indexers/<id>/`.
-- [ ] `cardtry` found real results on the site, and the saved answer is a real one.
+- [ ] `cardtry` found real results on the site, and the saved answer is a real one. For a card with `uses`: I tried the site in HolyArrs.
 - [ ] `go run -C .github/scripts ./cardcheck` passes.
 - [ ] The saved answer has nothing personal in it.
 - [ ] The site allows searching by programs like HolyArrs, or I found no rule about it and say so above.
