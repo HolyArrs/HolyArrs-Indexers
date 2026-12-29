@@ -46,6 +46,9 @@ func main() {
 		die(err)
 	}
 	c := f.Card
+	if c.Uses != "" {
+		die(fmt.Errorf("a card that uses %q has no search of its own; try the site in HolyArrs", c.Uses))
+	}
 	// HolyArrs reads the newest list for every kind at once.
 	var kinds []string
 	if *kind == "" && *latest {

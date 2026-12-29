@@ -7,6 +7,7 @@
 //	go run -C .github/scripts ./cardcheck indexers/x    check one
 //	go run -C .github/scripts ./cardcheck -write indexers/x   (re)write expected.json from the saved answer
 //	go run -C .github/scripts ./cardcheck -list            rewrite the site list in the README
+//	go run -C .github/scripts ./cardcheck -base origin/main   also compare "uses" with the cards of that commit
 package main
 
 import (
@@ -22,6 +23,7 @@ import (
 func main() {
 	write := flag.Bool("write", false, "write expected.json from the saved answer")
 	list := flag.Bool("list", false, "rewrite the site list in the README")
+	base := flag.String("base", "", "a commit whose cards must keep their \"uses\"")
 	flag.Parse()
 	if err := card.EnterRepo(); err != nil {
 		fail("%v", err)
@@ -55,6 +57,9 @@ func main() {
 		}
 		if err == nil {
 			err = f.Verify()
+		}
+		if err == nil && *base != "" {
+			err = f.KeepsUses(*base)
 		}
 		if err != nil {
 			bad++
