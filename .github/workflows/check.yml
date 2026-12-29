@@ -15,11 +15,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # the commit before, for cardcheck -base
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: .github/scripts/go.mod
           cache-dependency-path: .github/scripts/go.sum
       - run: go vet -C .github/scripts ./...
       - run: go test -C .github/scripts ./...
-      - run: go run -C .github/scripts ./cardcheck
+      - run: go run -C .github/scripts ./cardcheck -base HEAD^1
       - run: go run -C .github/scripts ./bundle
