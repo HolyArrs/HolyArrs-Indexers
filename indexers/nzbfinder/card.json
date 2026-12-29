@@ -9,7 +9,7 @@
   "kinds": ["movie", "tv", "music"],
   "private": true,
   "addresses": ["https://nzbfinder.ws"],
-  "sign_in": { "type": "key", "name": "API key", "where": "On nzbfinder.ws: your account or profile page" },
+  "sign_in": { "type": "key" },
   "pacing": { "gap_ms": 2000, "per_hour": 200, "timeout_ms": 30000 },
   "maintainers": ["CoderLuii"]
 }
