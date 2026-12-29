@@ -21,7 +21,7 @@
   "sign_in": {
     "type": "key",
     "name": "Torznab key",
-    "where": "On the site's feeds page, create a feed; the key is under \"Connect a client\"."
+    "where": "On speedapp.io/feeds, create a feed without filters (they also limit searches) and copy the key under \"Connect a client\"."
   },
   "pacing": {
     "gap_ms": 5000,
