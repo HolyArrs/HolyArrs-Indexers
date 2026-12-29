@@ -13,7 +13,7 @@ const LIST = `https://raw.githubusercontent.com/${REPO}/published/indexers.json`
 // The cards inside the newest HolyArrs: its main branch only moves with a release.
 const IN_APP = "https://raw.githubusercontent.com/HolyArrs/HolyArrs/main/app/backend/internal/sources/cards/cards.json";
 // Sites whose robots.txt keeps bots out. We never open them, so they have no entry in status.json.
-const NO_VISIT = new Set(["hd-space", "immortalseed", "ninjacentral"]);
+const NO_VISIT = new Set(["hd-space", "immortalseed", "drunkenslug", "greatposterwall", "ninjacentral", "nzb-life", "nzbgeek", "orpheus", "redacted", "speedapp", "sportscult"]);
 const SITE = "https://holyarrs.com";
 // The page lives at holyarrs.com/add-ons/indexers/; the app reads api.holyarrs.com/addons/indexers/.
 const BASE = "/add-ons/indexers";
