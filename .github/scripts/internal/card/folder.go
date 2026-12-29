@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 
@@ -158,6 +159,29 @@ func (f *Folder) Verify() error {
 			}
 			return fmt.Errorf("result %d differs\n  expected: %s\n  read:     %s", i+1, wb, hb)
 		}
+	}
+	return nil
+}
+
+// KeepsUses refuses another "uses" than the card has in the commit base. An
+// Indexer someone added stays the type it was added as, so a card that
+// changes it would stop that Indexer or no longer fit it.
+func (f *Folder) KeepsUses(base string) error {
+	if err := exec.Command("git", "rev-parse", "--verify", "--quiet", "--end-of-options", base+"^{commit}").Run(); err != nil {
+		return fmt.Errorf("commit %q is not here, so \"uses\" can't be compared", base)
+	}
+	b, err := exec.Command("git", "show", base+":indexers/"+f.Card.ID+"/card.json").Output()
+	if err != nil {
+		return nil // a new site
+	}
+	var old struct {
+		Uses string `json:"uses"`
+	}
+	if err := json.Unmarshal(b, &old); err != nil {
+		return fmt.Errorf("the card in %s: %w", base, err)
+	}
+	if old.Uses != f.Card.Uses {
+		return fmt.Errorf("uses was %q and is now %q; a published card keeps it, so make a new card with a new id", old.Uses, f.Card.Uses)
 	}
 	return nil
 }

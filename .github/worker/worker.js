@@ -227,7 +227,7 @@ const ready = (all, have) => all.filter((c) => !have || have.has(c.id));
 
 function main(all, st, have) {
   st = { ...st, ...Object.fromEntries([...NO_VISIT].map((id) => [id, { never: true }])) };
-  // A site the newest HolyArrs release has no card for reaches 1.4.16 and newer only, so it is listed apart and not counted.
+  // A site the newest HolyArrs release has no card for reaches 1.4.16 and newer only (a format 2 card 1.4.21), so it is listed apart and not counted.
   const list = ready(all, have), next = all.filter((c) => !list.includes(c));
   const [art, steps, rest] = SECTIONS.replaceAll("{{count}}", list.length).split(/<!-- (?:steps|rest) -->\r?\n/);
   const up = list.filter((c) => nowOf(st[c.id]) === "up").length;
@@ -297,11 +297,11 @@ function main(all, st, have) {
       <script src="/add-ons/pager.js?v=2" data-noun="site"></script>
       ${SCRIPT}
       ${steps}
-    </section>${next.length ? `
-    <section class="tv-sec" id="next">
-      <h2>New: needs HolyArrs ${next.some((c) => c.format === 2) ? "1.4.21" : "1.4.16"} or newer</h2>
-      <ul class="ix-list">${next.map(row).join("")}</ul>
-    </section>` : ""}
+    </section>${[["1.4.16", next.filter((c) => c.format !== 2)], ["1.4.21", next.filter((c) => c.format === 2)]].filter(([, cs]) => cs.length).map(([v, cs]) => `
+    <section class="tv-sec" id="needs-${v.replaceAll(".", "-")}">
+      <h2>New: needs HolyArrs ${v} or newer</h2>
+      <ul class="ix-list">${cs.map(row).join("")}</ul>
+    </section>`).join("")}
 ${rest}`;
 }
 

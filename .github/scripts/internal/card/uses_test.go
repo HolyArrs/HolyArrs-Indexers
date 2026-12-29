@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -76,5 +77,37 @@ func TestUsesFolderAndBundle(t *testing.T) {
 	os.WriteFile(filepath.Join(dir, "sample.xml"), nil, 0o644)
 	if _, err := OpenFolder(dir); err == nil || !strings.Contains(err.Error(), "only card.json") {
 		t.Fatal(err)
+	}
+}
+
+// People's Indexers stay the type they were added as, so a published card must too.
+func TestKeepsUses(t *testing.T) {
+	t.Chdir(t.TempDir())
+	git := func(args ...string) {
+		t.Helper()
+		if out, err := exec.Command("git", args...).CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %s", args, out)
+		}
+	}
+	path := filepath.Join("indexers", "x", "card.json")
+	os.MkdirAll(filepath.Dir(path), 0o755)
+	os.WriteFile(path, []byte(usesCard("x", `"format":2,"uses":"newznab"`+withKey)), 0o644)
+	git("init", "-q")
+	git("add", ".")
+	git("-c", "user.name=t", "-c", "user.email=t@x.test", "commit", "-qm", "x")
+	for _, c := range []struct {
+		id, uses, base string
+		ok             bool
+	}{
+		{"x", "newznab", "HEAD", true},
+		{"x", "torznab", "HEAD", false},
+		{"x", "", "HEAD", false},
+		{"new", "torznab", "HEAD", true},
+		{"x", "newznab", "no-such-commit", false},
+	} {
+		f := &Folder{Card: &Card{ID: c.id, Uses: c.uses}}
+		if err := f.KeepsUses(c.base); (err == nil) != c.ok {
+			t.Errorf("%+v: %v", c, err)
+		}
 	}
 }
