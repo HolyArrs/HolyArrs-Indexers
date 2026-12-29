@@ -84,7 +84,7 @@ Run `cardtry` again, fix the fields and save a fresh answer with `-save`. The pu
 
 [Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first, so we can agree on the site before you write its card. If its rules forbid programs like HolyArrs, it gets no card. If you can't find a rule, say so in the pull request.
 
-HolyArrs signs in with your browser cookie (`sign_in` type `cookie`, HolyArrs 1.4.1 and newer) a key the site gives you (type `key` in a format `2` card, HolyArrs 1.4.21 and newer), or your user name and password (type `password` in a format `2` card, HolyArrs 1.4.21 and newer, see [sites with a password](how-indexers-work.md#sites-with-a-password)). Your password stays in your own HolyArrs: never put it in a card, a sample or a message to us. If your browser passed a bot check, HolyArrs also needs that browser's user agent, in **Browser user agent**.
+HolyArrs signs in with your browser cookie (`sign_in` type `cookie`, HolyArrs 1.4.1 and newer), a key the site gives you (type `key` in a format `2` card, HolyArrs 1.4.21 and newer), or your user name and password (type `password` in a format `2` card, HolyArrs 1.4.21 and newer, see [sites with a password](how-indexers-work.md#sites-with-a-password)). Your password stays in your own HolyArrs: never put it in a card, a sample or a message to us. If your browser passed a bot check, HolyArrs also needs that browser's user agent, in **Browser user agent**.
 
 ### You have an account
 
