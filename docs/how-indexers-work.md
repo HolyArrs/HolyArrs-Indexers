@@ -6,6 +6,7 @@ This page is the reference. To write a card, start with [making indexers](making
 
 - [From card to results](#from-card-to-results)
 - [The card](#the-card)
+- [Sites read by type](#sites-read-by-type)
 - [Requests](#requests)
 - [Slots](#slots)
 - [The readers](#the-readers)
@@ -27,7 +28,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | Key | Required | What it is |
 |---|---|---|
 | `$schema` | | Points your editor at the rules. Keep it |
-| `format` | yes | The card format, `1` |
+| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type) or a `sign_in` with `name` or `where`; it needs HolyArrs 1.4.21 or newer |
 | `id` | yes | Up to 40 lowercase letters, numbers and dashes. The same as the folder |
 | `name` | yes | The site's name, up to 60 characters (about 20 in Chinese or Japanese) |
 | `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese). It starts with "Experimental." when [nobody here could try the site](making-indexers.md#nobody-here-can-open-it) |
@@ -35,7 +36,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | `kinds` | yes | `movie`, `tv` and `music`. `book` is in the format, but HolyArrs doesn't search for books yet |
 | `private` | yes | `true` when the site needs an account |
 | `addresses` | yes | `https://` with no `/` at the end. HolyArrs 1.4.0 uses only the first |
-| `sign_in` | yes | `{"type": "none"}`, or `{"type": "cookie"}` for a site that needs the person's browser cookie (HolyArrs 1.4.1 and newer). `key` is in the format, but HolyArrs has no field for a card's key yet |
+| `sign_in` | yes | `{"type": "none"}`, or `{"type": "cookie"}` for a site that needs the person's browser cookie (HolyArrs 1.4.1 and newer). `{"type": "key"}` for a site that gives a key (format `2`, HolyArrs 1.4.21 and newer). In format `2`, `name` is what the site calls it (up to 40 characters) and `where` says where to find it (up to 160) |
 | `pacing` | yes | `gap_ms` between two calls (500 to 600000), `per_hour` at most (1 to 3600), `timeout_ms` (2000 to 60000) |
 | `search` | yes | The search [request](#requests) |
 | `latest` | | The request for the site's newest list, read without words. Without it HolyArrs only finds releases here by searching, and its **Test** button searches for "linux" |
@@ -44,7 +45,44 @@ This page is the reference. To write a card, start with [making indexers](making
 | `reader` | yes | How to [read the answer](#the-readers) |
 | `maintainers` | yes | GitHub names of the people who look after the card |
 
+A card with `uses` has no `search` or `reader`: see the next part.
+
 For a public site, use `gap_ms` 2000 or more and `per_hour` 100 or less, unless the site's own rules say otherwise.
+
+## Sites read by type
+
+Many sites answer in a form HolyArrs already reads. Their card only names it, with `"format": 2` and `uses`:
+
+| `uses` | For | `sign_in` type |
+|---|---|---|
+| `torznab` | Torrent sites with a Torznab API | `key` or `none` |
+| `newznab` | Usenet sites with a Newznab API | `key` or `none` |
+| `unit3d` | Trackers that run UNIT3D | `key` |
+| `rss` | A torrent feed. It shows the newest releases and can't be searched | `key` or `none` |
+
+```json
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "uses": "newznab",
+  "id": "example",
+  "name": "Example",
+  "about": "One short line about what the site has.",
+  "languages": ["en"],
+  "kinds": ["movie", "tv"],
+  "private": true,
+  "addresses": ["https://example.org"],
+  "sign_in": {"type": "key", "name": "API key", "where": "On the site: Profile, API"},
+  "pacing": {"gap_ms": 2000, "per_hour": 100, "timeout_ms": 30000},
+  "maintainers": ["your-github-name"]
+}
+```
+
+- It has no `search`, `latest`, `search_text`, `categories` or `reader`, and no `book` in `kinds`.
+- Its folder holds `card.json` only. There is no reader to test, so there is no sample or `expected.json`.
+- `feed` is only for `rss`, and needed there: the feed's path, starting with `/`. With a key, put `{key}` in it once, after the `?`.
+- `uses` never changes once the card is published. Indexers people already added stay the type they were added as, so another type needs a new card with a new `id`.
+- Changing the card reaches only Indexers added from then on.
 
 ## Requests
 
@@ -69,7 +107,7 @@ In a `body`, a string that is only a slot keeps its type: numbers and category i
 
 `search` needs `{text}`, `{imdb}` or `{imdb_number}`.
 
-The format also has `{tmdb}`, `{tvdb}`, `{season}`, `{episode}`, `{page}`, `{limit}`, which HolyArrs leaves empty, so don't build a card that depends on one. `{cookie}` holds the person's cookie on a `cookie` card (HolyArrs 1.4.1 and newer), and `{key}` belongs to `key` cards, which HolyArrs can't use yet. Season and episode are already part of `{text}`.
+The format also has `{tmdb}`, `{tvdb}`, `{season}`, `{episode}`, `{page}`, `{limit}`, which HolyArrs leaves empty, so don't build a card that depends on one. `{cookie}` holds the person's cookie on a `cookie` card (HolyArrs 1.4.1 and newer), and `{key}` the person's key on a `key` card (format `2`, HolyArrs 1.4.21 and newer). Season and episode are already part of `{text}`.
 
 `search_text` says what `{text}` holds:
 
@@ -147,8 +185,10 @@ What arrives when:
 |---|---|
 | `search`, `latest`, `search_text`, `categories`, `reader` | Within a day |
 | `name`, `addresses`, `pacing`, `kinds` | Within a day, for a site added from then on (HolyArrs 1.4.16 or newer). A site someone already added keeps the address and limits it was added with |
-| A new site | Within a day, on HolyArrs 1.4.16 or newer. One that needs a change in HolyArrs comes with that release |
+| A new site | Within a day, on HolyArrs 1.4.16 or newer, or 1.4.21 for a format `2` card. One that needs a change in HolyArrs comes with that release |
 
 ## Versions
 
 `format` is the card format. HolyArrs skips cards with a higher number than it knows, so an older install never breaks on a newer card. New fields arrive with a new `format`.
+
+Leave a published format `1` card on `1` unless the site can't work without `2`. Older installs skip the new card, and lose the site if it isn't built into them.
