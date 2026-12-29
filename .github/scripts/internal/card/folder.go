@@ -12,7 +12,8 @@ import (
 )
 
 // A site folder holds card.json, one saved answer (sample.json, sample.xml
-// or sample.html) and expected.json, what the reader must find in it.
+// or sample.html) and expected.json, what the reader must find in it. A card
+// with "uses" has no reader of its own, so its folder holds card.json only.
 
 // SampleExt is the sample file's extension for each reader.
 var SampleExt = map[string]string{"json": ".json", "rss": ".xml", "html": ".html"}
@@ -86,8 +87,15 @@ func OpenFolder(dir string) (*Folder, error) {
 		return nil, err
 	}
 	allowed := map[string]bool{"card.json": true, "expected.json": true, filepath.Base(f.Sample): true}
+	if c.Uses != "" {
+		allowed = map[string]bool{"card.json": true}
+		f.Sample = ""
+	}
 	for _, e := range ents {
 		if !allowed[e.Name()] {
+			if c.Uses != "" {
+				return nil, fmt.Errorf("%s: a card with uses has only card.json", e.Name())
+			}
 			return nil, fmt.Errorf("%s: only card.json, %s and expected.json belong here", e.Name(), filepath.Base(f.Sample))
 		}
 	}
@@ -115,6 +123,9 @@ func ExpectedOf(items []readers.Item) Expected {
 
 // Verify compares the sample with expected.json.
 func (f *Folder) Verify() error {
+	if f.Card.Uses != "" {
+		return nil
+	}
 	items, err := f.ReadSample()
 	if err != nil {
 		return err
@@ -153,6 +164,9 @@ func (f *Folder) Verify() error {
 
 // WriteExpected saves expected.json from the sample.
 func (f *Folder) WriteExpected() error {
+	if f.Card.Uses != "" {
+		return nil
+	}
 	items, err := f.ReadSample()
 	if err != nil {
 		return err

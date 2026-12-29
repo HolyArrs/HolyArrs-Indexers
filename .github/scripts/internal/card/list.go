@@ -1,6 +1,7 @@
 package card
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"os"
@@ -56,7 +57,7 @@ func table(cards []*Card) string {
 				kinds = append(kinds, kindNames[k])
 			}
 		}
-		fmt.Fprintf(&b, "| [%s](indexers/%s/card.json) | %s | %s | %s | `%s` |\n", cell(c.Name), c.ID, cell(c.About), strings.Join(kinds, ", "), accessNames[c.SignIn.Type], c.Reader.Type)
+		fmt.Fprintf(&b, "| [%s](indexers/%s/card.json) | %s | %s | %s | `%s` |\n", cell(c.Name), c.ID, cell(c.About), strings.Join(kinds, ", "), accessNames[c.SignIn.Type], cmp.Or(c.Uses, c.Reader.Type))
 	}
 	return b.String()
 }

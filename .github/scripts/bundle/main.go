@@ -21,6 +21,10 @@ import (
 	"github.com/HolyArrs/HolyArrs-Indexers/scripts/internal/card"
 )
 
+// listFormat is the format of the list itself, not of a card in it. Each card
+// carries its own, and HolyArrs skips the ones newer than it knows.
+const listFormat = 1
+
 type bundle struct {
 	Format int `json:"format"`
 	// Counter grows with every change to the cards: the time of the last
@@ -45,7 +49,7 @@ func main() {
 		}
 	}
 	sort.Strings(ids)
-	out := bundle{Format: card.Version, Counter: counter()}
+	out := bundle{Format: listFormat, Counter: counter()}
 	for _, id := range ids {
 		f, err := card.OpenFolder(filepath.Join("indexers", id))
 		if err == nil {

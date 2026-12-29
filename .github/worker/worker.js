@@ -174,7 +174,7 @@ const PROTO = {
   usenet: ["USENET", "Downloaded from a news server; the site gives an NZB file", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="15" height="16" rx="1"/><path d="M18 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/></svg>'],
   direct: ["DIRECT", "A plain web download from the site itself", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>'],
 };
-const proto = (c) => (PROTO[c.protocol] ? c.protocol : "torrent");
+const proto = (c) => (c.uses === "newznab" ? "usenet" : PROTO[c.protocol] ? c.protocol : "torrent");
 const KIND = { movie: "Movies", tv: "Shows", music: "Music", anime: "Anime", book: "Books", audiobook: "Books", game: "Games", rom: "Games" };
 const LANG = new Intl.DisplayNames(["en"], { type: "language" });
 const lang = (l) => { try { return LANG.of(l); } catch { return l; } };
@@ -299,7 +299,7 @@ function main(all, st, have) {
       ${steps}
     </section>${next.length ? `
     <section class="tv-sec" id="next">
-      <h2>New: needs HolyArrs 1.4.16 or newer</h2>
+      <h2>New: needs HolyArrs ${next.some((c) => c.format === 2) ? "1.4.21" : "1.4.16"} or newer</h2>
       <ul class="ix-list">${next.map(row).join("")}</ul>
     </section>` : ""}
 ${rest}`;
