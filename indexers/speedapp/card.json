@@ -1,0 +1,34 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "uses": "torznab",
+  "id": "speedapp",
+  "name": "SpeedApp",
+  "about": "Experimental. Private tracker for movies, shows and music.",
+  "languages": [
+    "ro",
+    "en"
+  ],
+  "kinds": [
+    "movie",
+    "tv",
+    "music"
+  ],
+  "private": true,
+  "addresses": [
+    "https://speedapp.io/rss/torznab/api"
+  ],
+  "sign_in": {
+    "type": "key",
+    "name": "Torznab key",
+    "where": "On speedapp.io/feeds, create a feed without filters (they also limit searches) and copy the key under \"Connect a client\"."
+  },
+  "pacing": {
+    "gap_ms": 5000,
+    "per_hour": 60,
+    "timeout_ms": 30000
+  },
+  "maintainers": [
+    "CoderLuii"
+  ]
+}
