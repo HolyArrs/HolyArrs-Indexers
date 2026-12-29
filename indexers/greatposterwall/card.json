@@ -52,7 +52,8 @@
       "date": "time",
       "imdb": "^imdbId",
       "free": {
-        "template": "{freeType|1=true,2=true}"
+        "template": "{isFreeleech} {isPersonalFreeleech} {isNeutralLeech} {freeType|1=true,2=true}",
+        "re": "(true)"
       }
     },
     "signed_out_if": [

@@ -22,7 +22,9 @@
             "isFreeleech": false,
             "isNeutralLeech": false,
             "isFreeload": false,
-            "isPersonalFreeleech": false
+            "isPersonalFreeleech": false,
+            "hasLog": true,
+            "hasCue": true
           },
           {
             "torrentId": 5002,
@@ -38,9 +40,12 @@
             "isFreeleech": true,
             "isNeutralLeech": false,
             "isFreeload": false,
-            "isPersonalFreeleech": false
+            "isPersonalFreeleech": false,
+            "hasLog": false,
+            "hasCue": false
           }
-        ]
+        ],
+        "releaseType": "Album"
       },
       {
         "groupId": 102,
@@ -62,9 +67,22 @@
             "isFreeleech": false,
             "isNeutralLeech": false,
             "isFreeload": false,
-            "isPersonalFreeleech": true
+            "isPersonalFreeleech": true,
+            "hasLog": false,
+            "hasCue": false
           }
-        ]
+        ],
+        "releaseType": "Live album"
+      },
+      {
+        "groupId": 103,
+        "groupName": "A made-up program",
+        "torrentId": 5004,
+        "category": "Applications",
+        "size": 1000,
+        "snatches": 1,
+        "seeders": 1,
+        "leechers": 0
       }
     ]
   }

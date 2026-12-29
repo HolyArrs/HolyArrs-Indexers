@@ -25,13 +25,13 @@
     "timeout_ms": 30000
   },
   "search": {
-    "path": "/ajax.php?action=browse&searchstr={text}&order_by=time&order_way=desc",
+    "path": "/ajax.php?action=browse&filter_cat[1]=1&searchstr={text}&order_by=time&order_way=desc",
     "headers": {
       "Authorization": "token {key}"
     }
   },
   "latest": {
-    "path": "/ajax.php?action=browse&order_by=time&order_way=desc",
+    "path": "/ajax.php?action=browse&filter_cat[1]=1&order_by=time&order_way=desc",
     "headers": {
       "Authorization": "token {key}"
     }
@@ -41,7 +41,7 @@
     "items": "response.results.*.torrents",
     "error_from": "error",
     "fields": {
-      "title": "{^artist} - {^groupName} ({^groupYear}) {remasterTitle} [{format} {encoding}] [{media}]",
+      "title": "{^artist} - {^groupName} ({^groupYear}) [{^releaseType}] {remasterTitle} [{format} {encoding}] [{media}] {hasLog|true=[Log]} {hasCue|true=[Cue]}",
       "link": "/ajax.php?action=download&id={torrentId}",
       "info": "/torrents.php?id={^groupId}&torrentid={torrentId}",
       "id": "torrentId",
@@ -57,6 +57,8 @@
     },
     "signed_out_if": [
       "bad credentials",
+      "invalid token",
+      "invalid authorization",
       "login.php",
       "<!doctype html",
       "<html"
