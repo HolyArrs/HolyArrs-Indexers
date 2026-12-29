@@ -21,11 +21,32 @@
     "sign_in": {
       "type": "object", "additionalProperties": false, "required": ["type"],
       "properties": {
-        "type": {"enum": ["none", "key", "cookie"], "description": "What a person gives HolyArrs. The value goes into HolyArrs' secret store and fills {key} or {cookie}."},
-        "name": {"type": "string", "maxLength": 40, "description": "Format 2: what the site calls its key or cookie."},
+        "type": {"enum": ["none", "key", "cookie", "password"], "description": "What a person gives HolyArrs. The value goes into HolyArrs' secret store and fills {key} or {cookie}. A password (format 2) is traded for the cookie the site answers with."},
+        "name": {"type": "string", "maxLength": 40, "description": "Format 2: what the site calls its key, cookie or user name."},
         "where": {"type": "string", "maxLength": 160, "description": "Format 2: where a person finds it on the site."},
         "user": {"type": "string", "minLength": 1, "maxLength": 40, "description": "Format 2, type key only: what the site calls the user id it wants beside the key. It fills {user}."},
-        "refused_404": {"type": "boolean", "description": "Format 2, type key only: the site answers a wrong key with 404."}
+        "refused_404": {"type": "boolean", "description": "Format 2, type key only: the site answers a wrong key with 404."},
+        "login": {
+          "type": "object", "additionalProperties": false, "required": ["path", "user", "password", "signed_in"],
+          "description": "Format 2, type password only: the site's sign-in form.",
+          "properties": {
+            "path": {"type": "string", "pattern": "^/([^/{}][^{}]*)?$"},
+            "form": {"type": "string"},
+            "submit": {"type": "string", "pattern": "^/([^/{}][^{}]*)?$"},
+            "user": {"type": "string", "minLength": 1},
+            "password": {"type": "string", "minLength": 1},
+            "second": {"type": "string", "minLength": 1},
+            "second_name": {"type": "string", "minLength": 1, "maxLength": 40},
+            "fields": {"type": "object", "additionalProperties": {"type": "string"}},
+            "picture": {"type": "string"},
+            "picture_field": {"type": "string", "minLength": 1},
+            "code": {"type": "string"},
+            "error": {"type": "string"},
+            "signed_in": {"type": "string", "minLength": 1},
+            "check": {"type": "string", "pattern": "^/([^/{}][^{}]*)?$"}
+          },
+          "dependentRequired": {"second": ["second_name"], "second_name": ["second"], "picture": ["picture_field"], "picture_field": ["picture"]}
+        }
       }
     },
     "pacing": {
@@ -116,12 +137,17 @@
       "then": {"properties": {"sign_in": {"properties": {"name": false, "where": false}}}}
     },
     {
-      "if": {"anyOf": [{"required": ["uses"]}, {"properties": {"format": {"const": 1}}}, {"properties": {"sign_in": {"properties": {"type": {"enum": ["none", "cookie"]}}}}}]},
+      "if": {"anyOf": [{"required": ["uses"]}, {"properties": {"format": {"const": 1}}}, {"properties": {"sign_in": {"properties": {"type": {"enum": ["none", "cookie", "password"]}}}}}]},
       "then": {"properties": {"sign_in": {"properties": {"user": false, "refused_404": {"const": false}}}}}
     },
     {
-      "if": {"properties": {"sign_in": {"properties": {"type": {"enum": ["key", "cookie"]}}}}},
+      "if": {"properties": {"sign_in": {"properties": {"type": {"enum": ["key", "cookie", "password"]}}}}},
       "then": {"properties": {"moved_from": {"maxItems": 0}}}
+    },
+    {
+      "if": {"not": {"required": ["uses"]}, "properties": {"sign_in": {"required": ["type"], "properties": {"type": {"const": "password"}}}}, "required": ["sign_in"]},
+      "then": {"properties": {"format": {"const": 2}, "sign_in": {"required": ["login"]}}},
+      "else": {"properties": {"sign_in": {"properties": {"login": false}}}}
     }
   ],
   "$defs": {

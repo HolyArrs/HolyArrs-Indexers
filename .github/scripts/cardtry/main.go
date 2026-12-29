@@ -50,6 +50,9 @@ func main() {
 	if c.Uses != "" {
 		die(fmt.Errorf("a card that uses %q has no search of its own; try the site in HolyArrs", c.Uses))
 	}
+	if c.SignIn.Type == "password" {
+		die(errors.New("cardtry does not sign in with a password; try the card in HolyArrs"))
+	}
 	// HolyArrs reads the newest list for every kind at once.
 	var kinds []string
 	if *kind == "" && *latest {

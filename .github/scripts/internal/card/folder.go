@@ -145,7 +145,8 @@ func (f *Folder) Verify() error {
 // KeepsPromises refuses another "uses" or "sign_in.type" than the card has in
 // the commit base. An Indexer someone added stays the type it was added as, and
 // its saved key or cookie is kept under the card's id, so a card that changes
-// either would stop that Indexer or read the wrong secret.
+// either would stop that Indexer or read the wrong secret. The one exception
+// is cookie to password: HolyArrs keeps a saved cookie working then.
 func (f *Folder) KeepsPromises(base string) error {
 	if err := exec.Command("git", "rev-parse", "--verify", "--quiet", "--end-of-options", base+"^{commit}").Run(); err != nil {
 		return fmt.Errorf("commit %q is not here, so the card can't be compared with it", base)
@@ -166,7 +167,7 @@ func (f *Folder) KeepsPromises(base string) error {
 	if old.Uses != f.Card.Uses {
 		return fmt.Errorf("uses was %q and is now %q; a published card keeps it, so make a new card with a new id", old.Uses, f.Card.Uses)
 	}
-	if old.SignIn.Type != f.Card.SignIn.Type {
+	if old.SignIn.Type != f.Card.SignIn.Type && !(old.SignIn.Type == "cookie" && f.Card.SignIn.Type == "password") {
 		return fmt.Errorf("sign_in.type was %q and is now %q; a published card keeps it, so make a new card with a new id (%s-cookie for the cookie version)", old.SignIn.Type, f.Card.SignIn.Type, f.Card.ID)
 	}
 	return nil

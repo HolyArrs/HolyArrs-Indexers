@@ -28,7 +28,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | Key | Required | What it is |
 |---|---|---|
 | `$schema` | | Points your editor at the rules. Keep it |
-| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type), a `sign_in` with `name` or `where`, a reader with `free`, `utc_offset` or `error_from`, or anything marked format `2` below; it needs HolyArrs 1.4.21 or newer |
+| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type), a `sign_in` with `name` or `where`, a [sign-in with a password](#sites-with-a-password), a reader with `free`, `utc_offset` or `error_from`, or anything marked format `2` below; it needs HolyArrs 1.4.21 or newer |
 | `id` | yes | Up to 40 lowercase letters, numbers and dashes. The same as the folder |
 | `name` | yes | The site's name, up to 60 characters (about 20 in Chinese or Japanese) |
 | `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese). It starts with "Experimental." when [nobody here could try the site](making-indexers.md#nobody-here-can-open-it) |
@@ -36,7 +36,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | `kinds` | yes | `movie`, `tv` and `music`. `book` is in the format, but HolyArrs doesn't search for books yet |
 | `private` | yes | `true` when the site needs an account |
 | `addresses` | yes | `https://` with no `/` at the end. HolyArrs 1.4.0 uses only the first |
-| `sign_in` | yes | `{"type": "none"}`, or `{"type": "cookie"}` for a site that needs the person's browser cookie (HolyArrs 1.4.1 and newer). `{"type": "key"}` for a site that gives a key (format `2`, HolyArrs 1.4.21 and newer). In format `2`, `name` is what the site calls it (up to 40 characters) and `where` says where to find it (up to 160). See also [two more keys for a site with a key](#sites-with-a-key) |
+| `sign_in` | yes | `{"type": "none"}`, or `{"type": "cookie"}` for a site that needs the person's browser cookie (HolyArrs 1.4.1 and newer). `{"type": "key"}` for a site that gives a key (format `2`, HolyArrs 1.4.21 and newer). In format `2`, `name` is what the site calls it (up to 40 characters) and `where` says where to find it (up to 160). `{"type": "password"}` for a site signed in to with a user name and password (format `2`, HolyArrs 1.4.21 and newer). See [sites with a key](#sites-with-a-key) and [sites with a password](#sites-with-a-password) |
 | `pacing` | yes | `gap_ms` between two calls (500 to 600000), `per_hour` at most (1 to 3600), `timeout_ms` (2000 to 60000) |
 | `search` | yes | The search [request](#requests) |
 | `latest` | | The request for the site's newest list, read without words. Without it HolyArrs only finds releases here by searching, and its **Test** button searches for "linux" |
@@ -49,7 +49,7 @@ This page is the reference. To write a card, start with [making indexers](making
 
 A card with `uses` has no `search` or `reader`: see the next part.
 
-`sign_in.type` never changes once the card is published, because HolyArrs keeps the saved key or cookie under the card's `id`. A site that starts to sign in another way gets a new card with a new `id`. The cookie version of a site is `<id>-cookie`.
+`sign_in.type` never changes once the card is published, because HolyArrs keeps the saved key or cookie under the card's `id`. A site that starts to sign in another way gets a new card with a new `id`. The cookie version of a site is `<id>-cookie`. One change is allowed: `cookie` to `password`, because HolyArrs keeps a saved cookie working then. The card then needs format `2`, so HolyArrs 1.4.20 and older no longer list it.
 
 ### Sites with a key
 
@@ -57,6 +57,33 @@ Both need format `2` and `sign_in.type` `key`:
 
 - `user`: what the site calls the user id it wants beside the key, up to 40 characters. It fills `{user}`, so the two go together. On such a card HolyArrs takes digits only for the user id, and refuses a key that holds `=`, `;` or `://`.
 - `refused_404`: `true` when the site answers a wrong key with `404 Not Found`.
+
+### Sites with a password
+
+For a private site that gives no key and no cookie that lasts. HolyArrs 1.4.21 and newer fill in the site's own sign-in form, keep the cookies the site answers with, and send them where the card says `{cookie}`, so `search` and `latest` are written like a `cookie` card's. People can still choose **Browser cookie** instead.
+
+```json
+"sign_in": {
+  "type": "password",
+  "login": {"path": "/login", "user": "username", "password": "password", "signed_in": "a.logout"}
+}
+```
+
+| Key in `login` | Required | What it is |
+|---|---|---|
+| `path` | yes | The page that holds the sign-in form |
+| `user`, `password` | yes | The names of the form's two boxes |
+| `signed_in` | yes | A selector for something only a signed-in page has, such as the sign-out link |
+| `check` | | The page to look at for `signed_in`, when the answer to the form doesn't have it |
+| `form` | | The form's selector. Without it, the form that holds the password box |
+| `submit` | | The path the form is sent to. Without it, the form's own |
+| `second`, `second_name` | | One more secret box, and what the site calls it (up to 40 characters). They go together |
+| `code` | | The box for a two-step code. The person types it |
+| `picture`, `picture_field` | | The selector of a picture check, and the box for what the person reads in it |
+| `fields` | | Values sent as they are, such as "stay signed in" |
+| `error` | | A selector for the site's own words when it says no |
+
+`path`, `submit` and `check` start with one `/`. `sign_in.name` and `sign_in.where` can name the user name and say where to find it. Never put a user name or password in a card or a sample. `cardtry` can't sign in this way.
 
 For a public site, use `gap_ms` 2000 or more and `per_hour` 100 or less, unless the site's own rules say otherwise.
 

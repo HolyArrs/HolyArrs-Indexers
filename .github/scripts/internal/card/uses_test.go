@@ -91,6 +91,10 @@ func TestKeepsPromises(t *testing.T) {
 	path := filepath.Join("indexers", "x", "card.json")
 	os.MkdirAll(filepath.Dir(path), 0o755)
 	os.WriteFile(path, []byte(usesCard("x", `"format":2,"uses":"newznab"`+withKey)), 0o644)
+	for id, typ := range map[string]string{"c": "cookie", "p": "password"} {
+		os.MkdirAll(filepath.Join("indexers", id), 0o755)
+		os.WriteFile(filepath.Join("indexers", id, "card.json"), []byte(`{"sign_in":{"type":"`+typ+`"}}`), 0o644)
+	}
 	git("init", "-q")
 	git("add", ".")
 	git("-c", "user.name=t", "-c", "user.email=t@x.test", "commit", "-qm", "x")
@@ -104,6 +108,9 @@ func TestKeepsPromises(t *testing.T) {
 		{"x", "newznab", "none", "HEAD", false},
 		{"new", "torznab", "key", "HEAD", true},
 		{"x", "newznab", "key", "no-such-commit", false},
+		{"c", "", "password", "HEAD", true},
+		{"c", "", "key", "HEAD", false},
+		{"p", "", "cookie", "HEAD", false},
 	} {
 		f := &Folder{Card: &Card{ID: c.id, Uses: c.uses, SignIn: SignIn{Type: c.signIn}}}
 		if err := f.KeepsPromises(c.base); (err == nil) != c.ok {
