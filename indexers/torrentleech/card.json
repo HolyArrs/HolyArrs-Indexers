@@ -1,6 +1,6 @@
 {
   "$schema": "../../docs/template/card.schema.json",
-  "format": 1,
+  "format": 2,
   "id": "torrentleech",
   "name": "TorrentLeech",
   "about": "Private tracker for movies, shows and music.",
@@ -50,7 +50,14 @@
       "leechers": "leechers",
       "date": "addedTimestamp",
       "imdb": "imdbID",
-      "id": "fid"
+      "id": "fid",
+      "free": {
+        "from": "download_multiplier",
+        "map": {
+          "0": "1",
+          "1": "0"
+        }
+      }
     },
     "signed_out_if": [
       "/user/account/login"
