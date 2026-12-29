@@ -22,3 +22,12 @@ func TestFreeOffsetAndSiteReason(t *testing.T) {
 		t.Fatalf("got %v", err)
 	}
 }
+
+// Only a whole &name; escape is read: "Salt&section" must stay as written.
+func TestEscapedJSONNames(t *testing.T) {
+	s := spec(t, `{"type":"json","items":"*","fields":{"title":"t","link":"u"}}`)
+	items := read(t, s, `[{"t":"Tom &amp; Jerry &quot;Hi&quot; &#39;x&#x27; Salt&section &amp","u":"/1"}]`)
+	if want := `Tom & Jerry "Hi" 'x' Salt&section &amp`; len(items) != 1 || items[0].Title != want {
+		t.Fatalf("got %+v, want %q", items, want)
+	}
+}
