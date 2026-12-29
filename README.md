@@ -71,6 +71,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | Site | What's on it | For | Access | Reader |
 |---|---|---|---|---|
 | [ACG.RIP](indexers/acgrip/card.json) | Anime, music and games from Chinese and Japanese groups. | Movies, Shows | Open | `rss` |
+| [DrunkenSlug](indexers/drunkenslug/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
 | [EZTV](indexers/eztv/card.json) | TV episodes, found by the show's IMDb id. | Shows | Open | `json` |
 | [HD-Space](indexers/hd-space/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
 | [ImmortalSeed](indexers/immortalseed/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
