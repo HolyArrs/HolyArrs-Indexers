@@ -21,6 +21,12 @@ func TestFreeOffsetAndSiteReason(t *testing.T) {
 	if _, err := r.Read([]byte(`{"error":"rate limit"}`)); !errors.As(err, &site) || site.Reason != "rate limit" {
 		t.Fatalf("got %v", err)
 	}
+	// The words count in the reason, and on a page that is not json.
+	for _, raw := range []string{`{"error":"bad credentials"}`, `<html>Bad credentials</html>`} {
+		if _, err := r.Read([]byte(raw)); !errors.Is(err, ErrSignedOut) {
+			t.Errorf("%s: got %v", raw, err)
+		}
+	}
 }
 
 // Only a whole &name; escape is read: "Salt&section" must stay as written.
