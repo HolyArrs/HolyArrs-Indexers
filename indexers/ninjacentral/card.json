@@ -17,9 +17,7 @@
     "https://ninjacentral.co.za"
   ],
   "sign_in": {
-    "type": "key",
-    "name": "API key",
-    "where": "On the site, on your account or profile page"
+    "type": "key"
   },
   "pacing": {
     "gap_ms": 5000,
