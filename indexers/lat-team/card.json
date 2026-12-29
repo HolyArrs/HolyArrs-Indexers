@@ -4,12 +4,12 @@
   "uses": "unit3d",
   "id": "lat-team",
   "name": "Lat-Team",
-  "about": "Experimental. Private tracker in Spanish for movies, shows and music.",
+  "about": "Experimental. Private tracker in Spanish for movies, shows and music. Asks for 7 days of seeding.",
   "languages": ["es"],
   "kinds": ["movie", "tv", "music"],
   "private": true,
   "addresses": ["https://lat-team.com"],
-  "sign_in": {"type": "key", "name": "API token", "where": "On Lat-Team: My Settings, tab API Key"},
+  "sign_in": {"type": "key", "name": "API token", "where": "On Lat-Team: My Settings, API Key. If the key is refused later, make a new one there."},
   "pacing": {"gap_ms": 5000, "per_hour": 60, "timeout_ms": 30000},
   "maintainers": ["CoderLuii"]
 }
