@@ -70,6 +70,7 @@ One site per pull request. Commit the folder and `README.md`; the template has a
 | `the folder is "x" but the card's id is "y"` | Give both the same name |
 | `not a card: json: unknown field` | Fix the key's spelling, or remove it |
 | `the site answered with something that is not its result list` | Open the printed address in a browser. Check `reader.type` and `reader.items` |
+| `the site says: ...` | That is the site's own reason, read with `error_from`. Do what it says, such as making a new key |
 | `0 results` | Search for something the site has, then check `reader.items` and the `title` path |
 | `the site list in README.md does not match the cards` | Run `go run -C .github/scripts ./cardcheck -list` |
 | `uses was "x" and is now "y"` | Put it back, or make a new card with a new id |
