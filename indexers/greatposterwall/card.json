@@ -57,10 +57,7 @@
       }
     },
     "signed_out_if": [
-      "bad credentials",
-      "login.php",
-      "<!doctype html",
-      "<html"
+      "login.php"
     ],
     "blocked_if": [
       "<title>Just a moment"
