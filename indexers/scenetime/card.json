@@ -12,7 +12,7 @@
   "sign_in": {
     "type": "key",
     "name": "API key",
-    "where": "On the site's RSS page, in the Torznab API part."
+    "where": "On the site's RSS page (rss.php), under Torznab API."
   },
   "pacing": { "gap_ms": 3000, "per_hour": 200, "timeout_ms": 30000 },
   "maintainers": ["CoderLuii"]
