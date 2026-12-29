@@ -4,7 +4,7 @@
   "uses": "unit3d",
   "id": "torrenteros",
   "name": "Torrenteros",
-  "about": "Experimental. Private Spanish tracker for movies, shows and music.",
+  "about": "Experimental. Private tracker in Spanish for movies, shows and music.",
   "languages": [
     "es"
   ],
@@ -20,7 +20,7 @@
   "sign_in": {
     "type": "key",
     "name": "API token",
-    "where": "On the site: My Settings, API Key. Allow search and download. Tokens expire within a year; if yours stops working, make a new one."
+    "where": "On Torrenteros: My Settings, tab API Key. If it asks what the token may do, allow search and download. It lasts a year at most, then make a new one."
   },
   "pacing": {
     "gap_ms": 5000,
