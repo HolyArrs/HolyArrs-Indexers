@@ -141,7 +141,7 @@ HolyArrs has three readers built in, and a card picks one:
 
 Every card sets the least time between two calls and the most calls an hour, so HolyArrs stays gentle with the site. All fields, slots and readers are in [how indexers work](docs/how-indexers-work.md).
 
-A site with a sign-in can have a card too, when your browser cookie is enough, as with TorrentDay, or with an API key, as with Redacted (HolyArrs 1.4.21 or newer). HolyArrs never asks for the password. For a site with a sign-in or a bot check, [ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first and say which it is.
+A site with a sign-in can have a card too, when your browser cookie is enough, as with TorrentDay, with an API key, as with Redacted (HolyArrs 1.4.21 or newer), or with your user name and password (HolyArrs 1.4.21 or newer). A password stays in your own HolyArrs and never goes to us. For a site with a sign-in or a bot check, [ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first and say which it is.
 
 <a id="reach"></a>
 <a id="journey"></a>

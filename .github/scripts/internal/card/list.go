@@ -19,7 +19,7 @@ const (
 )
 
 var kindNames = map[string]string{"movie": "Movies", "tv": "Shows", "music": "Music", "book": "Books"}
-var accessNames = map[string]string{"none": "Open", "key": "Closed", "cookie": "Closed"}
+var accessNames = map[string]string{"none": "Open", "key": "Closed", "cookie": "Closed", "password": "Closed"}
 
 // The pictures above the table: the first three sites, then the rest behind
 // a fold. They are drawn ahead of time and kept in docs/assets.

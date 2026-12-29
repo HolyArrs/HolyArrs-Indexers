@@ -29,6 +29,12 @@ func TestUsesCheck(t *testing.T) {
 		`"format":1,"uses":"newznab"` + withKey:                                       false,
 		`"format":3,"uses":"newznab"` + withKey:                                       false,
 		`"format":2,"uses":"gazelle"` + withKey:                                       false,
+		`"format":2,"uses":"avistaz","sign_in":{"type":"password","where":"Profile"}`: true,
+		`"format":2,"uses":"avistaz","sign_in":{"type":"password","name":"Email"}`:    false,
+		`"format":2,"uses":"avistaz","sign_in":{"type":"cookie"}`:                     false,
+		`"format":2,"uses":"avistaz"` + withKey:                                       false,
+		`"format":1,"uses":"avistaz","sign_in":{"type":"password"}`:                   false,
+		`"format":2,"uses":"newznab","sign_in":{"type":"password"}`:                   false,
 		`"format":2` + withKey:                                                        false,
 		`"format":2,"uses":"newznab","sign_in":{"type":"cookie"}`:                     false,
 		`"format":2,"uses":"unit3d","sign_in":{"type":"none"}`:                        false,
@@ -91,6 +97,10 @@ func TestKeepsPromises(t *testing.T) {
 	path := filepath.Join("indexers", "x", "card.json")
 	os.MkdirAll(filepath.Dir(path), 0o755)
 	os.WriteFile(path, []byte(usesCard("x", `"format":2,"uses":"newznab"`+withKey)), 0o644)
+	for id, typ := range map[string]string{"c": "cookie", "p": "password"} {
+		os.MkdirAll(filepath.Join("indexers", id), 0o755)
+		os.WriteFile(filepath.Join("indexers", id, "card.json"), []byte(`{"sign_in":{"type":"`+typ+`"}}`), 0o644)
+	}
 	git("init", "-q")
 	git("add", ".")
 	git("-c", "user.name=t", "-c", "user.email=t@x.test", "commit", "-qm", "x")
@@ -104,6 +114,9 @@ func TestKeepsPromises(t *testing.T) {
 		{"x", "newznab", "none", "HEAD", false},
 		{"new", "torznab", "key", "HEAD", true},
 		{"x", "newznab", "key", "no-such-commit", false},
+		{"c", "", "password", "HEAD", true},
+		{"c", "", "key", "HEAD", false},
+		{"p", "", "cookie", "HEAD", false},
 	} {
 		f := &Folder{Card: &Card{ID: c.id, Uses: c.uses, SignIn: SignIn{Type: c.signIn}}}
 		if err := f.KeepsPromises(c.base); (err == nil) != c.ok {

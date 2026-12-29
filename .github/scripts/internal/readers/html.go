@@ -77,6 +77,12 @@ func planHTML(items string, fields map[string]*field) (*htmlPlan, error) {
 	return p, nil
 }
 
+// CheckSelector says what is wrong with a selector, nil when it can be used.
+func CheckSelector(s string) error {
+	_, err := parseSelector(s)
+	return err
+}
+
 func parseSelector(s string) (*selector, error) {
 	s = strings.TrimSpace(strings.ReplaceAll(s, ">", " > "))
 	if s == "" {
