@@ -1,0 +1,71 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "id": "orpheus",
+  "name": "Orpheus",
+  "about": "Experimental. Private music tracker. Needs an API key.",
+  "languages": [
+    "en"
+  ],
+  "kinds": [
+    "music"
+  ],
+  "private": true,
+  "addresses": [
+    "https://orpheus.network"
+  ],
+  "sign_in": {
+    "type": "key",
+    "name": "API key",
+    "where": "On the site: your settings, Access Settings, Create a new token"
+  },
+  "pacing": {
+    "gap_ms": 3000,
+    "per_hour": 100,
+    "timeout_ms": 30000
+  },
+  "search": {
+    "path": "/ajax.php?action=browse&searchstr={text}&order_by=time&order_way=desc",
+    "headers": {
+      "Authorization": "token {key}"
+    }
+  },
+  "latest": {
+    "path": "/ajax.php?action=browse&order_by=time&order_way=desc",
+    "headers": {
+      "Authorization": "token {key}"
+    }
+  },
+  "reader": {
+    "type": "json",
+    "items": "response.results.*.torrents",
+    "error_from": "error",
+    "fields": {
+      "title": "{^artist} - {^groupName} ({^groupYear}) {remasterTitle} [{format} {encoding}] [{media}]",
+      "link": "/ajax.php?action=download&id={torrentId}",
+      "info": "/torrents.php?id={^groupId}&torrentid={torrentId}",
+      "id": "torrentId",
+      "size": "size",
+      "seeders": "seeders",
+      "leechers": "leechers",
+      "grabs": "snatches",
+      "date": "time",
+      "free": {
+        "template": "{isFreeleech} {isPersonalFreeleech} {isNeutralLeech} {isFreeload}",
+        "re": "(true)"
+      }
+    },
+    "signed_out_if": [
+      "bad credentials",
+      "login.php",
+      "<!doctype html",
+      "<html"
+    ],
+    "blocked_if": [
+      "<title>Just a moment"
+    ]
+  },
+  "maintainers": [
+    "CoderLuii"
+  ]
+}

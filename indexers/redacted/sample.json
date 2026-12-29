@@ -1,0 +1,71 @@
+{
+  "status": "success",
+  "response": {
+    "results": [
+      {
+        "groupId": 101,
+        "groupName": "Paper Lanterns &amp; Rain",
+        "artist": "The Example Band",
+        "groupYear": 2001,
+        "torrents": [
+          {
+            "torrentId": 5001,
+            "remasterTitle": "",
+            "format": "FLAC",
+            "encoding": "Lossless",
+            "media": "CD",
+            "size": 412345678,
+            "seeders": 14,
+            "leechers": 1,
+            "snatches": 52,
+            "time": "2026-03-04 18:22:10",
+            "isFreeleech": false,
+            "isNeutralLeech": false,
+            "isFreeload": false,
+            "isPersonalFreeleech": false
+          },
+          {
+            "torrentId": 5002,
+            "remasterTitle": "Deluxe Edition",
+            "format": "MP3",
+            "encoding": "320",
+            "media": "WEB",
+            "size": 98765432,
+            "seeders": 7,
+            "leechers": 0,
+            "snatches": 19,
+            "time": "2026-02-11 09:05:00",
+            "isFreeleech": true,
+            "isNeutralLeech": false,
+            "isFreeload": false,
+            "isPersonalFreeleech": false
+          }
+        ]
+      },
+      {
+        "groupId": 102,
+        "groupName": "Salt&section",
+        "artist": "Nobody Special",
+        "groupYear": 1998,
+        "torrents": [
+          {
+            "torrentId": 5003,
+            "remasterTitle": "",
+            "format": "FLAC",
+            "encoding": "24bit Lossless",
+            "media": "Vinyl",
+            "size": 876543210,
+            "seeders": 3,
+            "leechers": 2,
+            "snatches": 8,
+            "time": "2025-12-30 23:59:59",
+            "isFreeleech": false,
+            "isNeutralLeech": false,
+            "isFreeload": false,
+            "isPersonalFreeleech": true
+          }
+        ]
+      }
+    ]
+  }
+}

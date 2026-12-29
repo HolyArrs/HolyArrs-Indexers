@@ -1,0 +1,42 @@
+{
+  "count": 3,
+  "first": [
+    {
+      "title": "The.Made-Up.Voyage.2019.1080p.BluRay.x264-SAMPLE",
+      "link": "https://greatposterwall.com/torrents.php?action=download\u0026id=7001",
+      "info_url": "https://greatposterwall.com/torrents.php?id=201\u0026torrentid=7001",
+      "size": 9876543210,
+      "seeders": 25,
+      "leechers": 2,
+      "grabs": 140,
+      "published": "2026-03-04T10:22:10Z",
+      "imdb": "9999991",
+      "id": "7001",
+      "free": true
+    },
+    {
+      "title": "The.Made-Up.Voyage.2019.2160p.WEB-DL.x265-SAMPLE",
+      "link": "https://greatposterwall.com/torrents.php?action=download\u0026id=7002",
+      "info_url": "https://greatposterwall.com/torrents.php?id=201\u0026torrentid=7002",
+      "size": 21474836480,
+      "seeders": 9,
+      "leechers": 1,
+      "grabs": 33,
+      "published": "2026-02-11T01:05:00Z",
+      "imdb": "9999991",
+      "id": "7002"
+    },
+    {
+      "title": "Quiet.Harbor.2008.720p.BluRay.x264-SAMPLE",
+      "link": "https://greatposterwall.com/torrents.php?action=download\u0026id=7003",
+      "info_url": "https://greatposterwall.com/torrents.php?id=202\u0026torrentid=7003",
+      "size": 4294967296,
+      "seeders": 4,
+      "leechers": 0,
+      "grabs": 61,
+      "published": "2025-12-30T15:59:59Z",
+      "imdb": "9999992",
+      "id": "7003"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "count": 3,
+  "first": [
+    {
+      "title": "The Example Band - Paper Lanterns \u0026 Rain (2001) [FLAC Lossless] [CD]",
+      "link": "https://redacted.sh/ajax.php?action=download\u0026id=5001",
+      "info_url": "https://redacted.sh/torrents.php?id=101\u0026torrentid=5001",
+      "size": 412345678,
+      "seeders": 14,
+      "leechers": 1,
+      "grabs": 52,
+      "published": "2026-03-04T18:22:10Z",
+      "id": "5001"
+    },
+    {
+      "title": "The Example Band - Paper Lanterns \u0026 Rain (2001) Deluxe Edition [MP3 320] [WEB]",
+      "link": "https://redacted.sh/ajax.php?action=download\u0026id=5002",
+      "info_url": "https://redacted.sh/torrents.php?id=101\u0026torrentid=5002",
+      "size": 98765432,
+      "seeders": 7,
+      "leechers": 0,
+      "grabs": 19,
+      "published": "2026-02-11T09:05:00Z",
+      "id": "5002",
+      "free": true
+    },
+    {
+      "title": "Nobody Special - Salt\u0026section (1998) [FLAC 24bit Lossless] [Vinyl]",
+      "link": "https://redacted.sh/ajax.php?action=download\u0026id=5003",
+      "info_url": "https://redacted.sh/torrents.php?id=102\u0026torrentid=5003",
+      "size": 876543210,
+      "seeders": 3,
+      "leechers": 2,
+      "grabs": 8,
+      "published": "2025-12-30T23:59:59Z",
+      "id": "5003",
+      "free": true
+    }
+  ]
+}

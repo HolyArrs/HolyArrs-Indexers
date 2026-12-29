@@ -1,0 +1,73 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "id": "greatposterwall",
+  "name": "GreatPosterWall",
+  "about": "Experimental. Private movie tracker. Needs your browser cookie.",
+  "languages": [
+    "en"
+  ],
+  "kinds": [
+    "movie"
+  ],
+  "private": true,
+  "addresses": [
+    "https://greatposterwall.com"
+  ],
+  "sign_in": {
+    "type": "cookie"
+  },
+  "pacing": {
+    "gap_ms": 3000,
+    "per_hour": 100,
+    "timeout_ms": 30000
+  },
+  "search": {
+    "path": "/ajax.php?action=browse&searchstr={text}&order_by=time&order_way=desc",
+    "headers": {
+      "Cookie": "{cookie}"
+    }
+  },
+  "latest": {
+    "path": "/ajax.php?action=browse&order_by=time&order_way=desc",
+    "headers": {
+      "Cookie": "{cookie}"
+    }
+  },
+  "reader": {
+    "type": "json",
+    "items": "response.results.*.torrents",
+    "error_from": "error",
+    "fields": {
+      "title": {
+        "from": "fileName"
+      },
+      "link": "/torrents.php?action=download&id={torrentId}",
+      "info": "/torrents.php?id={^groupId}&torrentid={torrentId}",
+      "id": "torrentId",
+      "size": "size",
+      "seeders": "seeders",
+      "leechers": "leechers",
+      "grabs": "snatches",
+      "date": "time",
+      "imdb": "^imdbId",
+      "free": {
+        "template": "{freeType|1=true,2=true}"
+      }
+    },
+    "signed_out_if": [
+      "bad credentials",
+      "login.php",
+      "<!doctype html",
+      "<html"
+    ],
+    "blocked_if": [
+      "<title>Just a moment"
+    ],
+    "utc_offset": 8
+  },
+  "maintainers": [
+    "CoderLuii"
+  ],
+  "search_text": "imdb"
+}
