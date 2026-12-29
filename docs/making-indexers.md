@@ -19,6 +19,8 @@ Find how the site is searched: an API page, an RSS link, or the address your bro
 | `<rss>` or `<feed>` | `rss` |
 | A web page | `html`. Use your browser's **Inspect** on one result row |
 
+Does the site have a Torznab or Newznab API, or run UNIT3D? Then it needs no reader. Write a short card as in [sites read by type](how-indexers-work.md#sites-read-by-type), try the site in HolyArrs itself, and run the last two commands under [You have an account](#you-have-an-account). `cardtry` can't search with such a card.
+
 ## 2. Write the card
 
 Make the folder `indexers/<id>/` and copy [docs/template/card.json](template/card.json) into it. Fill in `id`, `name`, `about`, `languages`, `kinds`, `addresses` and `maintainers` (your GitHub name). Leave `private` and `sign_in` as they are, and keep `pacing` unless the site's rules ask for a longer wait. Then:
@@ -59,7 +61,7 @@ go run -C .github/scripts ./cardcheck
 
 ## 5. Open the pull request
 
-One site per pull request. Commit the folder and `README.md`; the template has a short checklist. Once we merge it, your site shows up in HolyArrs 1.4.16 or newer within a day, unless it needs a change in HolyArrs first. Later fixes to how it is searched or read reach people within a day too.
+One site per pull request. Commit the folder and `README.md`; the template has a short checklist. Once we merge it, your site shows up in HolyArrs 1.4.16 or newer (1.4.21 for a format `2` card) within a day, unless it needs a change in HolyArrs first. Later fixes to how it is searched or read reach people within a day too.
 
 ## When something is wrong
 
@@ -70,6 +72,7 @@ One site per pull request. Commit the folder and `README.md`; the template has a
 | `the site answered with something that is not its result list` | Open the printed address in a browser. Check `reader.type` and `reader.items` |
 | `0 results` | Search for something the site has, then check `reader.items` and the `title` path |
 | `the site list in README.md does not match the cards` | Run `go run -C .github/scripts ./cardcheck -list` |
+| `uses was "x" and is now "y"` | Put it back, or make a new card with a new id |
 | `result 1 differs` | If the new result is right, run `go run -C .github/scripts ./cardcheck -write indexers/<id>` |
 
 ## When the site changes
@@ -80,7 +83,7 @@ Run `cardtry` again, fix the fields and save a fresh answer with `-save`. The pu
 
 [Ask for the site](https://github.com/HolyArrs/HolyArrs-Indexers/issues/new?template=request-a-site.yml) first, so we can agree on the site before you write its card. If its rules forbid programs like HolyArrs, it gets no card. If you can't find a rule, say so in the pull request.
 
-HolyArrs signs in with your browser cookie only, never a password (`sign_in` type `cookie`, HolyArrs 1.4.1 and newer). There is no field for a card's API key yet. If your browser passed a bot check, HolyArrs also needs that browser's user agent, in **Browser user agent**.
+HolyArrs signs in with your browser cookie (`sign_in` type `cookie`, HolyArrs 1.4.1 and newer) or a key the site gives you (type `key` in a format `2` card, HolyArrs 1.4.21 and newer), never a password. If your browser passed a bot check, HolyArrs also needs that browser's user agent, in **Browser user agent**.
 
 ### You have an account
 
