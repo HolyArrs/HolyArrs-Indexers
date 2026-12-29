@@ -1,0 +1,15 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "uses": "newznab",
+  "id": "nzb-life",
+  "name": "Nzb.life",
+  "about": "Experimental. Formerly NZB.su. Usenet indexer for movies, shows and music.",
+  "languages": ["en"],
+  "kinds": ["movie", "tv", "music"],
+  "private": true,
+  "addresses": ["https://api.nzb.life"],
+  "sign_in": { "type": "key", "name": "API key", "where": "Sign in on the site and copy the API key from your account or profile page" },
+  "pacing": { "gap_ms": 5000, "per_hour": 60, "timeout_ms": 30000 },
+  "maintainers": ["CoderLuii"]
+}
