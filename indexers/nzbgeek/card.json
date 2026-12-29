@@ -12,7 +12,7 @@
   "sign_in": {
     "type": "key",
     "name": "API key",
-    "where": "On NZBgeek: your account page. Never your password."
+    "where": "On the site: your account or profile page"
   },
   "pacing": { "gap_ms": 5000, "per_hour": 60, "timeout_ms": 30000 },
   "maintainers": ["CoderLuii"]
