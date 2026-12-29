@@ -28,7 +28,7 @@ This page is the reference. To write a card, start with [making indexers](making
 | Key | Required | What it is |
 |---|---|---|
 | `$schema` | | Points your editor at the rules. Keep it |
-| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type) or a `sign_in` with `name` or `where`; it needs HolyArrs 1.4.21 or newer |
+| `format` | yes | The card format, `1`. Use `2` for a [site read by type](#sites-read-by-type) a `sign_in` with `name` or `where`, or a reader with `free`, `utc_offset` or `error_from`; it needs HolyArrs 1.4.21 or newer |
 | `id` | yes | Up to 40 lowercase letters, numbers and dashes. The same as the folder |
 | `name` | yes | The site's name, up to 60 characters (about 20 in Chinese or Japanese) |
 | `about` | yes | One short line about what the site has, up to 160 characters (about 50 in Chinese or Japanese). It starts with "Experimental." when [nobody here could try the site](making-indexers.md#nobody-here-can-open-it) |
@@ -146,6 +146,7 @@ The html reader knows tag, `#id`, `.class`, `[attr]`, `[attr=v]`, `[attr*=v]`, `
 | `imdb` | | `tt0111161` or `111161` |
 | `id` | | what tells this release from the others; else the info page, hash or link |
 | `language` | | the release's language as the site writes it |
+| `free` | | `1`, `true` or `yes`: the download does not count against your ratio. Format `2` |
 
 A field is a short string or an object:
 
@@ -166,6 +167,8 @@ A field is a short string or an object:
 ## Reader settings
 
 - `date_order`: `"mdy"` when the site writes `12/31/2025`. Day first when left out; a part above 12 settles it either way.
+- `utc_offset`: how many hours the site's written times are ahead of UTC (-12 to 14), for times that name no zone. Format `2`.
+- `error_from`: `json` only, the path to the site's own reason for refusing, such as `error`. HolyArrs shows that reason, and reads `signed_out_if` and `blocked_if` in it alone. Format `2`.
 - `trackers`: HolyArrs builds a magnet from the hash with these and uses it before the link.
 - `magnet_name`: take the title from the magnet's name.
 - `skip_categories`: drop results of these categories.
