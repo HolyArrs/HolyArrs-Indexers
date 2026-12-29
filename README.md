@@ -77,6 +77,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [Internet Archive](indexers/internetarchive/card.json) | Public domain and freely shared films, shows and music from archive.org. | Movies, Shows, Music | Open | `json` |
 | [Knaben](indexers/knaben/card.json) | Searches many public torrent sites at once and answers with one list. | Movies, Shows, Music | Open | `json` |
 | [Mikan](indexers/mikan/card.json) | Anime releases from Chinese subtitle groups, by season. | Movies, Shows | Open | `rss` |
+| [NinjaCentral](indexers/ninjacentral/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
 | [Nyaa](indexers/nyaa/card.json) | The largest public tracker for anime, in many languages. | Movies, Shows | Open | `rss` |
 | [Nzb.life](indexers/nzb-life/card.json) | Experimental. Formerly NZB.su. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
 | [NZBFinder](indexers/nzbfinder/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
@@ -84,6 +85,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [SpeedApp](indexers/speedapp/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `torznab` |
 | [SubsPlease](indexers/subsplease/card.json) | New anime episodes with English subtitles, usually within hours of airing. | Shows | Open | `json` |
 | [TorrentDay](indexers/torrentday/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
+| [Torrenteros](indexers/torrenteros/card.json) | Experimental. Private tracker in Spanish for movies, shows and music. | Movies, Shows, Music | Closed | `unit3d` |
 | [TorrentLeech](indexers/torrentleech/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
 | [TorrentsCSV](indexers/torrentscsv/card.json) | An open database of torrents that anyone can search or download. | Movies, Shows, Music | Open | `json` |
 | [YTS](indexers/yts/card.json) | Small, good-quality movie encodes, searchable by name or IMDb id. | Movies | Open | `json` |
