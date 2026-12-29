@@ -19,7 +19,6 @@
   ],
   "sign_in": {
     "type": "key",
-    "name": "API token",
     "where": "On Torrenteros: My Settings, tab API Key. If it asks what the token may do, allow search and download. It lasts a year at most, then make a new one."
   },
   "pacing": {
