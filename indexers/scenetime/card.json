@@ -11,7 +11,6 @@
   "addresses": ["https://www.scenetime.com/rss.php"],
   "sign_in": {
     "type": "key",
-    "name": "API key",
     "where": "On the site's RSS page (rss.php), under Torznab API."
   },
   "pacing": { "gap_ms": 3000, "per_hour": 200, "timeout_ms": 30000 },
