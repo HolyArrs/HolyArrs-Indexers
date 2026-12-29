@@ -18,9 +18,7 @@
     "https://api.nzbplanet.net"
   ],
   "sign_in": {
-    "type": "key",
-    "name": "API key",
-    "where": "On the site: your account or profile page"
+    "type": "key"
   },
   "pacing": {
     "gap_ms": 5000,
