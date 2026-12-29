@@ -1,0 +1,39 @@
+{
+  "count": 3,
+  "first": [
+    {
+      "title": "The Example Band - Glass Harbour (2001) [Single] [FLAC Lossless] [CD] [Log] [Cue]",
+      "link": "https://orpheus.network/ajax.php?action=download\u0026id=8001",
+      "info_url": "https://orpheus.network/torrents.php?id=301\u0026torrentid=8001",
+      "size": 91234567,
+      "seeders": 3,
+      "leechers": 0,
+      "grabs": 12,
+      "published": "2026-03-04T18:22:10Z",
+      "id": "8001",
+      "free": true
+    },
+    {
+      "title": "Various Artists - Songs for Nobody '98 (1998) [Compilation] Bonus Edition [MP3 V0 (VBR)] [WEB]",
+      "link": "https://orpheus.network/ajax.php?action=download\u0026id=8002",
+      "info_url": "https://orpheus.network/torrents.php?id=302\u0026torrentid=8002",
+      "size": 187654321,
+      "seeders": 9,
+      "leechers": 1,
+      "grabs": 40,
+      "published": "2026-02-11T09:05:00Z",
+      "id": "8002"
+    },
+    {
+      "title": "The Example Band - Glass Harbour (2001) [] [FLAC 24bit Lossless] [Vinyl]",
+      "link": "https://orpheus.network/ajax.php?action=download\u0026id=8003",
+      "info_url": "https://orpheus.network/torrents.php?id=303\u0026torrentid=8003",
+      "size": 1876543210,
+      "seeders": 2,
+      "leechers": 0,
+      "grabs": 5,
+      "published": "2025-12-30T23:59:59Z",
+      "id": "8003"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "status": "success",
+  "response": {
+    "currentPage": 1,
+    "pages": 1,
+    "results": [
+      {
+        "groupId": 301,
+        "groupName": "Glass Harbour",
+        "artist": "The Example Band",
+        "groupYear": 2001,
+        "releaseType": "Single",
+        "torrents": [
+          {
+            "torrentId": 8001,
+            "remasterYear": 0,
+            "remasterTitle": "",
+            "media": "CD",
+            "format": "FLAC",
+            "encoding": "Lossless",
+            "hasLog": true,
+            "logScore": 100,
+            "hasCue": true,
+            "time": "2026-03-04 18:22:10",
+            "size": 91234567,
+            "snatches": 12,
+            "seeders": 3,
+            "leechers": 0,
+            "isFreeleech": false,
+            "isNeutralLeech": true,
+            "isPersonalFreeleech": false
+          }
+        ]
+      },
+      {
+        "groupId": "302",
+        "groupName": "Songs for Nobody &#39;98",
+        "artist": "Various Artists",
+        "groupYear": 1998,
+        "releaseType": "Compilation",
+        "torrents": [
+          {
+            "torrentId": 8002,
+            "remasterYear": 0,
+            "remasterTitle": "Bonus Edition",
+            "media": "WEB",
+            "format": "MP3",
+            "encoding": "V0 (VBR)",
+            "hasLog": false,
+            "logScore": 0,
+            "hasCue": false,
+            "time": "2026-02-11 09:05:00",
+            "size": 187654321,
+            "snatches": 40,
+            "seeders": 9,
+            "leechers": 1,
+            "isFreeleech": false,
+            "isNeutralLeech": false,
+            "isPersonalFreeleech": false
+          }
+        ]
+      },
+      {
+        "groupId": 303,
+        "groupName": "Glass Harbour",
+        "artist": "The Example Band",
+        "groupYear": 2001,
+        "releaseType": "",
+        "torrents": [
+          {
+            "torrentId": 8003,
+            "remasterYear": 0,
+            "remasterTitle": "",
+            "media": "Vinyl",
+            "format": "FLAC",
+            "encoding": "24bit Lossless",
+            "hasLog": false,
+            "logScore": 0,
+            "hasCue": false,
+            "time": "2025-12-30 23:59:59",
+            "size": 1876543210,
+            "snatches": 5,
+            "seeders": 2,
+            "leechers": 0,
+            "isFreeleech": false,
+            "isNeutralLeech": false,
+            "isPersonalFreeleech": false
+          }
+        ]
+      },
+      {
+        "groupId": 304,
+        "groupName": "A made-up program",
+        "torrentId": 8004,
+        "category": "Applications",
+        "size": 1000,
+        "snatches": 1,
+        "seeders": 1,
+        "leechers": 0
+      }
+    ]
+  },
+  "info": {
+    "source": "Orpheus",
+    "version": 2
+  }
+}

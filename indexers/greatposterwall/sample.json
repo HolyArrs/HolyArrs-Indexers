@@ -1,0 +1,60 @@
+{
+  "status": "success",
+  "response": {
+    "results": [
+      {
+        "groupId": 201,
+        "groupName": "The Made-Up Voyage",
+        "imdbId": "tt9999991",
+        "torrents": [
+          {
+            "torrentId": 7001,
+            "fileName": "The.Made-Up.Voyage.2019.1080p.BluRay.x264-SAMPLE",
+            "size": 9876543210,
+            "seeders": 25,
+            "leechers": 2,
+            "snatches": 140,
+            "time": "2026-03-04 18:22:10",
+            "freeType": "1",
+            "isFreeleech": true,
+            "isNeutralLeech": false,
+            "isPersonalFreeleech": false
+          },
+          {
+            "torrentId": 7002,
+            "fileName": "The.Made-Up.Voyage.2019.2160p.WEB-DL.x265-SAMPLE",
+            "size": 21474836480,
+            "seeders": 9,
+            "leechers": 1,
+            "snatches": 33,
+            "time": "2026-02-11 09:05:00",
+            "freeType": "12",
+            "isFreeleech": false,
+            "isNeutralLeech": false,
+            "isPersonalFreeleech": false
+          }
+        ]
+      },
+      {
+        "groupId": 202,
+        "groupName": "Quiet Harbor",
+        "imdbId": "tt9999992",
+        "torrents": [
+          {
+            "torrentId": 7003,
+            "fileName": "Quiet.Harbor.2008.720p.BluRay.x264-SAMPLE",
+            "size": 4294967296,
+            "seeders": 4,
+            "leechers": 0,
+            "snatches": 61,
+            "time": "2025-12-30 23:59:59",
+            "freeType": "0",
+            "isFreeleech": true,
+            "isNeutralLeech": false,
+            "isPersonalFreeleech": false
+          }
+        ]
+      }
+    ]
+  }
+}
