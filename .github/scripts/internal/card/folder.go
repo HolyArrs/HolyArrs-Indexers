@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"time"
 
 	"github.com/HolyArrs/HolyArrs-Indexers/scripts/internal/readers"
 )
@@ -23,33 +24,6 @@ var SampleExt = map[string]string{"json": ".json", "rss": ".xml", "html": ".html
 type Expected struct {
 	Count int            `json:"count"`
 	First []readers.Item `json:"first"`
-}
-
-// builtinList names the sites written into HolyArrs, for the indexers page.
-// unit3d is written in too, but is a kind of site, so the page doesn't list it.
-const builtinList = ".github/worker/builtin.json"
-
-// checkOwnID refuses the id of a site written into HolyArrs: up to 1.4.15
-// such a card takes that site over, later versions ignore it.
-func checkOwnID(dir, id string) error {
-	b, err := os.ReadFile(filepath.Join(dir, "..", "..", builtinList))
-	if err != nil {
-		return err
-	}
-	var sites []struct {
-		ID string `json:"id"`
-	}
-	if err := json.Unmarshal(b, &sites); err != nil {
-		return fmt.Errorf("%s: %w", builtinList, err)
-	}
-	ids := []string{"unit3d"}
-	for _, s := range sites {
-		ids = append(ids, s.ID)
-	}
-	if has(ids, id) {
-		return fmt.Errorf("id %q belongs to a site written into HolyArrs, so a card can't use it", id)
-	}
-	return nil
 }
 
 // Folder is a loaded site folder.
@@ -79,8 +53,8 @@ func OpenFolder(dir string) (*Folder, error) {
 	if c.ID != filepath.Base(dir) {
 		return nil, fmt.Errorf("the folder is %q but the card's id is %q; they must match", filepath.Base(dir), c.ID)
 	}
-	if err := checkOwnID(dir, c.ID); err != nil {
-		return nil, err
+	if c.ID == "unit3d" {
+		return nil, errors.New(`id "unit3d" is a type HolyArrs reads itself, so a card can't use it`)
 	}
 	f := &Folder{Dir: dir, Card: c, Sample: filepath.Join(dir, "sample"+SampleExt[c.Reader.Type])}
 	ents, err := os.ReadDir(dir)
@@ -103,6 +77,9 @@ func OpenFolder(dir string) (*Folder, error) {
 	return f, nil
 }
 
+// savedAt is the time "3 days ago" in a saved answer counts from.
+var savedAt = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+
 // ReadSample runs the card's reader on its saved answer.
 func (f *Folder) ReadSample() ([]readers.Item, error) {
 	raw, err := os.ReadFile(f.Sample)
@@ -113,6 +90,8 @@ func (f *Folder) ReadSample() ([]readers.Item, error) {
 	if err != nil {
 		return nil, err
 	}
+	readers.Now = func() time.Time { return savedAt }
+	defer func() { readers.Now = time.Now }()
 	return r.Read(raw)
 }
 
@@ -163,25 +142,32 @@ func (f *Folder) Verify() error {
 	return nil
 }
 
-// KeepsUses refuses another "uses" than the card has in the commit base. An
-// Indexer someone added stays the type it was added as, so a card that
-// changes it would stop that Indexer or no longer fit it.
-func (f *Folder) KeepsUses(base string) error {
+// KeepsPromises refuses another "uses" or "sign_in.type" than the card has in
+// the commit base. An Indexer someone added stays the type it was added as, and
+// its saved key or cookie is kept under the card's id, so a card that changes
+// either would stop that Indexer or read the wrong secret.
+func (f *Folder) KeepsPromises(base string) error {
 	if err := exec.Command("git", "rev-parse", "--verify", "--quiet", "--end-of-options", base+"^{commit}").Run(); err != nil {
-		return fmt.Errorf("commit %q is not here, so \"uses\" can't be compared", base)
+		return fmt.Errorf("commit %q is not here, so the card can't be compared with it", base)
 	}
 	b, err := exec.Command("git", "show", base+":indexers/"+f.Card.ID+"/card.json").Output()
 	if err != nil {
 		return nil // a new site
 	}
 	var old struct {
-		Uses string `json:"uses"`
+		Uses   string `json:"uses"`
+		SignIn struct {
+			Type string `json:"type"`
+		} `json:"sign_in"`
 	}
 	if err := json.Unmarshal(b, &old); err != nil {
 		return fmt.Errorf("the card in %s: %w", base, err)
 	}
 	if old.Uses != f.Card.Uses {
 		return fmt.Errorf("uses was %q and is now %q; a published card keeps it, so make a new card with a new id", old.Uses, f.Card.Uses)
+	}
+	if old.SignIn.Type != f.Card.SignIn.Type {
+		return fmt.Errorf("sign_in.type was %q and is now %q; a published card keeps it, so make a new card with a new id (%s-cookie for the cookie version)", old.SignIn.Type, f.Card.SignIn.Type, f.Card.ID)
 	}
 	return nil
 }

@@ -73,7 +73,7 @@ One site per pull request. Commit the folder and `README.md`; the template has a
 | `the site says: ...` | That is the site's own reason, read with `error_from`. Do what it says, such as making a new key |
 | `0 results` | Search for something the site has, then check `reader.items` and the `title` path |
 | `the site list in README.md does not match the cards` | Run `go run -C .github/scripts ./cardcheck -list` |
-| `uses was "x" and is now "y"` | Put it back, or make a new card with a new id |
+| `uses was "x" and is now "y"`, or the same for `sign_in.type` | Put it back, or make a new card with a new id |
 | `result 1 differs` | If the new result is right, run `go run -C .github/scripts ./cardcheck -write indexers/<id>` |
 
 ## When the site changes

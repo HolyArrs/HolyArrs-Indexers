@@ -27,7 +27,6 @@ func TestSiteReasonHidesTheKey(t *testing.T) {
 	dir := t.TempDir()
 	os.MkdirAll(filepath.Join(dir, "indexers", "x"), 0o755)
 	os.MkdirAll(filepath.Join(dir, ".github", "worker"), 0o755)
-	os.WriteFile(filepath.Join(dir, ".github", "worker", "builtin.json"), []byte(`[]`), 0o644)
 	cmd := exec.Command(os.Args[0], "-test.run=^TestSiteReasonHidesTheKey$")
 	cmd.Env = append(os.Environ(), "CARDTRY_TEST_DIR="+dir, "HOLYARRS_CARD_SECRET="+key)
 	out, _ := cmd.CombinedOutput()

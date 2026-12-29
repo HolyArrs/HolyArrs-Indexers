@@ -62,7 +62,7 @@ Look at the site's real answer before you write anything. If you can't open the 
 
 - `json`: `items` is the path to the list. `*` goes into every entry of a list or object (`data.movies.*.torrents`). In fields, `a.b` goes down and `^name` reads from the entry one list up.
 - `rss`: no `items`. Fields name a child without its prefix (`seeders` for `<nyaa:seeders>`), `enclosure@url` for an attribute, `attr:NAME` for `<torznab:attr name="NAME" value="..."/>`.
-- `html`: `items` is the CSS selector of one result row. Fields are selectors inside the row; `&` is the row. Add `"attr": "href"` for an attribute. Supported: tag, `#id`, `.class`, `[a]`, `[a=v]`, `[a*=v]`, `[a^=v]`, `[a$=v]`, `:first-child`, `:last-child`, `:nth-child(n)`, space and `>`. Nothing else.
+- `html`: `items` is the CSS selector of one result row. Fields are selectors inside the row; `&` is the row. Add `"attr": "href"` for an attribute. Supported: tag, `#id`, `.class`, `[a]`, `[a=v]`, `[a*=v]`, `[a^=v]`, `[a$=v]`, `:first-child`, `:last-child`, `:nth-child(n)`, space and `>`. Nothing else, except `:nth-last-child(n)` on a format `2` card.
 
 ### Field forms
 
@@ -72,7 +72,7 @@ Look at the site's real answer before you write anything. If you can't open the 
 
 The field names are `title`, `link`, `hash`, `info`, `size`, `seeders`, `leechers`, `grabs`, `date`, `category`, `imdb`, `id` and `language`.
 
-Values are read for you: sizes like `1.4 GiB`, counts like `1,204`, unix or written dates, hashes in hex or base32, and relative links. Do not add patterns for these.
+Values are read for you: sizes like `1.4 GiB`, counts like `1,204`, unix or written dates, hashes in hex or base32, and relative links. Do not add patterns for these. Ages like `3 days ago`, sizes like `2 Go` and counts like `1 204` or `1.204` need `"format": 2`.
 
 ### Reader settings
 
@@ -82,6 +82,7 @@ All optional, beside `type` and `fields`:
 - `trackers`: a list of tracker addresses. HolyArrs builds a magnet from the hash with them and uses it before the link.
 - `magnet_name`: `true` to take the title from the magnet's name.
 - `skip_categories`: drop results of these categories.
+- `need_size`: `true` to drop rows with no size. Needs `"format": 2`.
 - `blocked_if`: words on the page that mean a bot check or a block.
 
 ## When you're done

@@ -7,7 +7,8 @@
 //
 // For a site with sign_in "key" or "cookie", put the value in the
 // HOLYARRS_CARD_SECRET environment variable. It is never saved or printed,
-// and -save refuses to keep an answer from a signed-in search.
+// and -save refuses to keep an answer from a signed-in search. A site that also
+// asks for a user id takes it from HOLYARRS_CARD_USER.
 package main
 
 import (
@@ -60,6 +61,10 @@ func main() {
 	if c.SignIn.Type != "none" && secret == "" {
 		die(fmt.Errorf("this site needs a %s: set HOLYARRS_CARD_SECRET", c.SignIn.Type))
 	}
+	user := os.Getenv("HOLYARRS_CARD_USER")
+	if c.SignIn.User != "" && user == "" {
+		die(fmt.Errorf("this site needs a %s too: set HOLYARRS_CARD_USER", c.SignIn.User))
+	}
 	if *save && secret != "" {
 		die(fmt.Errorf("-save keeps the site's answer in the repo; for a signed-in site, save a page by hand and remove anything personal first"))
 	}
@@ -70,7 +75,7 @@ func main() {
 		}
 		req = c.Latest
 	}
-	b, err := c.Build(req, c.Addresses[0], card.Query{Text: *q, IMDb: *imdb, Kind: *kind, Kinds: kinds, Key: secret, Cookie: secret})
+	b, err := c.Build(req, c.Addresses[0], card.Query{Text: *q, IMDb: *imdb, Kind: *kind, Kinds: kinds, Key: secret, User: user, Cookie: secret})
 	if err != nil {
 		die(err)
 	}

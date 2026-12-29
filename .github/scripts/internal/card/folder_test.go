@@ -7,8 +7,8 @@ import (
 	"testing"
 )
 
-// A card must not take the id of a site written into HolyArrs.
-func TestOpenFolderRefusesAppSiteIDs(t *testing.T) {
+// A card must not take the id of a type HolyArrs reads itself.
+func TestOpenFolderRefusesTypeID(t *testing.T) {
 	t.Chdir(t.TempDir())
 	write := func(path, text string) {
 		t.Helper()
@@ -19,7 +19,6 @@ func TestOpenFolderRefusesAppSiteIDs(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	write(builtinList, `[{"id": "1337x"}]`)
 	c, err := Parse([]byte(good))
 	if err != nil {
 		t.Fatal(err)
@@ -30,21 +29,12 @@ func TestOpenFolderRefusesAppSiteIDs(t *testing.T) {
 		_, err := OpenFolder(dir)
 		return err
 	}
-	for _, id := range []string{"1337x", "unit3d"} {
-		if err := open(id); err == nil || !strings.Contains(err.Error(), "written into HolyArrs") {
-			t.Errorf("%s must be refused: %v", id, err)
-		}
+	if err := open("unit3d"); err == nil || !strings.Contains(err.Error(), "a type HolyArrs reads itself") {
+		t.Errorf("unit3d must be refused: %v", err)
 	}
-	for _, id := range []string{c.ID, "1337x-mirror"} {
+	for _, id := range []string{c.ID, "1337x"} {
 		if err := open(id); err != nil {
 			t.Errorf("%s must be allowed: %v", id, err)
 		}
-	}
-	// Without the list the guard cannot work, so the check fails.
-	if err := os.Remove(builtinList); err != nil {
-		t.Fatal(err)
-	}
-	if err := open(c.ID); err == nil {
-		t.Error("a missing list must fail the check")
 	}
 }

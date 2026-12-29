@@ -23,7 +23,9 @@
       "properties": {
         "type": {"enum": ["none", "key", "cookie"], "description": "What a person gives HolyArrs. The value goes into HolyArrs' secret store and fills {key} or {cookie}."},
         "name": {"type": "string", "maxLength": 40, "description": "Format 2: what the site calls its key or cookie."},
-        "where": {"type": "string", "maxLength": 160, "description": "Format 2: where a person finds it on the site."}
+        "where": {"type": "string", "maxLength": 160, "description": "Format 2: where a person finds it on the site."},
+        "user": {"type": "string", "minLength": 1, "maxLength": 40, "description": "Format 2, type key only: what the site calls the user id it wants beside the key. It fills {user}."},
+        "refused_404": {"type": "boolean", "description": "Format 2, type key only: the site answers a wrong key with 404."}
       }
     },
     "pacing": {
@@ -36,7 +38,9 @@
     },
     "search": {"$ref": "#/$defs/request"},
     "latest": {"$ref": "#/$defs/request", "description": "Optional: the site's newest list, read without words."},
-    "search_text": {"enum": ["title", "episode_number", "imdb"], "description": "What {text} holds. Left out: the title with the episode or year."},
+    "search_text": {"enum": ["title", "episode_number", "episode_plain", "imdb", "imdb_then_title"], "description": "What {text} holds. Left out: the title with the episode or year. episode_plain and imdb_then_title need format 2."},
+    "category_join": {"type": "string", "minLength": 1, "description": "Format 2: what goes between the ids of {categories}. A comma when left out."},
+    "moved_from": {"type": "array", "items": {"type": "string", "pattern": "^https://[^?#]*[^/]$"}, "description": "Format 2: old addresses of the site. Only with sign_in type none."},
     "categories": {
       "type": "object", "additionalProperties": false,
       "properties": {"movie": {"$ref": "#/$defs/ids"}, "tv": {"$ref": "#/$defs/ids"}, "music": {"$ref": "#/$defs/ids"}, "book": {"$ref": "#/$defs/ids"}},
@@ -62,6 +66,9 @@
         "date_order": {"enum": ["dmy", "mdy"], "description": "How the site writes slashed dates. Day first when left out."},
         "utc_offset": {"type": "integer", "minimum": -12, "maximum": 14, "description": "Format 2: hours the site's written times are ahead of UTC, for times that name no zone."},
         "error_from": {"type": "string", "description": "Format 2, json only: path to the site's own reason for refusing, such as error."},
+        "charset": {"const": "windows-1251", "description": "Format 2, html only: the page's alphabet when it is not UTF-8."},
+        "page_link": {"type": "boolean", "description": "Format 2: link is the release's page, and the magnet is looked up there."},
+        "need_size": {"type": "boolean", "description": "Format 2: leave out rows with no size."},
         "trackers": {"type": "array", "items": {"type": "string"}, "description": "With these, a magnet is built from the hash and used before the link."},
         "magnet_name": {"type": "boolean", "description": "Take the title from the magnet's name when it has one."},
         "skip_categories": {"type": "array", "items": {"type": "string"}},
@@ -74,7 +81,7 @@
   "allOf": [
     {
       "if": {"properties": {"format": {"const": 1}}},
-      "then": {"properties": {"reader": {"properties": {"utc_offset": {"const": 0}, "error_from": {"const": ""}, "fields": {"properties": {"free": false}}}}}}
+      "then": {"properties": {"reader": {"properties": {"utc_offset": {"const": 0}, "error_from": {"const": ""}, "charset": false, "page_link": {"const": false}, "need_size": {"const": false}, "fields": {"properties": {"free": false}}}}, "category_join": false, "moved_from": {"maxItems": 0}, "search_text": {"enum": ["title", "episode_number", "imdb"]}}}
     },
     {
       "if": {"required": ["reader"], "properties": {"reader": {"required": ["type"], "properties": {"type": {"enum": ["rss", "html"]}}}}},
@@ -85,7 +92,7 @@
       "then": {
         "properties": {
           "format": {"const": 2}, "kinds": {"items": {"enum": ["movie", "tv", "music"]}}, "sign_in": {"properties": {"type": {"enum": ["none", "key"]}}},
-          "search": false, "latest": false, "search_text": false, "categories": false, "reader": false
+          "search": false, "latest": false, "search_text": false, "categories": false, "category_join": false, "reader": false
         }
       },
       "else": {"required": ["search", "reader"], "properties": {"feed": false}}
@@ -107,6 +114,14 @@
     {
       "if": {"anyOf": [{"properties": {"format": {"const": 1}}}, {"properties": {"sign_in": {"properties": {"type": {"const": "none"}}}}}]},
       "then": {"properties": {"sign_in": {"properties": {"name": false, "where": false}}}}
+    },
+    {
+      "if": {"anyOf": [{"required": ["uses"]}, {"properties": {"format": {"const": 1}}}, {"properties": {"sign_in": {"properties": {"type": {"enum": ["none", "cookie"]}}}}}]},
+      "then": {"properties": {"sign_in": {"properties": {"user": false, "refused_404": {"const": false}}}}}
+    },
+    {
+      "if": {"properties": {"sign_in": {"properties": {"type": {"enum": ["key", "cookie"]}}}}},
+      "then": {"properties": {"moved_from": {"maxItems": 0}}}
     }
   ],
   "$defs": {
@@ -115,7 +130,7 @@
       "type": "object", "additionalProperties": false, "required": ["path"],
       "properties": {
         "method": {"enum": ["GET", "POST"]},
-        "path": {"type": "string", "pattern": "^/", "description": "Added to the address. Slots: {text} {imdb} {imdb_number} {tmdb} {tvdb} {season} {episode} {category} {categories} {key} {cookie} {page} {limit}. A query pair whose slot is empty is left out."},
+        "path": {"type": "string", "pattern": "^/", "description": "Added to the address. Slots: {text} {imdb} {imdb_number} {tmdb} {tvdb} {season} {episode} {category} {categories} {key} {user} {cookie} {page} {limit}. A query pair whose slot is empty is left out."},
         "body": {"type": "object", "description": "POST only. A string that is only a slot takes the value's type; an empty slot removes its key."},
         "headers": {"type": "object", "additionalProperties": {"type": "string"}}
       }
@@ -132,7 +147,8 @@
             "attr": {"type": "string", "description": "html: read this attribute instead of the text."},
             "template": {"type": "string"},
             "re": {"type": "string", "description": "A pattern with one ( ) group: the part to keep."},
-            "map": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Swap whole values, such as {\"yes\": \"1\"}."}
+            "map": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Swap whole values, such as {\"yes\": \"1\"}."},
+            "prefix": {"type": "string", "description": "Format 2: goes before a value that was found, after re and map."}
           }
         }
       ]

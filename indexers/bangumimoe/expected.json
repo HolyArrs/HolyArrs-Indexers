@@ -1,0 +1,27 @@
+{
+  "count": 2,
+  "first": [
+    {
+      "title": "[Group] Sample Show - 05 [1080p][MKV]",
+      "link": "magnet:?xt=urn:btih:0001a2b3c4d5e6f0000000000000000001111111\u0026dn=Sample",
+      "info_hash": "0001a2b3c4d5e6f0000000000000000001111111",
+      "info_url": "https://bangumi.moe/torrent/0000000000000000000000a1",
+      "size": 472383488,
+      "seeders": 7,
+      "leechers": 2,
+      "published": "2026-06-01T00:00:00Z",
+      "id": "0001a2b3c4d5e6f0000000000000000001111111"
+    },
+    {
+      "title": "[示例组] 示例动画 - 06 [1080p]",
+      "link": "magnet:?xt=urn:btih:0001a2b3c4d5e6f0000000000000000002222222",
+      "info_hash": "0001a2b3c4d5e6f0000000000000000002222222",
+      "info_url": "https://bangumi.moe/torrent/0000000000000000000000a2",
+      "size": 1610612736,
+      "seeders": 12,
+      "leechers": 0,
+      "published": "2026-06-08T00:00:00Z",
+      "id": "0001a2b3c4d5e6f0000000000000000002222222"
+    }
+  ]
+}

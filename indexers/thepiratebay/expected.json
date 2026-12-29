@@ -1,0 +1,30 @@
+{
+  "count": 2,
+  "first": [
+    {
+      "title": "Sample.Film.2024.1080p.WEB.h264-GROUP",
+      "link": "magnet:?xt=urn:btih:0001a2b3c4d5e6f0000000000000000001111111\u0026dn=Sample.Film.2024.1080p.WEB.h264-GROUP",
+      "info_hash": "0001a2b3c4d5e6f0000000000000000001111111",
+      "info_url": "https://thepiratebay.org/description.php?id=101",
+      "category": "207",
+      "size": 2147483648,
+      "seeders": 42,
+      "leechers": 5,
+      "published": "2023-11-14T22:13:20Z",
+      "imdb": "1",
+      "id": "0001A2B3C4D5E6F0000000000000000001111111"
+    },
+    {
+      "title": "Sample.Show.S01E02.1080p.WEB.h264-GROUP",
+      "link": "magnet:?xt=urn:btih:0001a2b3c4d5e6f0000000000000000002222222\u0026dn=Sample.Show.S01E02.1080p.WEB.h264-GROUP",
+      "info_hash": "0001a2b3c4d5e6f0000000000000000002222222",
+      "info_url": "https://thepiratebay.org/description.php?id=102",
+      "category": "208",
+      "size": 1073741824,
+      "seeders": 18,
+      "leechers": 3,
+      "published": "2023-11-14T22:30:00Z",
+      "id": "0001A2B3C4D5E6F0000000000000000002222222"
+    }
+  ]
+}

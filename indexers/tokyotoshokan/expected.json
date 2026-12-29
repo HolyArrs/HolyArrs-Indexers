@@ -1,0 +1,27 @@
+{
+  "count": 2,
+  "first": [
+    {
+      "title": "[Group] Sample Show - 05 (1080p).mkv",
+      "link": "magnet:?xt=urn:btih:0001A2B3C4D5E6F0000000000000000001111111\u0026dn=Sample",
+      "info_hash": "0001a2b3c4d5e6f0000000000000000001111111",
+      "info_url": "https://www.tokyotosho.info/details.php?id=901",
+      "size": 1610612736,
+      "seeders": 25,
+      "leechers": 3,
+      "published": "2026-06-01T12:00:00Z",
+      "id": "0001A2B3C4D5E6F0000000000000000001111111"
+    },
+    {
+      "title": "[Group] Sample Film (1080p).mkv",
+      "link": "magnet:?xt=urn:btih:0001A2B3C4D5E6F0000000000000000002222222\u0026dn=Sample",
+      "info_hash": "0001a2b3c4d5e6f0000000000000000002222222",
+      "info_url": "https://www.tokyotosho.info/details.php?id=902",
+      "size": 1074266112,
+      "seeders": 1234,
+      "leechers": 1000,
+      "published": "2026-06-01T12:00:00Z",
+      "id": "0001A2B3C4D5E6F0000000000000000002222222"
+    }
+  ]
+}

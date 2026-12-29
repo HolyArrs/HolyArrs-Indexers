@@ -1,0 +1,27 @@
+{
+  "count": 2,
+  "first": [
+    {
+      "title": "Sample.Film.2024.1080p.WEB.h264-GROUP",
+      "link": "magnet:?xt=urn:btih:0001a2b3c4d5e6f0000000000000000001111111\u0026dn=Sample.Film.2024.1080p.WEB.h264-GROUP",
+      "info_hash": "0001a2b3c4d5e6f0000000000000000001111111",
+      "info_url": "https://www.torrentdownload.info/0001a2b3c4d5e6f0000000000000000001111111/Sample-0",
+      "size": 2147483648,
+      "seeders": 1250,
+      "leechers": 30,
+      "published": "2025-12-30T00:00:00Z",
+      "id": "0001a2b3c4d5e6f0000000000000000001111111"
+    },
+    {
+      "title": "Sample Show S01 2GB Pack",
+      "link": "magnet:?xt=urn:btih:0001a2b3c4d5e6f0000000000000000002222222\u0026dn=Sample+Show+S01+2GB+Pack",
+      "info_hash": "0001a2b3c4d5e6f0000000000000000002222222",
+      "info_url": "https://www.torrentdownload.info/0001a2b3c4d5e6f0000000000000000002222222/Sample-1",
+      "size": 734003200,
+      "seeders": 5,
+      "leechers": 1,
+      "published": "2025-12-11T00:00:00Z",
+      "id": "0001a2b3c4d5e6f0000000000000000002222222"
+    }
+  ]
+}
