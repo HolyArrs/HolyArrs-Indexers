@@ -1,0 +1,19 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "uses": "torznab",
+  "id": "scenetime",
+  "name": "SceneTime",
+  "about": "Experimental. Private tracker for movies, shows and music.",
+  "languages": ["en"],
+  "kinds": ["movie", "tv", "music"],
+  "private": true,
+  "addresses": ["https://www.scenetime.com/rss.php"],
+  "sign_in": {
+    "type": "key",
+    "name": "API key",
+    "where": "On the site's RSS page, in the Torznab API part."
+  },
+  "pacing": { "gap_ms": 3000, "per_hour": 200, "timeout_ms": 30000 },
+  "maintainers": ["CoderLuii"]
+}
