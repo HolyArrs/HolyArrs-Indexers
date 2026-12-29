@@ -84,6 +84,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [SpeedApp](indexers/speedapp/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `torznab` |
 | [SubsPlease](indexers/subsplease/card.json) | New anime episodes with English subtitles, usually within hours of airing. | Shows | Open | `json` |
 | [TorrentDay](indexers/torrentday/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
+| [Torrenteros](indexers/torrenteros/card.json) | Experimental. Private tracker in Spanish for movies, shows and music. | Movies, Shows, Music | Closed | `unit3d` |
 | [TorrentLeech](indexers/torrentleech/card.json) | Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `json` |
 | [TorrentsCSV](indexers/torrentscsv/card.json) | An open database of torrents that anyone can search or download. | Movies, Shows, Music | Open | `json` |
 | [YTS](indexers/yts/card.json) | Small, good-quality movie encodes, searchable by name or IMDb id. | Movies | Open | `json` |
