@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 
@@ -12,7 +13,8 @@ import (
 )
 
 // A site folder holds card.json, one saved answer (sample.json, sample.xml
-// or sample.html) and expected.json, what the reader must find in it.
+// or sample.html) and expected.json, what the reader must find in it. A card
+// with "uses" has no reader of its own, so its folder holds card.json only.
 
 // SampleExt is the sample file's extension for each reader.
 var SampleExt = map[string]string{"json": ".json", "rss": ".xml", "html": ".html"}
@@ -86,8 +88,15 @@ func OpenFolder(dir string) (*Folder, error) {
 		return nil, err
 	}
 	allowed := map[string]bool{"card.json": true, "expected.json": true, filepath.Base(f.Sample): true}
+	if c.Uses != "" {
+		allowed = map[string]bool{"card.json": true}
+		f.Sample = ""
+	}
 	for _, e := range ents {
 		if !allowed[e.Name()] {
+			if c.Uses != "" {
+				return nil, fmt.Errorf("%s: a card with uses has only card.json", e.Name())
+			}
 			return nil, fmt.Errorf("%s: only card.json, %s and expected.json belong here", e.Name(), filepath.Base(f.Sample))
 		}
 	}
@@ -115,6 +124,9 @@ func ExpectedOf(items []readers.Item) Expected {
 
 // Verify compares the sample with expected.json.
 func (f *Folder) Verify() error {
+	if f.Card.Uses != "" {
+		return nil
+	}
 	items, err := f.ReadSample()
 	if err != nil {
 		return err
@@ -151,8 +163,34 @@ func (f *Folder) Verify() error {
 	return nil
 }
 
+// KeepsUses refuses another "uses" than the card has in the commit base. An
+// Indexer someone added stays the type it was added as, so a card that
+// changes it would stop that Indexer or no longer fit it.
+func (f *Folder) KeepsUses(base string) error {
+	if err := exec.Command("git", "rev-parse", "--verify", "--quiet", "--end-of-options", base+"^{commit}").Run(); err != nil {
+		return fmt.Errorf("commit %q is not here, so \"uses\" can't be compared", base)
+	}
+	b, err := exec.Command("git", "show", base+":indexers/"+f.Card.ID+"/card.json").Output()
+	if err != nil {
+		return nil // a new site
+	}
+	var old struct {
+		Uses string `json:"uses"`
+	}
+	if err := json.Unmarshal(b, &old); err != nil {
+		return fmt.Errorf("the card in %s: %w", base, err)
+	}
+	if old.Uses != f.Card.Uses {
+		return fmt.Errorf("uses was %q and is now %q; a published card keeps it, so make a new card with a new id", old.Uses, f.Card.Uses)
+	}
+	return nil
+}
+
 // WriteExpected saves expected.json from the sample.
 func (f *Folder) WriteExpected() error {
+	if f.Card.Uses != "" {
+		return nil
+	}
 	items, err := f.ReadSample()
 	if err != nil {
 		return err
