@@ -1,0 +1,14 @@
+{
+  "format": 2,
+  "uses": "newznab",
+  "id": "drunkenslug",
+  "name": "DrunkenSlug",
+  "about": "Experimental. Private Usenet indexer for movies, shows and music.",
+  "languages": ["en"],
+  "kinds": ["movie", "tv", "music"],
+  "private": true,
+  "addresses": ["https://drunkenslug.com"],
+  "sign_in": { "type": "key", "name": "API key", "where": "On the site: your profile page" },
+  "pacing": { "gap_ms": 5000, "per_hour": 60, "timeout_ms": 30000 },
+  "maintainers": ["CoderLuii"]
+}
