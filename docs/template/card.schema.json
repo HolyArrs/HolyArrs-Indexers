@@ -9,7 +9,7 @@
   "properties": {
     "$schema": {"type": "string"},
     "format": {"enum": [1, 2], "description": "Card format version. HolyArrs skips cards newer than it understands: 2 needs HolyArrs 1.4.21."},
-    "uses": {"enum": ["torznab", "newznab", "unit3d", "rss"], "description": "Format 2: HolyArrs reads the site as this type, so the card has no search or reader. Never changes once the card is published."},
+    "uses": {"enum": ["torznab", "newznab", "unit3d", "rss", "avistaz"], "description": "Format 2: HolyArrs reads the site as this type, so the card has no search or reader. Never changes once the card is published."},
     "feed": {"type": "string", "pattern": "^/[^#]*$", "description": "Only with uses rss: the feed's path. With a key, {key} once, after the ?."},
     "id": {"type": "string", "pattern": "^[a-z0-9]([a-z0-9-]{0,38}[a-z0-9])?$", "description": "Lowercase letters, numbers and dashes. Same as the folder name."},
     "name": {"type": "string", "minLength": 1, "maxLength": 60},
@@ -112,7 +112,7 @@
       "if": {"required": ["uses"]},
       "then": {
         "properties": {
-          "format": {"const": 2}, "kinds": {"items": {"enum": ["movie", "tv", "music"]}}, "sign_in": {"properties": {"type": {"enum": ["none", "key"]}}},
+          "format": {"const": 2}, "kinds": {"items": {"enum": ["movie", "tv", "music"]}}, "sign_in": {"properties": {"type": {"enum": ["none", "key", "password"]}}},
           "search": false, "latest": false, "search_text": false, "categories": false, "category_join": false, "reader": false
         }
       },
@@ -143,6 +143,11 @@
     {
       "if": {"properties": {"sign_in": {"properties": {"type": {"enum": ["key", "cookie", "password"]}}}}},
       "then": {"properties": {"moved_from": {"maxItems": 0}}}
+    },
+    {
+      "if": {"required": ["uses"], "properties": {"uses": {"const": "avistaz"}}},
+      "then": {"properties": {"sign_in": {"properties": {"type": {"const": "password"}, "name": false, "login": false}}}},
+      "else": {"if": {"required": ["uses"]}, "then": {"properties": {"sign_in": {"properties": {"type": {"enum": ["none", "key"]}}}}}}
     },
     {
       "if": {"not": {"required": ["uses"]}, "properties": {"sign_in": {"required": ["type"], "properties": {"type": {"const": "password"}}}}, "required": ["sign_in"]},

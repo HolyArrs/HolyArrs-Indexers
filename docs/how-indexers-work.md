@@ -97,6 +97,7 @@ Many sites answer in a form HolyArrs already reads. Their card only names it, wi
 | `newznab` | Usenet sites with a Newznab API | `key` or `none` |
 | `unit3d` | Trackers that run UNIT3D | `key` |
 | `rss` | A torrent feed. It shows the newest releases and can't be searched | `key` or `none` |
+| `avistaz` | AvistaZ and the sites built like it (HolyArrs 1.4.21 and newer) | `password`, with no `login` and no `name`. HolyArrs asks for the user name, password and PID; `where` says where the PID is |
 
 ```json
 {
