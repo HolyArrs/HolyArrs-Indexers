@@ -17,7 +17,17 @@
     "https://www.torrentleech.org"
   ],
   "sign_in": {
-    "type": "cookie"
+    "type": "password",
+    "login": {
+      "path": "/user/account/login/",
+      "user": "username",
+      "password": "password",
+      "second": "alt2FAToken",
+      "second_name": "Alt 2FA Token (only with 2FA on)",
+      "error": "p.text-danger",
+      "signed_in": "a[href=/user/account/logout]",
+      "check": "/"
+    }
   },
   "pacing": {
     "gap_ms": 4500,
