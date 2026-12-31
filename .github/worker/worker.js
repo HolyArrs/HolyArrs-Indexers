@@ -9,7 +9,7 @@ import SECTIONS from "./sections.html";
 const REPO = "HolyArrs/HolyArrs-Indexers";
 const LIST = `https://raw.githubusercontent.com/${REPO}/published/indexers.json`;
 // Sites whose robots.txt keeps bots out. We never open them, so they have no entry in status.json.
-const NO_VISIT = new Set(["hd-space", "immortalseed", "drunkenslug", "greatposterwall", "ninjacentral", "nzb-life", "nzbgeek", "orpheus", "redacted", "speedapp", "sportscult", "girotorrent"]);
+const NO_VISIT = new Set(["hd-space", "immortalseed", "drunkenslug", "greatposterwall", "ninjacentral", "nzb-life", "nzbgeek", "orpheus", "redacted", "speedapp", "sportscult", "ilcorsaroblu", "girotorrent"]);
 const SITE = "https://holyarrs.com";
 // The page lives at holyarrs.com/add-ons/indexers/; the app reads api.holyarrs.com/addons/indexers/.
 const BASE = "/add-ons/indexers";
