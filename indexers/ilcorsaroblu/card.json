@@ -1,0 +1,96 @@
+{
+  "$schema": "../../docs/template/card.schema.json",
+  "format": 2,
+  "id": "ilcorsaroblu",
+  "name": "Il Corsaro Blu",
+  "about": "Experimental. Semi-private tracker in Italian for movies, shows and music.",
+  "languages": [
+    "it"
+  ],
+  "kinds": [
+    "movie",
+    "tv",
+    "music"
+  ],
+  "private": true,
+  "addresses": [
+    "https://ilcorsaroblu.org"
+  ],
+  "sign_in": {
+    "type": "cookie",
+    "where": "Sign in on the site, then copy your browser's cookie. The site has a bot check, so fill in Browser user agent too."
+  },
+  "pacing": {
+    "gap_ms": 5000,
+    "per_hour": 60,
+    "timeout_ms": 30000
+  },
+  "search": {
+    "path": "/index.php?page=torrents&search={text}&category={categories};&options=0&active=0&order=5&by=2",
+    "headers": {
+      "Cookie": "{cookie}"
+    }
+  },
+  "latest": {
+    "path": "/index.php?page=torrents&search=&category=11;13;14;15;17;21;25;28;36;38;39;46;19;20;24;29;35;37;50;53;2;48;49;&options=0&active=0&order=3&by=2",
+    "headers": {
+      "Cookie": "{cookie}"
+    }
+  },
+  "search_text": "title",
+  "categories": {
+    "movie": ["11", "13", "14", "15", "17", "21", "25", "28", "36", "38", "39", "46"],
+    "tv": ["19", "20", "24", "29", "35", "37", "50", "53"],
+    "music": ["2", "48", "49"]
+  },
+  "category_join": ";",
+  "reader": {
+    "type": "html",
+    "items": "div.b-content table.lista > tbody > tr",
+    "fields": {
+      "title": "td:nth-child(2) > a",
+      "link": {
+        "from": "a[href^=magnet]",
+        "attr": "href"
+      },
+      "hash": {
+        "from": "a[href^=download.php?id=]",
+        "attr": "href",
+        "re": "[?&]id=([0-9a-fA-F]{40})"
+      },
+      "info": {
+        "from": "td:nth-child(2) > a",
+        "attr": "href"
+      },
+      "category": {
+        "from": "a[href^=index.php?page=torrents&category=]",
+        "attr": "href",
+        "re": "category=(\\d+)"
+      },
+      "date": "td:nth-last-child(7)",
+      "seeders": "td:nth-last-child(6)",
+      "leechers": "td:nth-last-child(5)",
+      "grabs": "td:nth-last-child(4)",
+      "size": "td:nth-last-child(2)",
+      "free": {
+        "from": "img[src$=gold.gif]",
+        "attr": "src",
+        "re": "(gold)",
+        "map": {
+          "gold": "1"
+        }
+      }
+    },
+    "signed_out_if": [
+      "Non sei autorizzato a usare il sistema di ricerca interno",
+      "name=\"pwd\""
+    ],
+    "blocked_if": [
+      "<title>Just a moment",
+      "<title>Attention Required! | Cloudflare"
+    ]
+  },
+  "maintainers": [
+    "CoderLuii"
+  ]
+}
