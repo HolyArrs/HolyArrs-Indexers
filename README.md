@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://api.holyarrs.com/addons/indexers/stats.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.holyarrs.com%2Faddons%2Findexers%2Fstats.json&query=%24.indexers.servers&label=servers&color=e5484d&style=flat-square" alt="servers"></a>
-  <a href="#list"><img src="https://img.shields.io/badge/sites-38-24292f?style=flat-square" alt="sites: 38"></a>
+  <a href="#list"><img src="https://img.shields.io/badge/sites-39-24292f?style=flat-square" alt="sites: 39"></a>
   <img src="https://img.shields.io/badge/HolyArrs-1.4.7%2B-555?style=flat-square" alt="HolyArrs: 1.4.7+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-3b82f6?style=flat-square" alt="Licence: AGPL-3.0"></a>
 </p>
@@ -59,7 +59,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 <a href="indexers/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/indexers-light-narrow.svg"><source media="(max-width: 600px)" srcset="docs/assets/indexers-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/indexers-light.svg"><img src="docs/assets/indexers-dark.svg" width="100%" alt="Sites you can search"></picture></a>
 
 <details>
-<summary><b>See all 38 sites</b></summary>
+<summary><b>See all 39 sites</b></summary>
 
 <a href="indexers/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/indexers-more-light-narrow.svg"><source media="(max-width: 600px)" srcset="docs/assets/indexers-more-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/indexers-more-light.svg"><img src="docs/assets/indexers-more-dark.svg" width="100%" alt="More sites"></picture></a>
 
@@ -76,6 +76,7 @@ The full steps are in [Built-in sites](https://docs.holyarrs.com/downloads/built
 | [BigFANGroup](indexers/bigfangroup/card.json) | A Russian public tracker for films, shows and music. | Movies, Shows, Music | Open | `html` |
 | [DrunkenSlug](indexers/drunkenslug/card.json) | Experimental. Usenet indexer for movies, shows and music. | Movies, Shows, Music | Closed | `newznab` |
 | [EZTV](indexers/eztv/card.json) | TV episodes, found by the show's IMDb id. | Shows | Open | `json` |
+| [Girotorrent](indexers/girotorrent/card.json) | Experimental. Private tracker in Italian for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
 | [GreatPosterWall](indexers/greatposterwall/card.json) | Experimental. Private movie tracker. Needs your browser cookie. | Movies | Closed | `json` |
 | [HD-Space](indexers/hd-space/card.json) | Experimental. Private tracker for movies, shows and music. | Movies, Shows, Music | Closed | `html` |
 | [Il Corsaro Blu](indexers/ilcorsaroblu/card.json) | Experimental. Semi-private tracker in Italian for movies, shows and music. | Movies, Shows, Music | Closed | `html` |

@@ -1,0 +1,42 @@
+{
+  "count": 3,
+  "first": [
+    {
+      "title": "Film di Prova 2024 1080p BluRay x264-SAMPLE",
+      "link": "https://girotorrent.org/download.php?id=a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "info_url": "https://girotorrent.org/index.php?page=torrent-details\u0026id=a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "category": "20",
+      "size": 13249974108,
+      "seeders": 42,
+      "leechers": 3,
+      "grabs": 118,
+      "published": "2026-12-05T00:00:00Z",
+      "id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "free": true
+    },
+    {
+      "title": "Serie di Prova S01E02 720p WEB-DL-SAMPLE",
+      "link": "https://girotorrent.org/download.php?id=b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "info_url": "https://girotorrent.org/index.php?page=torrent-details\u0026id=b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+      "category": "36",
+      "size": 891813888,
+      "seeders": 0,
+      "leechers": 1,
+      "grabs": 0,
+      "published": "2026-12-26T00:00:00Z",
+      "id": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+    },
+    {
+      "title": "Gruppo di Prova - Album Inventato (2023) FLAC",
+      "link": "https://girotorrent.org/download.php?id=c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "info_url": "https://girotorrent.org/index.php?page=torrent-details\u0026id=c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+      "category": "97",
+      "size": 432013312,
+      "seeders": 7,
+      "leechers": 0,
+      "grabs": 9,
+      "published": "2026-10-31T00:00:00Z",
+      "id": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+    }
+  ]
+}
