@@ -49,7 +49,7 @@ This page is the reference. To write a card, start with [making indexers](making
 
 A card with `uses` has no `search` or `reader`: see the next part.
 
-`sign_in.type` never changes once the card is published, because HolyArrs keeps the saved key or cookie under the card's `id`. A site that starts to sign in another way gets a new card with a new `id`. The cookie version of a site is `<id>-cookie`. One change is allowed: `cookie` to `password`, because HolyArrs keeps a saved cookie working then. The card then needs format `2`: HolyArrs 1.4.20 and older no longer list it, and Indexers already added on it stop there until HolyArrs is updated. On a password card `name` and `where` belong to the user name box, so remove or rewrite any that describe the cookie.
+`sign_in.type` never changes once the card is published, because HolyArrs keeps the saved key or cookie under the card's `id`. A site that starts to sign in another way gets a new card with a new `id`. The cookie version of a site is `<id>-cookie`. One change is allowed: `cookie` to `password`, because HolyArrs keeps a saved cookie working then. The card then needs format `2`, which HolyArrs 1.4.20 and older skip. A site built into HolyArrs keeps its built-in cookie card there. Any other site is no longer listed, and Indexers already added on it stop until HolyArrs is updated. On a password card `name` and `where` belong to the user name box, so remove or rewrite any that describe the cookie.
 
 ### Sites with a key
 
