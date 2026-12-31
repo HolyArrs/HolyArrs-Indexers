@@ -48,7 +48,13 @@
     "type": "html",
     "items": "div.b-content table.lista > tbody > tr",
     "fields": {
-      "title": "td:nth-child(2) > a",
+      "title": {
+        "from": "td:nth-child(2) > a",
+        "map": {
+          "name": "",
+          "nome": ""
+        }
+      },
       "link": {
         "from": "a[href^=magnet]",
         "attr": "href"
