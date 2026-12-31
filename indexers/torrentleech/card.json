@@ -25,7 +25,7 @@
       "second": "alt2FAToken",
       "second_name": "Alt 2FA Token (only with 2FA on)",
       "error": "p.text-danger",
-      "signed_in": "a[href=/user/account/logout]",
+      "signed_in": "a[href*=/user/account/logout]",
       "check": "/"
     }
   },
